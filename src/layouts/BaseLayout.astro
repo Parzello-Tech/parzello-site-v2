@@ -3,7 +3,16 @@ import '../styles/global.css';
 import SeoSchema from '@/components/SeoSchema.astro';
 import { siteConfig } from '@/config/site';
 import { whatsappLink } from '@/data/site-content';
-import { BookOpen, Grid2x2, Home, Image, Smartphone, User } from 'lucide-react';
+import {
+  PiAppWindowDuotone,
+  PiBookBookmarkDuotone,
+  PiGridFourDuotone,
+  PiHouseDuotone,
+  PiImageDuotone,
+  PiUserCircleDuotone,
+} from 'react-icons/pi';
+import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
+import { HiEnvelope } from 'react-icons/hi2';
 
 interface Props {
   title: string;
@@ -33,11 +42,12 @@ const canonicalUrl = `${siteConfig.baseURL}${path === '/' ? '' : path}`;
 const ogImageUrl = image.startsWith('http') ? image : `${siteConfig.baseURL}${image}`;
 
 const navItems = [
-  { href: '/apps', label: 'Apps', icon: Smartphone },
-  { href: '/about', label: 'About', icon: User },
-  { href: '/work', label: 'Work', icon: Grid2x2 },
-  { href: '/blog', label: 'Blog', icon: BookOpen },
-  { href: '/gallery', label: 'Gallery', icon: Image },
+  { href: '/', label: 'Beranda', icon: PiHouseDuotone },
+  { href: '/work', label: 'Proyek', icon: PiGridFourDuotone },
+  { href: '/apps', label: 'Apps', icon: PiAppWindowDuotone },
+  { href: '/about', label: 'Tentang', icon: PiUserCircleDuotone },
+  { href: '/blog', label: 'Blog', icon: PiBookBookmarkDuotone },
+  { href: '/gallery', label: 'Galeri', icon: PiImageDuotone },
 ];
 
 const isActive = (href: string) =>
@@ -45,7 +55,7 @@ const isActive = (href: string) =>
 ---
 
 <!doctype html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id" class="scroll-smooth">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,12 +63,12 @@ const isActive = (href: string) =>
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- Theme init (default dark to match Parzello brand, respect saved choice) -->
+    <!-- Theme init (light-first to match kholis.parzello.my.id, persist toggle) -->
     <script is:inline>
       (function () {
         try {
           const saved = localStorage.getItem('theme');
-          const isDark = saved ? saved === 'dark' : true;
+          const isDark = saved === 'dark';
           document.documentElement.classList.toggle('dark', isDark);
         } catch (e) {}
       })();
@@ -110,86 +120,68 @@ const isActive = (href: string) =>
       dateModified={dateModified}
     />
   </head>
-  <body class="relative min-h-screen overflow-x-clip bg-background text-foreground antialiased">
-    <!-- Ambient indigo/violet top spotlight glow (matches parzello.my.id) -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none fixed inset-x-0 top-0 -z-20 h-[640px] bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,rgba(99,60,255,0.28),rgba(76,29,149,0.16)_45%,transparent_80%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_50%_-10%,rgba(110,60,255,0.38),rgba(68,28,145,0.22)_45%,transparent_80%)]"
-    ></div>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <!-- Compact Sticky Header (inspired by kholis.parzello.my.id) -->
+    <header class="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
+      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
+        <!-- Left brand identity -->
+        <a href="/" class="flex items-center gap-2.5">
+          <img
+            src={siteConfig.avatar}
+            alt={siteConfig.name}
+            class="size-8 rounded-full border object-cover"
+          />
+          <div class="leading-tight">
+            <p class="text-[13px] font-semibold tracking-tight">{siteConfig.name}</p>
+            <p class="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+              <span class="inline-block size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+              @parzello.tech
+            </p>
+          </div>
+        </a>
 
-    <!-- Subtle indigo dot grid overlay -->
-    <div
-      aria-hidden="true"
-      class="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(rgba(124,92,255,0.28)_1px,transparent_1px)] [background-size:20px_20px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_55%,transparent_100%)]"
-    ></div>
-
-    <!-- Floating Header matching parzello.my.id -->
-    <header class="sticky top-0 z-40 w-full px-4 pt-4 sm:px-6">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        <!-- Left location label -->
-        <div class="hidden min-w-[110px] text-xs font-medium text-foreground/80 lg:block">
-          {siteConfig.location}
-        </div>
-
-        <!-- Centered Floating Pill Navbar -->
+        <!-- Center pill nav -->
         <nav
           aria-label="Main navigation"
-          class="mx-auto flex items-center gap-1 rounded-full border border-border/80 bg-background/75 p-1.5 shadow-lg shadow-black/20 backdrop-blur-xl"
+          class="hidden items-center gap-0.5 rounded-full border bg-card p-1 shadow-xs md:flex"
         >
+          {
+            navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
+                    isActive(item.href)
+                      ? 'bg-muted text-foreground'
+                      : 'text-muted-foreground hover:text-foreground',
+                  ]}
+                >
+                  <Icon className="size-3.5" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })
+          }
+        </nav>
+
+        <!-- Right compact actions -->
+        <div class="flex items-center gap-1.5">
           <a
-            href="/"
-            aria-label={siteConfig.name}
-            class="mr-0.5 inline-flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10"
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden h-8 items-center rounded-full border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
           >
-            <img
-              src={siteConfig.avatar}
-              alt={siteConfig.name}
-              class="size-full object-cover"
-            />
+            Kontak
           </a>
-
-          <a
-            href="/"
-            aria-label="Home"
-            class:list={[
-              'inline-flex size-8 items-center justify-center rounded-full transition-colors',
-              isActive('/')
-                ? 'border border-border bg-secondary text-foreground'
-                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
-            ]}
-          >
-            <Home className="size-3.5" />
-          </a>
-
-          <div class="hidden items-center gap-0.5 sm:flex">
-            {
-              navItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    href={item.href}
-                    class:list={[
-                      'inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-colors',
-                      isActive(item.href)
-                        ? 'border border-border bg-secondary text-foreground'
-                        : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
-                    ]}
-                  >
-                    <Icon className="size-3.5" />
-                    <span>{item.label}</span>
-                  </a>
-                );
-              })
-            }
-          </div>
-
-          <span class="mx-1 hidden h-4 w-px bg-border sm:block" aria-hidden="true"></span>
 
           <button
             id="theme-toggle"
             type="button"
             aria-label="Toggle theme"
-            class="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+            class="inline-flex size-8 items-center justify-center rounded-full border bg-card text-foreground transition-colors hover:bg-muted"
           >
             <svg class="hidden size-3.5 dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
             <svg class="block size-3.5 dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -200,18 +192,10 @@ const isActive = (href: string) =>
             type="button"
             aria-label="Toggle menu"
             aria-expanded="false"
-            class="inline-flex size-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground sm:hidden"
+            class="inline-flex size-8 items-center justify-center rounded-full border bg-card text-foreground transition-colors hover:bg-muted md:hidden"
           >
             <svg class="size-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
           </button>
-        </nav>
-
-        <!-- Right live Jakarta clock -->
-        <div
-          id="jakarta-clock"
-          class="hidden min-w-[110px] text-right font-mono text-xs tabular-nums text-foreground/80 lg:block"
-        >
-          --:--:--
         </div>
       </div>
 
@@ -219,9 +203,9 @@ const isActive = (href: string) =>
       <nav
         id="mobile-nav"
         aria-label="Mobile navigation"
-        class="mx-auto mt-2 hidden max-w-sm rounded-2xl border bg-background/95 p-2 shadow-xl backdrop-blur-xl sm:hidden"
+        class="hidden border-t bg-background px-4 py-2.5 md:hidden"
       >
-        <div class="flex flex-col gap-1">
+        <div class="flex flex-col gap-0.5">
           {
             navItems.map((item) => {
               const Icon = item.icon;
@@ -229,9 +213,9 @@ const isActive = (href: string) =>
                 <a
                   href={item.href}
                   class:list={[
-                    'inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors',
+                    'inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                     isActive(item.href)
-                      ? 'bg-secondary text-foreground'
+                      ? 'bg-muted text-foreground'
                       : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                   ]}
                 >
@@ -241,57 +225,66 @@ const isActive = (href: string) =>
               );
             })
           }
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1.5 inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 text-xs font-medium text-primary-foreground"
+          >
+            Kontak via WhatsApp
+          </a>
         </div>
       </nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="mx-auto min-h-[calc(100vh-12rem)] w-full max-w-5xl px-4 py-12 sm:px-6 md:py-16">
+    <!-- Main Content (compact max-w-5xl) -->
+    <main class="mx-auto min-h-[calc(100vh-10rem)] w-full max-w-5xl px-4 py-8 sm:px-6 md:py-10">
       <slot />
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t bg-background/60 backdrop-blur-sm">
-      <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="space-y-3 sm:col-span-2">
-            <a href="/" class="inline-flex items-center gap-2 font-semibold tracking-tight">
+    <!-- Compact Footer -->
+    <footer class="border-t bg-card/60 pb-24 md:pb-0">
+      <div class="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-8 sm:px-6">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="space-y-2 sm:col-span-2">
+            <a href="/" class="inline-flex items-center gap-2 text-sm font-semibold tracking-tight">
               <img
                 src={siteConfig.avatar}
                 alt={siteConfig.name}
-                class="size-6 rounded-full border object-cover"
+                class="size-5 rounded-full border object-cover"
               />
               <span>{siteConfig.name}</span>
             </a>
-            <p class="max-w-md text-sm text-muted-foreground">
+            <p class="max-w-sm text-xs leading-relaxed text-muted-foreground">
               {siteConfig.schema.description}
             </p>
           </div>
 
-          <div class="space-y-2.5 text-sm">
-            <p class="font-medium">Navigasi</p>
-            <ul class="space-y-1.5 text-muted-foreground">
-              <li><a href="/" class="hover:text-foreground">Home</a></li>
-              <li><a href="/about" class="hover:text-foreground">About</a></li>
-              <li><a href="/work" class="hover:text-foreground">Work</a></li>
+          <div class="space-y-2 text-xs">
+            <p class="font-semibold">Navigasi</p>
+            <ul class="space-y-1 text-muted-foreground">
+              <li><a href="/" class="hover:text-foreground">Beranda</a></li>
+              <li><a href="/work" class="hover:text-foreground">Proyek</a></li>
               <li><a href="/apps" class="hover:text-foreground">Apps</a></li>
+              <li><a href="/about" class="hover:text-foreground">Tentang</a></li>
               <li><a href="/blog" class="hover:text-foreground">Blog</a></li>
-              <li><a href="/gallery" class="hover:text-foreground">Gallery</a></li>
+              <li><a href="/gallery" class="hover:text-foreground">Galeri</a></li>
             </ul>
           </div>
 
-          <div class="space-y-2.5 text-sm">
-            <p class="font-medium">Terhubung</p>
+          <div class="space-y-2 text-xs">
+            <p class="font-semibold">Terhubung</p>
             <ul class="space-y-1.5 text-muted-foreground">
-              <li><a href={siteConfig.sameAs.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-foreground">Instagram</a></li>
-              <li><a href={siteConfig.sameAs.github} target="_blank" rel="noopener noreferrer" class="hover:text-foreground">GitHub</a></li>
-              <li><a href={siteConfig.sameAs.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-foreground">LinkedIn</a></li>
-              <li><a href={`mailto:${siteConfig.email}`} class="hover:text-foreground">{siteConfig.email}</a></li>
+              <li><a href={siteConfig.sameAs.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaInstagram className="size-3.5" />Instagram</a></li>
+              <li><a href={siteConfig.sameAs.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaGithub className="size-3.5" />GitHub</a></li>
+              <li><a href={siteConfig.sameAs.linkedin} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaLinkedin className="size-3.5" />LinkedIn</a></li>
+              <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaWhatsapp className="size-3.5" />WhatsApp</a></li>
+              <li><a href={`mailto:${siteConfig.email}`} class="inline-flex items-center gap-1.5 hover:text-foreground"><HiEnvelope className="size-3.5" />{siteConfig.email}</a></li>
             </ul>
           </div>
         </div>
 
-        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs text-muted-foreground">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-[11px] text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.</p>
           <div class="flex items-center gap-4">
             <a href="/data-deletion" class="hover:text-foreground">Data Deletion</a>
@@ -302,19 +295,36 @@ const isActive = (href: string) =>
       </div>
     </footer>
 
-    <!-- Floating WhatsApp Icon Button -->
-    <a
-      href={whatsappLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Konsultasi via WhatsApp"
-      class="fixed right-5 bottom-5 z-40 inline-flex size-12 items-center justify-center rounded-full border border-border bg-background/80 text-foreground shadow-lg backdrop-blur-md transition-transform hover:scale-105 hover:bg-secondary"
+    <!-- Mobile Floating Bottom Navigation Bar -->
+    <nav
+      aria-label="Bottom navigation"
+      class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-md rounded-full border bg-background/90 p-1.5 shadow-lg backdrop-blur-xl md:hidden"
     >
-      <svg class="size-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-    </a>
+      <div class="grid grid-cols-6 gap-0.5">
+        {
+          navItems.map((item) => {
+            const Icon = item.icon;
+            const active = isActive(item.href);
+            return (
+              <a
+                href={item.href}
+                class:list={[
+                  'flex flex-col items-center justify-center gap-0.5 rounded-full px-1 py-1.5 text-[10px] font-medium transition-colors',
+                  active
+                    ? 'bg-foreground text-background shadow-xs'
+                    : 'text-muted-foreground hover:text-foreground',
+                ]}
+              >
+                <Icon className="size-4" />
+                <span class="truncate">{item.label}</span>
+              </a>
+            );
+          })
+        }
+      </div>
+    </nav>
 
     <script is:inline>
-      // Theme toggle
       const themeToggle = document.getElementById('theme-toggle');
       themeToggle?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
@@ -323,7 +333,6 @@ const isActive = (href: string) =>
         } catch (e) {}
       });
 
-      // Mobile menu toggle
       const menuToggle = document.getElementById('mobile-menu-toggle');
       const mobileNav = document.getElementById('mobile-nav');
       menuToggle?.addEventListener('click', () => {
@@ -331,22 +340,6 @@ const isActive = (href: string) =>
         menuToggle.setAttribute('aria-expanded', String(!expanded));
         mobileNav?.classList.toggle('hidden');
       });
-
-      // Live Jakarta clock
-      const clockEl = document.getElementById('jakarta-clock');
-      const updateClock = () => {
-        if (!clockEl) return;
-        const now = new Date();
-        clockEl.textContent = now.toLocaleTimeString('en-GB', {
-          timeZone: 'Asia/Jakarta',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        });
-      };
-      updateClock();
-      setInterval(updateClock, 1000);
     </script>
   </body>
 </html>

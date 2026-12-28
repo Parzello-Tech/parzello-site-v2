@@ -1,33 +1,37 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { HeroStudioCard } from '@/components/HeroStudioCard';
+import { ToolsSection } from '@/components/ToolsSection';
 import { pagesSeo, siteConfig } from '@/config/site';
 import {
   appItems,
   blogPosts,
-  servicesData,
   teamData,
   whatsappLink,
-  whyChooseData,
   workProjects,
 } from '@/data/site-content';
-import { ArrowRight, ExternalLink, Globe, Layout, Mail, Smartphone, Workflow } from 'lucide-react';
+import { ArrowRight, Briefcase, Clock, ExternalLink, Layers, Mail } from 'lucide-react';
 
-const iconMap = {
-  smartphone: Smartphone,
-  globe: Globe,
-  workflow: Workflow,
-  layout: Layout,
-};
+const stats = [
+  {
+    value: '8+',
+    label: 'Aplikasi & sistem web, mobile, POS & ERP',
+    icon: Layers,
+  },
+  {
+    value: '100%',
+    label: 'Komitmen kualitas & kepuasan klien',
+    icon: Clock,
+  },
+  {
+    value: '24/7',
+    label: 'Dukungan teknis & kolaborasi prioritas',
+    icon: Briefcase,
+  },
+];
 ---
 
 <BaseLayout
@@ -37,279 +41,176 @@ const iconMap = {
   image={pagesSeo.home.image}
   schemaType="webPage"
 >
-  <div class="flex flex-col gap-20 md:gap-28">
-    <!-- HERO -->
-    <section class="mx-auto flex max-w-3xl flex-col items-center gap-6 py-8 text-center md:py-16">
-      <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-85">
-        <Badge
-          variant="outline"
-          className="h-auto gap-2.5 rounded-full border-violet-500/30 bg-violet-500/10 px-4 py-1.5 text-xs font-medium text-foreground backdrop-blur-sm"
-        >
-          <span class="font-semibold text-foreground">Parzello Tech</span>
-          <span class="h-3.5 w-px bg-violet-400/40" aria-hidden="true"></span>
-          <span class="text-violet-300 dark:text-violet-200/90">Latest Product: ZelloPOS</span>
-        </Badge>
-      </a>
+  <div class="flex flex-col gap-10 md:gap-12">
+    <!-- COMPACT 2-COLUMN HERO -->
+    <section class="grid items-center gap-8 lg:grid-cols-12">
+      <div class="flex flex-col items-start gap-4 lg:col-span-7">
+        <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-80">
+          <Badge
+            variant="outline"
+            className="h-auto gap-2 rounded-full bg-card px-3 py-1 text-[11px] font-medium text-muted-foreground"
+          >
+            <span class="inline-block size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>Terbuka untuk proyek</span>
+            <span aria-hidden="true">•</span>
+            <span>Kota Langsa, Indonesia</span>
+          </Badge>
+        </a>
 
-      <h1 class="text-4xl font-bold tracking-tight text-balance leading-[1.08] sm:text-5xl md:text-6xl">
-        Digital Solutions for Your Business Growth
-      </h1>
+        <h1 class="text-3xl font-bold tracking-tight text-balance leading-[1.12] sm:text-4xl lg:text-[42px]">
+          Membangun Sistem Digital &amp; Produk Modern untuk Bisnis.
+        </h1>
 
-      <p class="max-w-2xl text-base leading-relaxed text-muted-foreground text-balance sm:text-lg">
-        Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami tidak hanya merancang sistem untuk klien, tetapi juga menguji dan merilis produk kami sendiri seperti ZelloPOS untuk memvalidasi keandalannya di lapangan.
-      </p>
+        <p class="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+          Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti <strong class="font-semibold text-foreground">ZelloPOS</strong>.
+        </p>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-          <Button size="lg" className="h-11 gap-2 rounded-full px-6 text-sm font-medium">
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <a href="/work">
+            <Button className="h-9 gap-1.5 rounded-full px-4 text-xs font-medium">
+              Lihat semua proyek
+              <ArrowRight className="size-3.5" />
+            </Button>
+          </a>
+          <a href="/apps">
+            <Button variant="outline" className="h-9 rounded-full bg-card px-4 text-xs font-medium">
+              Produk &amp; Apps
+            </Button>
+          </a>
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-9 items-center px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
             Mulai Proyek
-            <ArrowRight className="size-4" />
-          </Button>
-        </a>
-        <a href="#services">
-          <Button variant="outline" size="lg" className="h-11 rounded-full bg-background/60 px-6 text-sm font-medium backdrop-blur-sm">
-            Layanan Kami
-          </Button>
-        </a>
-        <a href="/work">
-          <Button variant="ghost" size="lg" className="h-11 rounded-full px-5 text-sm font-medium">
-            Explore Work
-          </Button>
-        </a>
+          </a>
+        </div>
       </div>
 
-      <!-- Stats -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-8 sm:gap-12">
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-2xl font-bold tracking-tight sm:text-3xl">8+</span>
-          <span class="text-xs text-muted-foreground">Aplikasi &amp; Sistem</span>
-        </div>
-        <span class="hidden h-8 w-px bg-border sm:block" aria-hidden="true"></span>
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-2xl font-bold tracking-tight sm:text-3xl">100%</span>
-          <span class="text-xs text-muted-foreground">Kepuasan Klien</span>
-        </div>
-        <span class="hidden h-8 w-px bg-border sm:block" aria-hidden="true"></span>
-        <div class="flex flex-col items-center gap-1">
-          <span class="text-2xl font-bold tracking-tight sm:text-3xl">24/7</span>
-          <span class="text-xs text-muted-foreground">Dukungan Prioritas</span>
-        </div>
+      <div class="lg:col-span-5">
+        <HeroStudioCard client:load />
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services" class="flex flex-col gap-8 scroll-mt-24">
-      <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
-        <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          Services &amp; Capabilities
-        </span>
-        <h2 class="text-3xl font-semibold tracking-tight">Solusi Digital Unggulan</h2>
-        <p class="text-sm text-muted-foreground sm:text-base">
-          Kami menghadirkan layanan rekayasa perangkat lunak modern untuk mendukung transformasi digital bisnis Anda.
-        </p>
+    <!-- COMPACT 3-COLUMN STATS -->
+    <section class="grid gap-3.5 sm:grid-cols-3">
+      {
+        stats.map((stat) => {
+          const Icon = stat.icon;
+          return (
+            <Card className="flex flex-row items-start justify-between gap-3 p-4 shadow-xs">
+              <div class="space-y-1">
+                <p class="text-2xl font-bold tracking-tight">{stat.value}</p>
+                <p class="text-xs leading-snug text-muted-foreground">{stat.label}</p>
+              </div>
+              <div class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border bg-muted/40 text-muted-foreground">
+                <Icon className="size-3.5" />
+              </div>
+            </Card>
+          );
+        })
+      }
+    </section>
+
+    <!-- FILTERABLE TOOLS -->
+    <ToolsSection client:load />
+
+    <!-- FEATURED WORK & APPS (compact grid) -->
+    <section class="space-y-4 border-t pt-8">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-semibold tracking-tight">Proyek &amp; Produk Pilihan</h2>
+          <p class="text-xs text-muted-foreground">Studi kasus klien dan produk digital yang dirilis Parzello Tech.</p>
+        </div>
+        <a href="/apps" class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+          Semua apps
+          <ArrowRight className="size-3.5" />
+        </a>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4 md:grid-cols-3">
         {
-          servicesData.map((service) => {
-            const Icon = iconMap[service.icon];
+          [...workProjects, ...appItems].map((item) => {
+            const isWork = workProjects.some((w) => w.slug === item.slug);
+            const href = isWork ? `/work/${item.slug}` : `/apps/${item.slug}`;
             return (
-              <Card className="transition-colors hover:bg-muted/30">
-                <CardHeader>
-                  <div class="mb-2 inline-flex size-10 items-center justify-center rounded-lg border bg-muted/60">
-                    <Icon className="size-5 text-foreground" />
-                  </div>
-                  <CardTitle className="text-lg">{service.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-sm leading-relaxed">
-                    {service.description}
-                  </CardDescription>
-                </CardContent>
-              </Card>
+              <a href={href} class="group block">
+                <Card className="h-full overflow-hidden shadow-xs transition-colors hover:bg-muted/30">
+                  {item.image && (
+                    <div class="aspect-video overflow-hidden border-b bg-muted">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  <CardHeader className="space-y-1.5 p-4">
+                    <div class="flex items-center justify-between gap-2">
+                      {item.tag && (
+                        <Badge variant="secondary" className="px-2 py-0 text-[10px]">
+                          {item.tag}
+                        </Badge>
+                      )}
+                      <time class="text-[11px] text-muted-foreground" datetime={item.publishedAt}>
+                        {item.publishedAt}
+                      </time>
+                    </div>
+                    <CardTitle className="line-clamp-2 text-sm leading-snug">{item.title}</CardTitle>
+                    <CardDescription className="line-clamp-2 text-xs leading-relaxed">
+                      {item.summary}
+                    </CardDescription>
+                  </CardHeader>
+                </Card>
+              </a>
             );
           })
         }
       </div>
     </section>
 
-    <!-- WHY CHOOSE US -->
-    <section class="flex flex-col gap-8">
-      <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
-        <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          Why Parzello Tech
-        </span>
-        <h2 class="text-3xl font-semibold tracking-tight">Mengapa Memilih Kami?</h2>
-      </div>
-
-      <div class="grid gap-4 md:grid-cols-3">
-        {
-          whyChooseData.map((item) => (
-            <Card className="bg-muted/20">
-              <CardHeader>
-                <span class="font-mono text-xs text-muted-foreground">{item.number}</span>
-                <CardTitle className="text-base">{item.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p class="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-              </CardContent>
-            </Card>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- FEATURED WORK -->
-    <section class="flex flex-col gap-8">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="space-y-2">
-          <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            Portfolio
-          </span>
-          <h2 class="text-3xl font-semibold tracking-tight">Featured Client Projects</h2>
+    <!-- BLOG & TEAM (compact 2-col split) -->
+    <section class="grid gap-4 border-t pt-8 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-7">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold tracking-tight">Latest from the blog</h2>
+          <a href="/blog" class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+            Semua artikel
+            <ArrowRight className="size-3.5" />
+          </a>
         </div>
-        <a href="/work" class="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
-          Lihat semua project
-          <ArrowRight className="size-4" />
-        </a>
-      </div>
-
-      <div class="grid gap-6">
-        {
-          workProjects.map((project) => (
-            <a href={`/work/${project.slug}`} class="group block">
-              <Card className="overflow-hidden transition-colors hover:bg-muted/20">
-                <div class="grid md:grid-cols-5">
-                  {project.image && (
-                    <div class="aspect-video overflow-hidden border-b bg-muted md:col-span-3 md:border-r md:border-b-0">
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                  )}
-                  <div class="flex flex-col justify-center gap-3 p-6 md:col-span-2">
-                    <div class="flex items-center gap-2">
-                      {project.tag && <Badge variant="secondary">{project.tag}</Badge>}
-                      <time class="text-xs text-muted-foreground" datetime={project.publishedAt}>
-                        {project.publishedAt}
-                      </time>
-                    </div>
-                    <h3 class="text-xl font-semibold tracking-tight">{project.title}</h3>
-                    <p class="text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
-                    <span class="inline-flex items-center gap-1 pt-2 text-sm font-medium">
-                      Baca studi kasus
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </div>
-              </Card>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- OUR APPS -->
-    <section class="flex flex-col gap-8">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="space-y-2">
-          <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            Our Products
-          </span>
-          <h2 class="text-3xl font-semibold tracking-tight">Aplikasi &amp; Produk Digital Kami</h2>
-        </div>
-        <a href="/apps" class="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
-          Lihat semua apps
-          <ArrowRight className="size-4" />
-        </a>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        {
-          appItems.map((app) => (
-            <a href={`/apps/${app.slug}`} class="group block">
-              <Card className="h-full overflow-hidden transition-colors hover:bg-muted/20">
-                {app.image && (
-                  <div class="aspect-video overflow-hidden border-b bg-muted">
-                    <img
-                      src={app.image}
-                      alt={app.title}
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                )}
-                <CardHeader>
-                  <div class="flex items-center justify-between gap-2">
-                    {app.tag && <Badge variant="secondary">{app.tag}</Badge>}
-                    <time class="text-xs text-muted-foreground" datetime={app.publishedAt}>
-                      {app.publishedAt}
-                    </time>
-                  </div>
-                  <CardTitle className="pt-2 text-lg">{app.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-sm leading-relaxed">
-                    {app.summary}
-                  </CardDescription>
-                </CardContent>
-                <CardFooter>
-                  <span class="inline-flex items-center gap-1 text-sm font-medium">
-                    Lihat detail
-                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </CardFooter>
-              </Card>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- LATEST BLOG -->
-    <section class="flex flex-col gap-8 border-t pt-12">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="space-y-2">
-          <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-            Journal
-          </span>
-          <h2 class="text-3xl font-semibold tracking-tight">Latest from the blog</h2>
-        </div>
-        <a href="/blog" class="inline-flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground">
-          Lihat semua artikel
-          <ArrowRight className="size-4" />
-        </a>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
         {
           blogPosts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group block md:col-span-2">
-              <Card className="overflow-hidden transition-colors hover:bg-muted/20">
-                <div class="grid md:grid-cols-2">
+            <a href={`/blog/${post.slug}`} class="group block">
+              <Card className="overflow-hidden shadow-xs transition-colors hover:bg-muted/30">
+                <div class="grid sm:grid-cols-5">
                   {post.image && (
-                    <div class="aspect-video overflow-hidden border-b bg-muted md:border-r md:border-b-0">
+                    <div class="aspect-video overflow-hidden border-b bg-muted sm:col-span-2 sm:aspect-auto sm:border-r sm:border-b-0">
                       <img
                         src={post.image}
                         alt={post.title}
-                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
                   )}
-                  <div class="flex flex-col justify-center gap-3 p-6">
+                  <div class="space-y-1.5 p-4 sm:col-span-3">
                     <div class="flex items-center gap-2">
-                      {post.tag && <Badge variant="outline">{post.tag}</Badge>}
-                      <time class="text-xs text-muted-foreground" datetime={post.publishedAt}>
+                      {post.tag && (
+                        <Badge variant="outline" className="px-2 py-0 text-[10px]">
+                          {post.tag}
+                        </Badge>
+                      )}
+                      <time class="text-[11px] text-muted-foreground" datetime={post.publishedAt}>
                         {post.publishedAt}
                       </time>
                     </div>
-                    <h3 class="text-xl font-semibold tracking-tight">{post.title}</h3>
-                    <p class="text-sm leading-relaxed text-muted-foreground">{post.summary}</p>
-                    <span class="inline-flex items-center gap-1 pt-1 text-sm font-medium">
-                      Baca artikel
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
+                    <h3 class="text-sm font-semibold leading-snug">{post.title}</h3>
+                    <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                      {post.summary}
+                    </p>
                   </div>
                 </div>
               </Card>
@@ -317,79 +218,69 @@ const iconMap = {
           ))
         }
       </div>
-    </section>
 
-    <!-- TEAM -->
-    <section class="flex flex-col items-center gap-8">
-      <div class="flex flex-col items-center gap-2 text-center">
-        <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-          People
-        </span>
-        <h2 class="text-3xl font-semibold tracking-tight">Meet Our Team</h2>
-      </div>
-
-      <div class="flex w-full justify-center">
+      <div class="space-y-4 lg:col-span-5">
+        <h2 class="text-lg font-semibold tracking-tight">Founder &amp; Team</h2>
         {
           teamData.map((member) => (
-            <Card className="w-full max-w-sm overflow-hidden">
-              <CardHeader className="flex-row items-center gap-3 space-y-0">
+            <Card className="shadow-xs">
+              <CardContent className="flex items-start gap-3.5 p-4">
                 <img
                   src={member.avatar}
                   alt={member.name}
-                  class="size-9 rounded-full border object-cover"
+                  class="size-14 shrink-0 rounded-xl border object-cover"
                 />
-                <div>
-                  <CardTitle className="text-sm">{member.name}</CardTitle>
-                  <CardDescription className="text-xs">{member.role}</CardDescription>
+                <div class="min-w-0 space-y-1.5">
+                  <div>
+                    <p class="text-sm font-semibold leading-tight">{member.name}</p>
+                    <p class="text-xs text-muted-foreground">{member.role}</p>
+                  </div>
+                  <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {member.description}
+                  </p>
+                  {member.profileLink && (
+                    <a
+                      href={member.profileLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 pt-0.5 text-xs font-medium hover:underline underline-offset-4"
+                    >
+                      Lihat portofolio
+                      <ExternalLink className="size-3" />
+                    </a>
+                  )}
                 </div>
-              </CardHeader>
-              <div class="aspect-square overflow-hidden border-y bg-muted">
-                <img src={member.avatar} alt={member.name} class="h-full w-full object-cover" />
-              </div>
-              <CardContent className="pt-5">
-                <p class="text-sm leading-relaxed text-muted-foreground">{member.description}</p>
               </CardContent>
-              {member.profileLink && (
-                <CardFooter>
-                  <a href={member.profileLink} target="_blank" rel="noopener noreferrer" class="w-full">
-                    <Button variant="outline" className="w-full gap-1.5">
-                      See Profile
-                      <ExternalLink className="size-3.5" />
-                    </Button>
-                  </a>
-                </CardFooter>
-              )}
             </Card>
           ))
         }
       </div>
     </section>
 
-    <!-- FINAL CTA -->
+    <!-- COMPACT FINAL CTA -->
     <section>
-      <Card className="relative overflow-hidden bg-muted/30 p-8 text-center sm:p-12">
-        <div class="mx-auto flex max-w-xl flex-col items-center gap-4">
-          <Badge variant="secondary">Get Started</Badge>
-          <h2 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-            Siap mewujudkan ide digital Anda menjadi kenyataan?
+      <Card className="flex flex-col items-start justify-between gap-4 bg-card p-6 shadow-xs sm:flex-row sm:items-center">
+        <div class="space-y-1">
+          <h2 class="text-lg font-semibold tracking-tight">
+            Siap mewujudkan ide digital Anda?
           </h2>
-          <p class="text-sm text-muted-foreground text-balance sm:text-base">
-            Hubungi kami hari ini untuk konsultasi gratis mengenai aplikasi web, aplikasi mobile, sistem integrasi, atau perancangan desain produk Anda.
+          <p class="max-w-lg text-xs leading-relaxed text-muted-foreground sm:text-sm">
+            Konsultasi gratis untuk aplikasi web, mobile, sistem integrasi, maupun desain produk Anda.
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="gap-2">
-                Konsultasi Gratis
-                <ArrowRight className="size-4" />
-              </Button>
-            </a>
-            <a href={`mailto:${siteConfig.email}`}>
-              <Button variant="outline" size="lg" className="gap-2">
-                <Mail className="size-4" />
-                Kirim Email
-              </Button>
-            </a>
-          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+            <Button className="h-9 gap-1.5 rounded-full px-4 text-xs font-medium">
+              Konsultasi Gratis
+              <ArrowRight className="size-3.5" />
+            </Button>
+          </a>
+          <a href={`mailto:${siteConfig.email}`}>
+            <Button variant="outline" className="h-9 gap-1.5 rounded-full px-4 text-xs font-medium">
+              <Mail className="size-3.5" />
+              Email
+            </Button>
+          </a>
         </div>
       </Card>
     </section>
