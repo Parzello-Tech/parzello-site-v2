@@ -1,6 +1,29 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
 import { pagesSeo, siteConfig } from '@/config/site';
+import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react';
+
+const supportEmail = siteConfig.email;
+const alternateEmail = siteConfig.alternateEmail;
+
+const mailtoSubject = encodeURIComponent('Permintaan Penghapusan Akun & Data Pengguna');
+const mailtoBody = encodeURIComponent(`Halo Tim Support Parzello Tech,
+
+Saya ingin mengajukan permohonan penghapusan akun beserta seluruh data pribadi saya terkait layanan / aplikasi Anda:
+
+- Nama Aplikasi: [Contoh: Food Habit Tracker / ZelloPOS / dsb.]
+- Nama Akun / Username: [Nama / Username Anda]
+- Alamat Email Terdaftar: [Email yang digunakan saat login/mendaftar]
+- Alasan (Opsional): [Alasan penghapusan]
+
+Saya memahami bahwa proses ini bersifat permanen dan tidak dapat dibatalkan. Mohon konfirmasi apabila proses penghapusan data telah selesai dilakukan.
+
+Terima kasih.
+[Nama Anda]`);
 ---
 
 <BaseLayout
@@ -9,18 +32,112 @@ import { pagesSeo, siteConfig } from '@/config/site';
   path={pagesSeo.dataDeletion.path}
   schemaType="webPage"
 >
-  <section class="flex flex-col gap-4">
-    <a href="/" class="text-sm text-muted-foreground hover:text-foreground">← Kembali ke Beranda</a>
-    <h1 class="text-3xl font-semibold tracking-tight">
-      Permintaan Penghapusan Akun &amp; Data (Data Deletion)
-    </h1>
-    <p class="max-w-2xl text-muted-foreground">{pagesSeo.dataDeletion.description}</p>
-    <p class="text-sm text-muted-foreground">
-      Placeholder halaman Data Deletion — kontak resmi:{' '}
-      <a href={`mailto:${siteConfig.email}`} class="underline underline-offset-4">
-        {siteConfig.email}
-      </a>
-      .
-    </p>
-  </section>
+  <article class="mx-auto flex max-w-3xl flex-col gap-8">
+    <a href="/" class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <ArrowLeft className="size-4" />
+      Kembali ke Beranda
+    </a>
+
+    <div class="space-y-3">
+      <Badge variant="secondary" className="gap-1.5">
+        <ShieldCheck className="size-3.5" />
+        Privasi &amp; Perlindungan Data Pengguna
+      </Badge>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        Permintaan Penghapusan Akun &amp; Data (Data Deletion)
+      </h1>
+      <p class="text-sm text-muted-foreground">Terakhir diperbarui: 16 November 2026</p>
+    </div>
+
+    <Card>
+      <CardContent className="space-y-8 pt-6 text-sm leading-relaxed sm:text-base">
+        <p>
+          Di <strong>Parzello Tech</strong>, kami sangat menghargai privasi dan hak kendali penuh atas data pribadi Anda. Sesuai dengan kebijakan privasi dan standar perlindungan data pengguna (termasuk kebijakan Google Play Store &amp; App Store), Anda berhak untuk meminta penghapusan akun serta seluruh data terkait yang tersimpan di sistem kami kapan saja.
+        </p>
+
+        <Card className="bg-muted/40">
+          <CardHeader>
+            <CardTitle className="text-base">Cara Cepat Mengajukan Penghapusan Data</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <p class="text-sm text-muted-foreground">
+              Anda dapat mengajukan permohonan penghapusan akun dan data dengan mengirimkan email langsung ke tim pengembang/dukungan kami melalui tombol di bawah:
+            </p>
+            <a href={`mailto:${supportEmail}?subject=${mailtoSubject}&body=${mailtoBody}`}>
+              <Button className="gap-2">
+                <Mail className="size-4" />
+                Kirim Email Permintaan ({supportEmail})
+              </Button>
+            </a>
+            <p class="text-xs text-muted-foreground">
+              Email alternatif pengembang:{' '}
+              <a href={`mailto:${alternateEmail}`} class="underline underline-offset-4">
+                {alternateEmail}
+              </a>
+            </p>
+          </CardContent>
+        </Card>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold">1. Prosedur Permintaan melalui Email</h2>
+          <p class="text-muted-foreground">
+            Kirimkan email ke <strong class="text-foreground">{supportEmail}</strong> dengan informasi berikut:
+          </p>
+          <ul class="list-disc space-y-2 pl-5 text-muted-foreground">
+            <li><strong class="text-foreground">Subjek Email:</strong> Permintaan Penghapusan Akun &amp; Data Pengguna</li>
+            <li><strong class="text-foreground">Nama Aplikasi:</strong> Sebutkan aplikasi yang Anda gunakan (contoh: <em>Food Habit Tracker</em>, <em>ZelloPOS</em>, <em>Centrepoint</em>, atau aplikasi lainnya).</li>
+            <li><strong class="text-foreground">Alamat Email Terdaftar:</strong> Email yang digunakan untuk login (misal via Google Sign-In atau email/password).</li>
+            <li><strong class="text-foreground">Username / User ID:</strong> Nama profil atau ID pengguna di aplikasi (jika ada).</li>
+            <li><em>Catatan:</em> Demi keamanan, kirimkan permohonan menggunakan email yang sama dengan yang terdaftar di akun aplikasi Anda.</li>
+          </ul>
+        </section>
+
+        <Separator />
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold">2. Penghapusan Langsung Melalui Aplikasi (In-App)</h2>
+          <ol class="list-decimal space-y-2 pl-5 text-muted-foreground">
+            <li>Buka aplikasi di perangkat Anda.</li>
+            <li>Masuk ke menu <strong class="text-foreground">Profil</strong> atau <strong class="text-foreground">Pengaturan (Settings)</strong>.</li>
+            <li>Pilih opsi <strong class="text-foreground">Keamanan Akun</strong> atau <strong class="text-foreground">Hapus Akun (Delete Account)</strong>.</li>
+            <li>Ikuti instruksi konfirmasi untuk menyelesaikan proses penghapusan.</li>
+          </ol>
+        </section>
+
+        <Separator />
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold">3. Data Apa Saja yang Dihapus?</h2>
+          <ul class="list-disc space-y-2 pl-5 text-muted-foreground">
+            <li><strong class="text-foreground">Informasi Profil &amp; Akun:</strong> Nama, alamat email, username, foto profil, dan kredensial autentikasi (Supabase Auth / Google Sign-In UID).</li>
+            <li><strong class="text-foreground">Konten &amp; Aktivitas Pengguna:</strong> Foto yang diunggah, catatan, riwayat transaksi/aktivitas, reaksi, komentar, dan interaksi sosial.</li>
+            <li><strong class="text-foreground">Data Gamifikasi &amp; Statistik:</strong> Poin, streak, level, lencana, dan riwayat progress.</li>
+            <li><strong class="text-foreground">Token &amp; Sesi:</strong> Token notifikasi (push token) dan sesi login aktif pada seluruh perangkat.</li>
+          </ul>
+        </section>
+
+        <Separator />
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold">4. Periode Retensi &amp; Waktu Pemrosesan</h2>
+          <ul class="list-disc space-y-2 pl-5 text-muted-foreground">
+            <li><strong class="text-foreground">Waktu Pemrosesan:</strong> Permintaan melalui email diproses dalam <strong class="text-foreground">1–7 hari kerja</strong> setelah identitas akun diverifikasi.</li>
+            <li><strong class="text-foreground">Data Cadangan (Backups):</strong> Data yang dihapus akan terhapus sepenuhnya dari cadangan berkala dalam waktu maksimal 30 hari.</li>
+            <li><strong class="text-foreground">Pengecualian Hukum:</strong> Informasi tertentu yang diwajibkan oleh peraturan hukum/perpajakan dapat disimpan sementara sesuai regulasi yang berlaku.</li>
+          </ul>
+        </section>
+
+        <Separator />
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold">5. Pertanyaan &amp; Bantuan</h2>
+          <ul class="list-disc space-y-1.5 pl-5 text-muted-foreground">
+            <li><strong class="text-foreground">Email Dukungan:</strong> <a href={`mailto:${supportEmail}`} class="underline underline-offset-4">{supportEmail}</a></li>
+            <li><strong class="text-foreground">Developer Contact:</strong> <a href={`mailto:${alternateEmail}`} class="underline underline-offset-4">{alternateEmail}</a></li>
+            <li><strong class="text-foreground">Website:</strong> <a href={siteConfig.baseURL} class="underline underline-offset-4">{siteConfig.baseURL}</a></li>
+          </ul>
+        </section>
+      </CardContent>
+    </Card>
+  </article>
 </BaseLayout>

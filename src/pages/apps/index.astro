@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { pagesSeo } from '@/config/site';
 import { appItems } from '@/data/site-content';
+import { ArrowRight } from 'lucide-react';
 ---
 
 <BaseLayout
@@ -11,27 +14,53 @@ import { appItems } from '@/data/site-content';
   image={pagesSeo.apps.image}
   schemaType="webPage"
 >
-  <section class="flex flex-col gap-6">
-    <div class="space-y-2">
-      <h1 class="text-3xl font-semibold tracking-tight">{pagesSeo.apps.label}</h1>
-      <p class="text-muted-foreground">{pagesSeo.apps.description}</p>
+  <section class="flex flex-col gap-10">
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
+      <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
+        Products
+      </span>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{pagesSeo.apps.label}</h1>
+      <p class="text-sm text-muted-foreground sm:text-base">{pagesSeo.apps.description}</p>
     </div>
 
-    <ul class="grid gap-4 sm:grid-cols-2">
+    <div class="grid gap-6 md:grid-cols-2">
       {
         appItems.map((app) => (
-          <li class="rounded-lg border p-5">
-            <a href={`/apps/${app.slug}`} class="flex flex-col gap-2 hover:opacity-80">
-              {app.tag && <span class="text-xs font-medium text-muted-foreground">{app.tag}</span>}
-              <h2 class="text-lg font-medium">{app.title}</h2>
-              <p class="text-sm text-muted-foreground">{app.summary}</p>
-              <time class="text-xs text-muted-foreground" datetime={app.publishedAt}>
-                {app.publishedAt}
-              </time>
-            </a>
-          </li>
+          <a href={`/apps/${app.slug}`} class="group block">
+            <Card className="h-full overflow-hidden transition-colors hover:bg-muted/20">
+              {app.image && (
+                <div class="aspect-video overflow-hidden border-b bg-muted">
+                  <img
+                    src={app.image}
+                    alt={app.title}
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
+              )}
+              <CardHeader>
+                <div class="flex items-center justify-between gap-2">
+                  {app.tag && <Badge variant="secondary">{app.tag}</Badge>}
+                  <time class="text-xs text-muted-foreground" datetime={app.publishedAt}>
+                    {app.publishedAt}
+                  </time>
+                </div>
+                <CardTitle className="pt-2 text-xl">{app.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <CardDescription className="text-sm leading-relaxed">
+                  {app.summary}
+                </CardDescription>
+              </CardContent>
+              <CardFooter>
+                <span class="inline-flex items-center gap-1 text-sm font-medium">
+                  Lihat detail aplikasi
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </CardFooter>
+            </Card>
+          </a>
         ))
       }
-    </ul>
+    </div>
   </section>
 </BaseLayout>

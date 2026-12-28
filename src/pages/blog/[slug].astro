@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { pagesSeo } from '@/config/site';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { pagesSeo, siteConfig } from '@/config/site';
 import { blogPosts, type ContentEntry } from '@/data/site-content';
+import { loadMarkdownHtml } from '@/lib/markdown';
+import { ArrowLeft, Copy, Mail, Share2 } from 'lucide-react';
 
 export function getStaticPaths() {
   return blogPosts.map((post) => ({
@@ -15,6 +21,10 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const contentHtml = loadMarkdownHtml(`blog/${post.slug}.md`);
+const postUrl = `${siteConfig.baseURL}${pagesSeo.blog.path}/${post.slug}`;
+const encodedUrl = encodeURIComponent(postUrl);
+const encodedTitle = encodeURIComponent(post.title);
 ---
 
 <BaseLayout
@@ -27,11 +37,98 @@ const { post } = Astro.props;
   datePublished={post.publishedAt}
   dateModified={post.publishedAt}
 >
-  <article class="flex flex-col gap-4">
-    <a href="/blog" class="text-sm text-muted-foreground hover:text-foreground">← Blog</a>
-    <time class="text-xs text-muted-foreground" datetime={post.publishedAt}>{post.publishedAt}</time>
-    <h1 class="text-3xl font-semibold tracking-tight">{post.title}</h1>
-    <p class="max-w-2xl text-muted-foreground">{post.summary}</p>
-    <p class="text-sm text-muted-foreground">Placeholder halaman artikel blog — siap untuk diisi konten lengkap.</p>
+  <article class="mx-auto flex max-w-3xl flex-col gap-8">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <a href="/blog" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="size-4" />
+        Blog
+      </a>
+      <div class="flex items-center gap-2">
+        {post.tag && <Badge variant="outline">{post.tag}</Badge>}
+        <time class="text-xs text-muted-foreground" datetime={post.publishedAt}>
+          {post.publishedAt}
+        </time>
+      </div>
+      <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{post.title}</h1>
+      <p class="max-w-2xl text-sm text-muted-foreground sm:text-base">{post.summary}</p>
+      <div class="inline-flex items-center gap-2 pt-1">
+        <img src={siteConfig.avatar} alt={siteConfig.name} class="size-7 rounded-full border object-cover" />
+        <span class="text-sm font-medium">{siteConfig.name}</span>
+      </div>
+    </div>
+
+    {
+      post.image && (
+        <div class="aspect-video overflow-hidden rounded-xl border bg-muted">
+          <img src={post.image} alt={post.title} class="h-full w-full object-cover" />
+        </div>
+      )
+    }
+
+    <Card>
+      <CardContent className="p-6 sm:p-10">
+        <div class="prose-shadcn" set:html={contentHtml} />
+      </CardContent>
+    </Card>
+
+    <Separator />
+
+    <!-- Share section -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="inline-flex items-center gap-2 text-sm font-medium">
+        <Share2 className="size-4 text-muted-foreground" />
+        <span>Bagikan artikel ini</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Button variant="outline" size="sm">LinkedIn</Button>
+        </a>
+        <a
+          href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Button variant="outline" size="sm">WhatsApp</Button>
+        </a>
+        <a href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}>
+          <Button variant="outline" size="sm" className="gap-1.5">
+            <Mail className="size-3.5" />
+            Email
+          </Button>
+        </a>
+        <button
+          id="copy-link-btn"
+          type="button"
+          data-url={postUrl}
+          class="inline-flex h-7 items-center gap-1.5 rounded-lg border bg-background px-2.5 text-[0.8rem] font-medium transition-colors hover:bg-muted"
+        >
+          <Copy className="size-3.5" />
+          <span>Copy Link</span>
+        </button>
+      </div>
+    </div>
   </article>
+
+  <script is:inline>
+    const copyBtn = document.getElementById('copy-link-btn');
+    copyBtn?.addEventListener('click', async () => {
+      const url = copyBtn.getAttribute('data-url');
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        const label = copyBtn.querySelector('span');
+        if (label) {
+          const original = label.textContent;
+          label.textContent = 'Copied!';
+          setTimeout(() => {
+            label.textContent = original;
+          }, 2000);
+        }
+      } catch (e) {}
+    });
+  </script>
 </BaseLayout>

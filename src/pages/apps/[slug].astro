@@ -1,7 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { pagesSeo } from '@/config/site';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { pagesSeo, siteConfig } from '@/config/site';
 import { appItems, privacyPolicies, type ContentEntry } from '@/data/site-content';
+import { loadMarkdownHtml } from '@/lib/markdown';
+import { ArrowLeft, ArrowRight, ExternalLink, Globe, ShieldCheck } from 'lucide-react';
 
 export function getStaticPaths() {
   return appItems.map((app) => ({
@@ -15,7 +21,13 @@ interface Props {
 }
 
 const { app } = Astro.props;
-const hasPrivacyPolicy = privacyPolicies.some((policy) => policy.slug === app.slug);
+const contentHtml = loadMarkdownHtml(`apps/${app.slug}.md`);
+const hasPrivacyPolicy = app.privacyPolicy && privacyPolicies.some((policy) => policy.slug === app.slug);
+const developer = app.team?.[0]?.name || siteConfig.name;
+const platform = app.link?.includes('play.google.com') ? 'Android' : app.website ? 'Web' : 'Mobile';
+const appName = app.title.split(' — ')[0];
+const screenshots = (app.images || []).slice(1);
+const otherApps = appItems.filter((item) => item.slug !== app.slug);
 ---
 
 <BaseLayout
@@ -28,21 +40,172 @@ const hasPrivacyPolicy = privacyPolicies.some((policy) => policy.slug === app.sl
   datePublished={app.publishedAt}
   dateModified={app.publishedAt}
 >
-  <article class="flex flex-col gap-4">
-    <a href="/apps" class="text-sm text-muted-foreground hover:text-foreground">← Apps</a>
-    {app.tag && <span class="text-xs font-medium text-muted-foreground">{app.tag}</span>}
-    <h1 class="text-3xl font-semibold tracking-tight">{app.title}</h1>
-    <p class="max-w-2xl text-muted-foreground">{app.summary}</p>
+  <article class="flex flex-col gap-12">
+    <a href="/apps" class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <ArrowLeft className="size-4" />
+      Apps
+    </a>
+
+    <!-- Hero -->
+    <section class="grid items-center gap-8 lg:grid-cols-2">
+      <div class="flex flex-col items-start gap-4">
+        {app.tag && <Badge variant="secondary">{app.tag}</Badge>}
+        <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          {app.title}
+        </h1>
+        <p class="text-base leading-relaxed text-muted-foreground">{app.summary}</p>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          {
+            app.link && (
+              <a href={app.link} target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="gap-2">
+                  Play Store
+                  <ExternalLink className="size-4" />
+                </Button>
+              </a>
+            )
+          }
+          {
+            app.website && (
+              <a href={app.website} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="lg" className="gap-2">
+                  <Globe className="size-4" />
+                  Website
+                </Button>
+              </a>
+            )
+          }
+          {
+            hasPrivacyPolicy && (
+              <a href={`/apps/privacy-policy/${app.slug}`}>
+                <Button variant="ghost" size="lg" className="gap-2">
+                  <ShieldCheck className="size-4" />
+                  Privacy Policy
+                </Button>
+              </a>
+            )
+          }
+        </div>
+      </div>
+
+      {
+        app.image && (
+          <div class="aspect-video overflow-hidden rounded-xl border bg-muted shadow-xs">
+            <img src={app.image} alt={app.title} class="h-full w-full object-cover" />
+          </div>
+        )
+      }
+    </section>
+
+    <!-- Specs -->
+    <div class="flex flex-wrap gap-2">
+      <Badge variant="outline" className="gap-1.5 px-3 py-1">
+        <span class="text-muted-foreground">Platform:</span> {platform}
+      </Badge>
+      {
+        app.tag && (
+          <Badge variant="outline" className="gap-1.5 px-3 py-1">
+            <span class="text-muted-foreground">Category:</span> {app.tag}
+          </Badge>
+        )
+      }
+      <Badge variant="outline" className="gap-1.5 px-3 py-1">
+        <span class="text-muted-foreground">Developer:</span> {developer}
+      </Badge>
+      <Badge variant="outline" className="gap-1.5 px-3 py-1">
+        <span class="text-muted-foreground">Updated:</span> {app.publishedAt}
+      </Badge>
+    </div>
+
+    <!-- Description / Features -->
+    <Card>
+      <CardContent className="p-6 sm:p-10">
+        <div class="prose-shadcn" set:html={contentHtml} />
+      </CardContent>
+    </Card>
+
+    <!-- Screenshots -->
     {
-      hasPrivacyPolicy && (
-        <a
-          href={`/apps/privacy-policy/${app.slug}`}
-          class="text-sm underline underline-offset-4 hover:opacity-80"
-        >
-          Privacy Policy
-        </a>
+      screenshots.length > 0 && (
+        <section class="space-y-6">
+          <h2 class="text-2xl font-semibold tracking-tight">Screenshots</h2>
+          <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {screenshots.map((src, index) => (
+              <div class="overflow-hidden rounded-xl border bg-muted">
+                <img
+                  src={src}
+                  alt={`${appName} screenshot ${index + 1}`}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
       )
     }
-    <p class="text-sm text-muted-foreground">Placeholder halaman detail aplikasi — siap untuk diisi konten &amp; screenshot.</p>
+
+    <!-- Closing CTA -->
+    {
+      (app.link || app.website) && (
+        <Card className="bg-muted/30 p-8 text-center sm:p-12">
+          <div class="mx-auto flex max-w-lg flex-col items-center gap-4">
+            <Badge variant="secondary">Get Started</Badge>
+            <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+              Coba {appName} sekarang
+            </h2>
+            <p class="text-sm text-muted-foreground">{app.summary}</p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              {app.link && (
+                <a href={app.link} target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="gap-2">
+                    Play Store
+                    <ExternalLink className="size-4" />
+                  </Button>
+                </a>
+              )}
+              {app.website && (
+                <a href={app.website} target="_blank" rel="noopener noreferrer">
+                  <Button variant="outline" size="lg" className="gap-2">
+                    <Globe className="size-4" />
+                    Website
+                  </Button>
+                </a>
+              )}
+            </div>
+          </div>
+        </Card>
+      )
+    }
+
+    <!-- More Apps -->
+    {
+      otherApps.length > 0 && (
+        <section class="space-y-6 pt-4">
+          <Separator />
+          <h2 class="text-2xl font-semibold tracking-tight">More apps</h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {otherApps.map((other) => (
+              <a href={`/apps/${other.slug}`} class="group block">
+                <Card className="transition-colors hover:bg-muted/20">
+                  <CardHeader>
+                    {other.tag && <Badge variant="secondary" className="w-fit">{other.tag}</Badge>}
+                    <CardTitle className="pt-1 text-lg">{other.title}</CardTitle>
+                    <CardDescription>{other.summary}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <span class="inline-flex items-center gap-1 text-sm font-medium">
+                      Lihat detail
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
   </article>
 </BaseLayout>

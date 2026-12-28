@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent } from '@/components/ui/card';
 import { pagesSeo } from '@/config/site';
 import { workProjects, type ContentEntry } from '@/data/site-content';
+import { loadMarkdownHtml } from '@/lib/markdown';
+import { ArrowLeft } from 'lucide-react';
 
 export function getStaticPaths() {
   return workProjects.map((project) => ({
@@ -15,6 +19,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const contentHtml = loadMarkdownHtml(`work/${project.slug}.md`);
 ---
 
 <BaseLayout
@@ -27,11 +32,52 @@ const { project } = Astro.props;
   datePublished={project.publishedAt}
   dateModified={project.publishedAt}
 >
-  <article class="flex flex-col gap-4">
-    <a href="/work" class="text-sm text-muted-foreground hover:text-foreground">← Projects</a>
-    <time class="text-xs text-muted-foreground" datetime={project.publishedAt}>{project.publishedAt}</time>
-    <h1 class="text-3xl font-semibold tracking-tight">{project.title}</h1>
-    <p class="max-w-2xl text-muted-foreground">{project.summary}</p>
-    <p class="text-sm text-muted-foreground">Placeholder halaman detail project — siap untuk diisi konten MDX/komponen.</p>
+  <article class="mx-auto flex max-w-4xl flex-col gap-8">
+    <div class="flex flex-col items-center gap-4 text-center">
+      <a href="/work" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="size-4" />
+        Projects
+      </a>
+      <div class="flex items-center gap-2">
+        {project.tag && <Badge variant="secondary">{project.tag}</Badge>}
+        <time class="text-xs text-muted-foreground" datetime={project.publishedAt}>
+          {project.publishedAt}
+        </time>
+      </div>
+      <h1 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        {project.title}
+      </h1>
+      <p class="max-w-2xl text-sm text-muted-foreground sm:text-base">{project.summary}</p>
+
+      {
+        project.team && project.team.length > 0 && (
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            {project.team.map((member) => (
+              <div class="inline-flex items-center gap-2">
+                <img src={member.avatar} alt={member.name} class="size-7 rounded-full border object-cover" />
+                <div class="text-left">
+                  <p class="text-xs font-medium leading-none">{member.name}</p>
+                  <p class="text-[11px] text-muted-foreground">{member.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    {
+      project.image && (
+        <div class="aspect-video overflow-hidden rounded-xl border bg-muted">
+          <img src={project.image} alt={project.title} class="h-full w-full object-cover" />
+        </div>
+      )
+    }
+
+    <Card>
+      <CardContent className="p-6 sm:p-10">
+        <div class="prose-shadcn" set:html={contentHtml} />
+      </CardContent>
+    </Card>
   </article>
 </BaseLayout>

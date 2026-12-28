@@ -1,10 +1,22 @@
+export interface TeamMember {
+  name: string;
+  role: string;
+  avatar: string;
+  linkedIn?: string;
+}
+
 export interface ContentEntry {
   slug: string;
   title: string;
   summary: string;
   publishedAt: string;
   image?: string;
+  images?: string[];
   tag?: string;
+  link?: string;
+  website?: string;
+  privacyPolicy?: boolean;
+  team?: TeamMember[];
 }
 
 export interface PrivacyPolicyEntry {
@@ -13,6 +25,10 @@ export interface PrivacyPolicyEntry {
   summary: string;
   updatedAt: string;
 }
+
+export const whatsappNumber = "6285161787501";
+export const whatsappMessage = "Halo Tim *Parzello Tech*, saya ingin konsultasi proyek.";
+export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
 export const blogPosts: ContentEntry[] = [
   {
@@ -23,6 +39,14 @@ export const blogPosts: ContentEntry[] = [
     publishedAt: "2025-11-03",
     image: "/images/blog/otomatisasi-tanpa-batas-panduan-cepat-mengenal-n8n/cover.webp",
     tag: "n8n",
+    team: [
+      {
+        name: "Parzello Tech",
+        role: "Editorial Team",
+        avatar: "/images/parzello.png",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
   },
 ];
 
@@ -34,19 +58,26 @@ export const workProjects: ContentEntry[] = [
       "Platform konsultasi digital yang memudahkan mahasiswa dan dosen untuk terhubung secara online melalui antarmuka modern, fitur chat real-time, serta sistem manajemen jadwal dan bimbingan yang efisien.",
     publishedAt: "2025-11-02",
     image: "/images/projects/ekonsul/ekonsul1.png",
+    images: ["/images/projects/ekonsul/ekonsul1.png"],
+    tag: "Web Platform",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Fullstack Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+      {
+        name: "Parzello Tech",
+        role: "Development Team",
+        avatar: "/images/parzello.png",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
   },
 ];
 
 export const appItems: ContentEntry[] = [
-  {
-    slug: "centrepoint",
-    title: "Centrepoint — UKM POLICY Mobile App",
-    summary:
-      "Aplikasi mobile resmi UKM POLICY berbasis Flutter dengan desain Neo-Brutalism — manajemen absensi QR, keuangan kas, poin partisipasi, berita, dan panel admin dalam satu platform.",
-    publishedAt: "2024-11-20",
-    image: "/images/projects/centrepoint/centrepoint_banner.png",
-    tag: "Mobile App",
-  },
   {
     slug: "zellopos",
     title: "ZelloPOS — Aplikasi Kasir Modern untuk UMKM",
@@ -54,7 +85,48 @@ export const appItems: ContentEntry[] = [
       "Aplikasi kasir (POS) modern berbasis Android & tablet untuk UMKM, F&B, dan retail — transaksi cepat, aman, dan ergonomis, serta mudah digunakan.",
     publishedAt: "2026-06-14",
     image: "/images/projects/zellopos/zellopos_banner.png",
+    images: [
+      "/images/projects/zellopos/zellopos_banner.png",
+      "/images/projects/zellopos/screenshot/login.png",
+      "/images/projects/zellopos/screenshot/dashboardowner.png",
+      "/images/projects/zellopos/screenshot/katalogproduk-owner.png",
+      "/images/projects/zellopos/screenshot/pembayaran-owner.png",
+      "/images/projects/zellopos/screenshot/struk-owner.png",
+      "/images/projects/zellopos/screenshot/laporan-owner.png",
+      "/images/projects/zellopos/screenshot/riwayat-owner.png",
+      "/images/projects/zellopos/screenshot/dahboard-pelanggan.png",
+    ],
     tag: "POS App",
+    link: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
+    website: "https://parzello-pos.vercel.app/",
+    privacyPolicy: true,
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Founder & Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
+  },
+  {
+    slug: "centrepoint",
+    title: "Centrepoint — UKM POLICY Mobile App",
+    summary:
+      "Aplikasi mobile resmi UKM POLICY berbasis Flutter dengan desain Neo-Brutalism — manajemen absensi QR, keuangan kas, poin partisipasi, berita, dan panel admin dalam satu platform.",
+    publishedAt: "2024-11-20",
+    image: "/images/projects/centrepoint/centrepoint_banner.png",
+    images: ["/images/projects/centrepoint/centrepoint_banner.png"],
+    tag: "Mobile App",
+    privacyPolicy: true,
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Mobile Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
   },
 ];
 
@@ -94,5 +166,158 @@ export const privacyPolicies: PrivacyPolicyEntry[] = [
     title: "ZelloPOS",
     summary: "Kebijakan Privasi untuk ZelloPOS",
     updatedAt: "2026-06-21",
+  },
+];
+
+export const servicesData = [
+  {
+    title: "Mobile App Development",
+    description:
+      "Pengembangan aplikasi mobile (Android & iOS) yang interaktif, ergonomis, dan berkinerja tinggi menggunakan Flutter dan Dart.",
+    icon: "smartphone" as const,
+  },
+  {
+    title: "Web Engineering",
+    description:
+      "Rekayasa web modern berbasis Next.js, Astro, React, dan TypeScript yang responsif, cepat, SEO-friendly, serta berkinerja optimal.",
+    icon: "globe" as const,
+  },
+  {
+    title: "Integrasi & Otomatisasi",
+    description:
+      "Integrasi database cloud (Supabase/Firebase) dan otomatisasi workflow bisnis menggunakan API kustom maupun pipeline n8n.",
+    icon: "workflow" as const,
+  },
+  {
+    title: "UI/UX & Creative Assets",
+    description:
+      "Perancangan antarmuka pengguna yang estetik, sistematis, dan user-centric di Figma, serta pembuatan aset multimedia pendukung.",
+    icon: "layout" as const,
+  },
+];
+
+export const whyChooseData = [
+  {
+    number: "01",
+    title: "Teknologi Modern",
+    description:
+      "Kami menggunakan teknologi dan framework terdepan seperti Next.js, Astro, dan Flutter untuk menghasilkan aplikasi yang cepat, aman, dan mudah diskalakan.",
+  },
+  {
+    number: "02",
+    title: "Desain Premium",
+    description:
+      "Setiap piksel dan interaksi dirancang dengan sangat hati-hati, memastikan visual yang memukau dan pengalaman pengguna yang luar biasa.",
+  },
+  {
+    number: "03",
+    title: "Kerja Sama Fleksibel",
+    description:
+      "Kami mengedepankan komunikasi transparan, pengembangan iteratif (agile), serta dukungan berkelanjutan pasca-rilis untuk kesuksesan jangka panjang.",
+  },
+];
+
+export const teamData = [
+  {
+    name: "Muhammad Kholis",
+    role: "Founder & Lead Developer",
+    avatar: "/images/team/muhammad_kholis2.jpg",
+    description:
+      "Flutter & Web Developer yang passionate dalam membangun aplikasi modern. Mahasiswa Teknik Informatika PNL dengan fokus pada software development dan teknologi kreatif.",
+    profileLink: "https://portfolio-mkholis.vercel.app/",
+  },
+];
+
+export const aboutData = {
+  experiences: [
+    {
+      company: "ZelloPOS",
+      timeframe: "2026",
+      role: "In-house Digital Product",
+      achievements: [
+        "Masalah: UMKM ritel sering kehilangan penjualan saat internet terputus dan kesulitan melacak inventaris stok secara manual.",
+        "Solusi: ZelloPOS menyediakan mode transaksi offline penuh agar operasional kasir tetap berjalan tanpa koneksi, dikombinasikan dengan sinkronisasi inventaris real-time terotomatisasi untuk meminimalkan selisih stok.",
+      ],
+    },
+    {
+      company: "ERP PT Semadam",
+      timeframe: "2026",
+      role: "Enterprise Software Solution",
+      achievements: [
+        "Masalah: Proses pencatatan logistik kelapa sawit dan pembukuan arus kas yang terfragmentasi menghambat efisiensi operasional.",
+        "Solusi: Membangun sistem ERP kustom berbasis web terintegrasi yang menyatukan logistik gudang, pencatatan produksi harian, pembukuan keuangan otomatis, serta dasbor analitik real-time.",
+      ],
+    },
+  ],
+  testimonial: {
+    quote:
+      "Sistem ERP yang dibangun oleh Parzello Tech sangat mempermudah pemantauan hasil produksi kelapa sawit dan logistik harian kami. Semua data kini terintegrasi secara real-time dan transparan.",
+    author: "PT Semadam",
+    role: "Perkebunan & Pengolahan Kelapa Sawit",
+  },
+  mission: [
+    {
+      name: "Visi Kami",
+      description:
+        "Menjadi penyedia solusi digital terpercaya yang menggabungkan inovasi desain dan keunggulan rekayasa teknologi untuk membantu transformasi bisnis di era digital.",
+    },
+    {
+      name: "Nilai Utama",
+      description:
+        "Fokus pada pengalaman pengguna (user experience), keandalan sistem, penulisan kode yang bersih dan terstruktur (clean code), serta komunikasi transparan dengan mitra.",
+    },
+  ],
+  skills: [
+    {
+      title: "Mobile App Development",
+      description:
+        "Merancang dan mengembangkan aplikasi mobile lintas platform (Android, iOS, tablet) dengan performa tinggi dan antarmuka ergonomis.",
+      tags: ["Flutter", "Dart"],
+    },
+    {
+      title: "Web & Backend Engineering",
+      description:
+        "Membangun website modern, sistem logistik, RESTful API, dan arsitektur database cloud/serverless yang andal dan aman.",
+      tags: ["Next.js", "Astro", "JavaScript", "PHP", "Python", "Firebase", "Supabase", "SQLite"],
+    },
+    {
+      title: "UI/UX & Multimedia Design",
+      description:
+        "Menerjemahkan kebutuhan bisnis menjadi wireframe fungsional, prototipe interaktif di Figma, serta aset multimedia 3D/visual.",
+      tags: ["Figma", "Photoshop", "Premiere Pro", "Blender", "Canva"],
+    },
+  ],
+};
+
+export const galleryImages = [
+  {
+    src: "/images/blog/otomatisasi-tanpa-batas-panduan-cepat-mengenal-n8n/cover.webp",
+    alt: "Otomatisasi Tanpa Batas dengan n8n",
+    caption: "Blog Cover — n8n Automation",
+  },
+  {
+    src: "/images/projects/zellopos/zellopos_banner.png",
+    alt: "ZelloPOS Banner",
+    caption: "ZelloPOS — Aplikasi Kasir Modern",
+  },
+  {
+    src: "/images/projects/centrepoint/centrepoint_banner.png",
+    alt: "Centrepoint Banner",
+    caption: "Centrepoint — UKM POLICY Mobile App",
+  },
+  {
+    src: "/images/projects/ekonsul/ekonsul1.png",
+    alt: "E-Konsul Platform",
+    caption: "E-Konsul — Digital Consultation Platform",
+  },
+  {
+    src: "/images/gallery/horizontal-1.jpg",
+    alt: "Gallery photo 1",
+    caption: "Workspace & Exploration",
+  },
+  {
+    src: "/images/gallery/horizontal-2.jpg",
+    alt: "Gallery photo 2",
+    caption: "Creative Process",
   },
 ];
