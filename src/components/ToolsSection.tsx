@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { IconType } from 'react-icons';
 import { FaFlutter } from 'react-icons/fa6';
 import { PiPaletteDuotone } from 'react-icons/pi';
@@ -27,11 +27,11 @@ interface ToolItem {
   icon: IconType;
 }
 
-const filters: { id: Category; label: string }[] = [
-  { id: 'all', label: 'Semua' },
-  { id: 'dev', label: 'IT & Dev' },
-  { id: 'design', label: 'Desain' },
-  { id: 'infra', label: 'Cloud & Auto' },
+const filters: { id: Category; label: { id: string; en: string } }[] = [
+  { id: 'all', label: { id: 'Semua', en: 'All' } },
+  { id: 'dev', label: { id: 'IT & Dev', en: 'IT & Dev' } },
+  { id: 'design', label: { id: 'Desain', en: 'Design' } },
+  { id: 'infra', label: { id: 'Cloud & Auto', en: 'Cloud & Auto' } },
 ];
 
 const tools: ToolItem[] = [
@@ -55,12 +55,28 @@ const tools: ToolItem[] = [
 
 export function ToolsSection() {
   const [selected, setSelected] = useState<Category>('all');
+  const [lang, setLang] = useState<'id' | 'en'>('id');
+
+  useEffect(() => {
+    try {
+      setLang(localStorage.getItem('lang') === 'en' ? 'en' : 'id');
+    } catch {}
+    const onLang = (e: Event) => {
+      const next = (e as CustomEvent<{ lang?: string }>).detail?.lang;
+      if (next === 'en' || next === 'id') setLang(next);
+    };
+    window.addEventListener('langchange', onLang);
+    return () => window.removeEventListener('langchange', onLang);
+  }, []);
+
   const visible = selected === 'all' ? tools : tools.filter((t) => t.category === selected);
 
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold tracking-tight">Tools yang Kami Gunakan</h2>
+        <h2 className="text-lg font-semibold tracking-tight">
+          {lang === 'en' ? 'Tools We Use' : 'Tools yang Kami Gunakan'}
+        </h2>
 
         <div className="inline-flex flex-wrap items-center gap-0.5 rounded-full border bg-muted/40 p-1">
           {filters.map((f) => {
@@ -76,7 +92,7 @@ export function ToolsSection() {
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
-                {f.label}
+                {f.label[lang]}
               </button>
             );
           })}

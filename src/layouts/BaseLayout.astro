@@ -3,6 +3,7 @@ import '../styles/global.css';
 import SeoSchema from '@/components/SeoSchema.astro';
 import { siteConfig } from '@/config/site';
 import { whatsappLink } from '@/data/site-content';
+import { translations } from '@/lib/i18n';
 import {
   PiAppWindowDuotone,
   PiBookBookmarkDuotone,
@@ -42,12 +43,12 @@ const canonicalUrl = `${siteConfig.baseURL}${path === '/' ? '' : path}`;
 const ogImageUrl = image.startsWith('http') ? image : `${siteConfig.baseURL}${image}`;
 
 const navItems = [
-  { href: '/', label: 'Beranda', icon: PiHouseDuotone },
-  { href: '/work', label: 'Proyek', icon: PiGridFourDuotone },
-  { href: '/apps', label: 'Apps', icon: PiAppWindowDuotone },
-  { href: '/about', label: 'Tentang', icon: PiUserCircleDuotone },
-  { href: '/blog', label: 'Blog', icon: PiBookBookmarkDuotone },
-  { href: '/gallery', label: 'Galeri', icon: PiImageDuotone },
+  { href: '/', label: 'Beranda', key: 'nav.home', icon: PiHouseDuotone },
+  { href: '/work', label: 'Proyek', key: 'nav.work', icon: PiGridFourDuotone },
+  { href: '/apps', label: 'Apps', key: 'nav.apps', icon: PiAppWindowDuotone },
+  { href: '/about', label: 'Tentang', key: 'nav.about', icon: PiUserCircleDuotone },
+  { href: '/blog', label: 'Blog', key: 'nav.blog', icon: PiBookBookmarkDuotone },
+  { href: '/gallery', label: 'Galeri', key: 'nav.gallery', icon: PiImageDuotone },
 ];
 
 const isActive = (href: string) =>
@@ -159,7 +160,7 @@ const isActive = (href: string) =>
                   ]}
                 >
                   <Icon className="size-3.5" />
-                  <span>{item.label}</span>
+                  <span data-i18n={item.key}>{item.label}</span>
                 </a>
               );
             })
@@ -172,10 +173,20 @@ const isActive = (href: string) =>
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
+            data-i18n="nav.contact"
             class="hidden h-8 items-center rounded-full border bg-card px-3 text-xs font-medium text-foreground transition-colors hover:bg-muted sm:inline-flex"
           >
             Kontak
           </a>
+
+          <button
+            id="lang-toggle"
+            type="button"
+            aria-label="Switch language"
+            class="inline-flex size-8 items-center justify-center rounded-full border bg-card text-[11px] font-semibold tracking-tight text-foreground transition-colors hover:bg-muted"
+          >
+            ID
+          </button>
 
           <button
             id="theme-toggle"
@@ -220,7 +231,7 @@ const isActive = (href: string) =>
                   ]}
                 >
                   <Icon className="size-4" />
-                  <span>{item.label}</span>
+                  <span data-i18n={item.key}>{item.label}</span>
                 </a>
               );
             })
@@ -231,7 +242,7 @@ const isActive = (href: string) =>
             rel="noopener noreferrer"
             class="mt-1.5 inline-flex h-9 items-center justify-center rounded-full bg-primary px-4 text-xs font-medium text-primary-foreground"
           >
-            Kontak via WhatsApp
+            <span data-i18n="nav.contactWa">Kontak via WhatsApp</span>
           </a>
         </div>
       </nav>
@@ -261,19 +272,19 @@ const isActive = (href: string) =>
           </div>
 
           <div class="space-y-2 text-xs">
-            <p class="font-semibold">Navigasi</p>
+            <p class="font-semibold" data-i18n="footer.navigation">Navigasi</p>
             <ul class="space-y-1 text-muted-foreground">
-              <li><a href="/" class="hover:text-foreground">Beranda</a></li>
-              <li><a href="/work" class="hover:text-foreground">Proyek</a></li>
-              <li><a href="/apps" class="hover:text-foreground">Apps</a></li>
-              <li><a href="/about" class="hover:text-foreground">Tentang</a></li>
-              <li><a href="/blog" class="hover:text-foreground">Blog</a></li>
-              <li><a href="/gallery" class="hover:text-foreground">Galeri</a></li>
+              <li><a href="/" class="hover:text-foreground" data-i18n="nav.home">Beranda</a></li>
+              <li><a href="/work" class="hover:text-foreground" data-i18n="nav.work">Proyek</a></li>
+              <li><a href="/apps" class="hover:text-foreground" data-i18n="nav.apps">Apps</a></li>
+              <li><a href="/about" class="hover:text-foreground" data-i18n="nav.about">Tentang</a></li>
+              <li><a href="/blog" class="hover:text-foreground" data-i18n="nav.blog">Blog</a></li>
+              <li><a href="/gallery" class="hover:text-foreground" data-i18n="nav.gallery">Galeri</a></li>
             </ul>
           </div>
 
           <div class="space-y-2 text-xs">
-            <p class="font-semibold">Terhubung</p>
+            <p class="font-semibold" data-i18n="footer.connect">Terhubung</p>
             <ul class="space-y-1.5 text-muted-foreground">
               <li><a href={siteConfig.sameAs.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaInstagram className="size-3.5" />Instagram</a></li>
               <li><a href={siteConfig.sameAs.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaGithub className="size-3.5" />GitHub</a></li>
@@ -316,7 +327,7 @@ const isActive = (href: string) =>
                 ]}
               >
                 <Icon className="size-4" />
-                <span class="truncate">{item.label}</span>
+                <span class="truncate" data-i18n={item.key}>{item.label}</span>
               </a>
             );
           })
@@ -324,7 +335,8 @@ const isActive = (href: string) =>
       </div>
     </nav>
 
-    <script is:inline>
+    <script is:inline define:vars={{ translations }}>
+      // Theme toggle
       const themeToggle = document.getElementById('theme-toggle');
       themeToggle?.addEventListener('click', () => {
         const isDark = document.documentElement.classList.toggle('dark');
@@ -333,12 +345,45 @@ const isActive = (href: string) =>
         } catch (e) {}
       });
 
+      // Mobile menu toggle
       const menuToggle = document.getElementById('mobile-menu-toggle');
       const mobileNav = document.getElementById('mobile-nav');
       menuToggle?.addEventListener('click', () => {
         const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
         menuToggle.setAttribute('aria-expanded', String(!expanded));
         mobileNav?.classList.toggle('hidden');
+      });
+
+      // Language switcher (ID / EN)
+      const langToggle = document.getElementById('lang-toggle');
+      const applyLang = (lang) => {
+        const safeLang = lang === 'en' ? 'en' : 'id';
+        document.documentElement.lang = safeLang;
+        if (langToggle) {
+          langToggle.textContent = safeLang.toUpperCase();
+        }
+        const dict = translations[safeLang] || translations.id;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+        window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: safeLang } }));
+      };
+
+      let initialLang = 'id';
+      try {
+        initialLang = localStorage.getItem('lang') === 'en' ? 'en' : 'id';
+      } catch (e) {}
+      applyLang(initialLang);
+
+      langToggle?.addEventListener('click', () => {
+        const nextLang = document.documentElement.lang === 'en' ? 'id' : 'en';
+        try {
+          localStorage.setItem('lang', nextLang);
+        } catch (e) {}
+        applyLang(nextLang);
       });
     </script>
   </body>

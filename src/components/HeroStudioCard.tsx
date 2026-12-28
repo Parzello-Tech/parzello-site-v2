@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { IconType } from 'react-icons';
 import { FaFlutter } from 'react-icons/fa6';
 import { HiArrowRight, HiOutlineRocketLaunch } from 'react-icons/hi2';
@@ -32,9 +32,9 @@ interface TagItem {
 interface TabItem {
   id: string;
   label: string;
-  title: string;
+  title: { id: string; en: string };
   href: string;
-  description: string;
+  description: { id: string; en: string };
   tags: TagItem[];
   icon: IconType;
 }
@@ -43,10 +43,12 @@ const tabs: TabItem[] = [
   {
     id: 'mobile',
     label: 'Mobile',
-    title: 'Mobile App Development',
+    title: { id: 'Mobile App Development', en: 'Mobile App Development' },
     href: '/apps',
-    description:
-      'Aplikasi mobile lintas platform Android & iOS yang cepat, offline-first, dan ergonomis seperti ZelloPOS.',
+    description: {
+      id: 'Aplikasi mobile lintas platform Android & iOS yang cepat, offline-first, dan ergonomis seperti ZelloPOS.',
+      en: 'Fast, offline-first, and ergonomic cross-platform Android & iOS mobile apps like ZelloPOS.',
+    },
     tags: [
       { name: 'Flutter', icon: FaFlutter },
       { name: 'Dart', icon: SiDart },
@@ -58,10 +60,12 @@ const tabs: TabItem[] = [
   {
     id: 'web',
     label: 'Web',
-    title: 'Web Engineering & ERP',
+    title: { id: 'Web Engineering & ERP', en: 'Web Engineering & ERP' },
     href: '/work',
-    description:
-      'Portal web modern, dashboard analitik, dan sistem ERP kustom berbasis cloud yang responsif dan SEO-friendly.',
+    description: {
+      id: 'Portal web modern, dashboard analitik, dan sistem ERP kustom berbasis cloud yang responsif dan SEO-friendly.',
+      en: 'Modern web portals, analytics dashboards, and custom cloud ERP systems built for speed and SEO.',
+    },
     tags: [
       { name: 'Next.js', icon: SiNextdotjs },
       { name: 'Astro', icon: SiAstro },
@@ -73,10 +77,12 @@ const tabs: TabItem[] = [
   {
     id: 'auto',
     label: 'Auto',
-    title: 'Integrasi & Otomatisasi',
+    title: { id: 'Integrasi & Otomatisasi', en: 'Integration & Automation' },
     href: '/blog',
-    description:
-      'Integrasi API kustom, database cloud/serverless, dan otomatisasi alur kerja bisnis menggunakan n8n.',
+    description: {
+      id: 'Integrasi API kustom, database cloud/serverless, dan otomatisasi alur kerja bisnis menggunakan n8n.',
+      en: 'Custom API integration, cloud/serverless databases, and business workflow automation with n8n.',
+    },
     tags: [
       { name: 'n8n', icon: SiN8N },
       { name: 'Supabase', icon: SiSupabase },
@@ -87,10 +93,12 @@ const tabs: TabItem[] = [
   {
     id: 'design',
     label: 'Design',
-    title: 'UI/UX & Brand System',
+    title: { id: 'UI/UX & Brand System', en: 'UI/UX & Brand System' },
     href: '/gallery',
-    description:
-      'Wireframe fungsional, design system terstruktur, prototipe interaktif di Figma, serta aset visual produk.',
+    description: {
+      id: 'Wireframe fungsional, design system terstruktur, prototipe interaktif di Figma, serta aset visual produk.',
+      en: 'Functional wireframes, structured design systems, interactive Figma prototypes, and product visuals.',
+    },
     tags: [
       { name: 'Figma', icon: SiFigma },
       { name: 'Blender', icon: SiBlender },
@@ -102,6 +110,20 @@ const tabs: TabItem[] = [
 
 export function HeroStudioCard() {
   const [activeId, setActiveId] = useState(tabs[0].id);
+  const [lang, setLang] = useState<'id' | 'en'>('id');
+
+  useEffect(() => {
+    try {
+      setLang(localStorage.getItem('lang') === 'en' ? 'en' : 'id');
+    } catch {}
+    const onLang = (e: Event) => {
+      const next = (e as CustomEvent<{ lang?: string }>).detail?.lang;
+      if (next === 'en' || next === 'id') setLang(next);
+    };
+    window.addEventListener('langchange', onLang);
+    return () => window.removeEventListener('langchange', onLang);
+  }, []);
+
   const current = tabs.find((t) => t.id === activeId) ?? tabs[0];
   const ActiveIcon = current.icon;
 
@@ -157,18 +179,18 @@ export function HeroStudioCard() {
         <div className="flex items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1.5 text-sm font-semibold">
             <ActiveIcon className="size-4 text-emerald-600 dark:text-emerald-400" />
-            <span>{current.title}</span>
+            <span>{current.title[lang]}</span>
           </div>
           <a
             href={current.href}
             className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
-            Lihat karya
+            {lang === 'en' ? 'View work' : 'Lihat karya'}
             <HiArrowRight className="size-3" />
           </a>
         </div>
 
-        <p className="text-xs leading-relaxed text-muted-foreground">{current.description}</p>
+        <p className="text-xs leading-relaxed text-muted-foreground">{current.description[lang]}</p>
 
         <div className="flex flex-wrap gap-1.5 pt-0.5">
           {current.tags.map((tag) => {
