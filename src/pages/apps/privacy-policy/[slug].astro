@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { privacyPolicies, type PrivacyPolicyEntry } from '@/data/site-content';
+
+export function getStaticPaths() {
+  return privacyPolicies.map((policy) => ({
+    params: { slug: policy.slug },
+    props: { policy },
+  }));
+}
+
+interface Props {
+  policy: PrivacyPolicyEntry;
+}
+
+const { policy } = Astro.props;
+const pageTitle = `Privacy Policy — ${policy.title}`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={policy.summary}
+  path={`/apps/privacy-policy/${policy.slug}`}
+  schemaType="webPage"
+  dateModified={policy.updatedAt}
+>
+  <article class="flex flex-col gap-4">
+    <a href={`/apps/${policy.slug}`} class="text-sm text-muted-foreground hover:text-foreground">
+      ← Kembali ke {policy.title}
+    </a>
+    <span class="text-xs font-medium text-muted-foreground">Kebijakan Privasi</span>
+    <h1 class="text-3xl font-semibold tracking-tight">{policy.title}</h1>
+    <p class="text-xs text-muted-foreground">Terakhir diperbarui: {policy.updatedAt}</p>
+    <p class="text-sm text-muted-foreground">Placeholder halaman Privacy Policy — siap untuk diisi konten lengkap.</p>
+  </article>
+</BaseLayout>

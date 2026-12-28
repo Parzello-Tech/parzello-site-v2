@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagesSeo } from '@/config/site';
+import { workProjects, type ContentEntry } from '@/data/site-content';
+
+export function getStaticPaths() {
+  return workProjects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ContentEntry;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={project.title}
+  description={project.summary}
+  path={`${pagesSeo.work.path}/${project.slug}`}
+  image={project.image}
+  ogType="article"
+  schemaType="blogPosting"
+  datePublished={project.publishedAt}
+  dateModified={project.publishedAt}
+>
+  <article class="flex flex-col gap-4">
+    <a href="/work" class="text-sm text-muted-foreground hover:text-foreground">← Projects</a>
+    <time class="text-xs text-muted-foreground" datetime={project.publishedAt}>{project.publishedAt}</time>
+    <h1 class="text-3xl font-semibold tracking-tight">{project.title}</h1>
+    <p class="max-w-2xl text-muted-foreground">{project.summary}</p>
+    <p class="text-sm text-muted-foreground">Placeholder halaman detail project — siap untuk diisi konten MDX/komponen.</p>
+  </article>
+</BaseLayout>

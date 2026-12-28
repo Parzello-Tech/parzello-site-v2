@@ -1,0 +1,63 @@
+---
+import { siteConfig } from '@/config/site';
+
+interface Props {
+  type?: 'webPage' | 'blogPosting';
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  datePublished?: string;
+  dateModified?: string;
+}
+
+const {
+  type = 'webPage',
+  title,
+  description,
+  path,
+  image = '/images/og/home.jpg',
+  datePublished,
+  dateModified,
+} = Astro.props;
+
+const canonicalUrl = `${siteConfig.baseURL}${path === '/' ? '' : path}`;
+const imageUrl = image.startsWith('http') ? image : `${siteConfig.baseURL}${image}`;
+
+const schemaTypeMap = {
+  webPage: 'WebPage',
+  blogPosting: 'BlogPosting',
+} as const;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': schemaTypeMap[type],
+  headline: title,
+  name: title,
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalUrl,
+  },
+  image: imageUrl,
+  ...(datePublished ? { datePublished } : {}),
+  ...(dateModified ? { dateModified } : {}),
+  author: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: `${siteConfig.baseURL}/about`,
+    image: `${siteConfig.baseURL}${siteConfig.avatar}`,
+  },
+  publisher: {
+    '@type': siteConfig.schema.type,
+    name: siteConfig.schema.name,
+    description: siteConfig.schema.description,
+    email: siteConfig.schema.email,
+    url: siteConfig.baseURL,
+    sameAs: Object.values(siteConfig.sameAs),
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagesSeo } from '@/config/site';
+import { appItems } from '@/data/site-content';
+---
+
+<BaseLayout
+  title={pagesSeo.apps.title}
+  description={pagesSeo.apps.description}
+  path={pagesSeo.apps.path}
+  image={pagesSeo.apps.image}
+  schemaType="webPage"
+>
+  <section class="flex flex-col gap-6">
+    <div class="space-y-2">
+      <h1 class="text-3xl font-semibold tracking-tight">{pagesSeo.apps.label}</h1>
+      <p class="text-muted-foreground">{pagesSeo.apps.description}</p>
+    </div>
+
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {
+        appItems.map((app) => (
+          <li class="rounded-lg border p-5">
+            <a href={`/apps/${app.slug}`} class="flex flex-col gap-2 hover:opacity-80">
+              {app.tag && <span class="text-xs font-medium text-muted-foreground">{app.tag}</span>}
+              <h2 class="text-lg font-medium">{app.title}</h2>
+              <p class="text-sm text-muted-foreground">{app.summary}</p>
+              <time class="text-xs text-muted-foreground" datetime={app.publishedAt}>
+                {app.publishedAt}
+              </time>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

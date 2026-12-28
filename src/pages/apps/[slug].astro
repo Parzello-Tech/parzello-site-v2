@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagesSeo } from '@/config/site';
+import { appItems, privacyPolicies, type ContentEntry } from '@/data/site-content';
+
+export function getStaticPaths() {
+  return appItems.map((app) => ({
+    params: { slug: app.slug },
+    props: { app },
+  }));
+}
+
+interface Props {
+  app: ContentEntry;
+}
+
+const { app } = Astro.props;
+const hasPrivacyPolicy = privacyPolicies.some((policy) => policy.slug === app.slug);
+---
+
+<BaseLayout
+  title={app.title}
+  description={app.summary}
+  path={`${pagesSeo.apps.path}/${app.slug}`}
+  image={app.image}
+  ogType="article"
+  schemaType="blogPosting"
+  datePublished={app.publishedAt}
+  dateModified={app.publishedAt}
+>
+  <article class="flex flex-col gap-4">
+    <a href="/apps" class="text-sm text-muted-foreground hover:text-foreground">← Apps</a>
+    {app.tag && <span class="text-xs font-medium text-muted-foreground">{app.tag}</span>}
+    <h1 class="text-3xl font-semibold tracking-tight">{app.title}</h1>
+    <p class="max-w-2xl text-muted-foreground">{app.summary}</p>
+    {
+      hasPrivacyPolicy && (
+        <a
+          href={`/apps/privacy-policy/${app.slug}`}
+          class="text-sm underline underline-offset-4 hover:opacity-80"
+        >
+          Privacy Policy
+        </a>
+      )
+    }
+    <p class="text-sm text-muted-foreground">Placeholder halaman detail aplikasi — siap untuk diisi konten &amp; screenshot.</p>
+  </article>
+</BaseLayout>

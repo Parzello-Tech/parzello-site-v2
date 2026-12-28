@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagesSeo } from '@/config/site';
+---
+
+<BaseLayout
+  title={pagesSeo.gallery.title}
+  description={pagesSeo.gallery.description}
+  path={pagesSeo.gallery.path}
+  image={pagesSeo.gallery.image}
+  schemaType="webPage"
+>
+  <section class="flex flex-col gap-4">
+    <h1 class="text-3xl font-semibold tracking-tight">{pagesSeo.gallery.title}</h1>
+    <p class="max-w-2xl text-muted-foreground">{pagesSeo.gallery.description}</p>
+    <p class="text-sm text-muted-foreground">Placeholder halaman Gallery — siap untuk diisi koleksi foto.</p>
+  </section>
+</BaseLayout>

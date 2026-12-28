@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagesSeo, siteConfig } from '@/config/site';
+---
+
+<BaseLayout
+  title={pagesSeo.dataDeletion.title}
+  description={pagesSeo.dataDeletion.description}
+  path={pagesSeo.dataDeletion.path}
+  schemaType="webPage"
+>
+  <section class="flex flex-col gap-4">
+    <a href="/" class="text-sm text-muted-foreground hover:text-foreground">← Kembali ke Beranda</a>
+    <h1 class="text-3xl font-semibold tracking-tight">
+      Permintaan Penghapusan Akun &amp; Data (Data Deletion)
+    </h1>
+    <p class="max-w-2xl text-muted-foreground">{pagesSeo.dataDeletion.description}</p>
+    <p class="text-sm text-muted-foreground">
+      Placeholder halaman Data Deletion — kontak resmi:{' '}
+      <a href={`mailto:${siteConfig.email}`} class="underline underline-offset-4">
+        {siteConfig.email}
+      </a>
+      .
+    </p>
+  </section>
+</BaseLayout>

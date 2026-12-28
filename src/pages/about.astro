@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { pagesSeo } from '@/config/site';
+---
+
+<BaseLayout
+  title={pagesSeo.about.title}
+  description={pagesSeo.about.description}
+  path={pagesSeo.about.path}
+  image={pagesSeo.about.image}
+  schemaType="webPage"
+>
+  <section class="flex flex-col gap-4">
+    <h1 class="text-3xl font-semibold tracking-tight">{pagesSeo.about.title}</h1>
+    <p class="max-w-2xl text-muted-foreground">{pagesSeo.about.description}</p>
+    <p class="text-sm text-muted-foreground">Placeholder halaman About — siap untuk diisi konten dan desain.</p>
+  </section>
+</BaseLayout>
