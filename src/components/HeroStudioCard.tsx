@@ -1,115 +1,53 @@
 import { useEffect, useState } from 'react';
-import type { IconType } from 'react-icons';
-import { FaFlutter } from 'react-icons/fa6';
-import { HiArrowRight, HiOutlineRocketLaunch } from 'react-icons/hi2';
-import {
-  PiDeviceMobileDuotone,
-  PiFlowArrowDuotone,
-  PiGlobeDuotone,
-  PiPaletteDuotone,
-} from 'react-icons/pi';
-import {
-  SiAstro,
-  SiBlender,
-  SiDart,
-  SiFigma,
-  SiFirebase,
-  SiN8N,
-  SiNextdotjs,
-  SiPython,
-  SiReact,
-  SiSqlite,
-  SiSupabase,
-  SiTypescript,
-} from 'react-icons/si';
-import { siteConfig } from '@/config/site';
+import { HiArrowUpRight } from 'react-icons/hi2';
 
-interface TagItem {
-  name: string;
-  icon: IconType;
-}
-
-interface TabItem {
-  id: string;
-  label: string;
+interface CapabilityItem {
+  index: string;
   title: { id: string; en: string };
+  summary: { id: string; en: string };
   href: string;
-  description: { id: string; en: string };
-  tags: TagItem[];
-  icon: IconType;
 }
 
-const tabs: TabItem[] = [
+const capabilities: CapabilityItem[] = [
   {
-    id: 'mobile',
-    label: 'Mobile',
-    title: { id: 'Mobile App Development', en: 'Mobile App Development' },
+    index: '01',
+    title: { id: 'Mobile Apps', en: 'Mobile Apps' },
+    summary: {
+      id: 'Android & iOS offline-first seperti ZelloPOS',
+      en: 'Offline-first Android & iOS apps like ZelloPOS',
+    },
     href: '/apps',
-    description: {
-      id: 'Aplikasi mobile lintas platform Android & iOS yang cepat, offline-first, dan ergonomis seperti ZelloPOS.',
-      en: 'Fast, offline-first, and ergonomic cross-platform Android & iOS mobile apps like ZelloPOS.',
-    },
-    tags: [
-      { name: 'Flutter', icon: FaFlutter },
-      { name: 'Dart', icon: SiDart },
-      { name: 'SQLite', icon: SiSqlite },
-      { name: 'Firebase', icon: SiFirebase },
-    ],
-    icon: PiDeviceMobileDuotone,
   },
   {
-    id: 'web',
-    label: 'Web',
-    title: { id: 'Web Engineering & ERP', en: 'Web Engineering & ERP' },
+    index: '02',
+    title: { id: 'Web & ERP', en: 'Web & ERP' },
+    summary: {
+      id: 'Portal web, dashboard, dan sistem cloud kustom',
+      en: 'Web portals, dashboards, and custom cloud systems',
+    },
     href: '/work',
-    description: {
-      id: 'Portal web modern, dashboard analitik, dan sistem ERP kustom berbasis cloud yang responsif dan SEO-friendly.',
-      en: 'Modern web portals, analytics dashboards, and custom cloud ERP systems built for speed and SEO.',
-    },
-    tags: [
-      { name: 'Next.js', icon: SiNextdotjs },
-      { name: 'Astro', icon: SiAstro },
-      { name: 'React', icon: SiReact },
-      { name: 'TypeScript', icon: SiTypescript },
-    ],
-    icon: PiGlobeDuotone,
   },
   {
-    id: 'auto',
-    label: 'Auto',
-    title: { id: 'Integrasi & Otomatisasi', en: 'Integration & Automation' },
+    index: '03',
+    title: { id: 'Automation', en: 'Automation' },
+    summary: {
+      id: 'Integrasi API dan alur kerja bisnis otomatis',
+      en: 'API integrations and automated business workflows',
+    },
     href: '/blog',
-    description: {
-      id: 'Integrasi API kustom, database cloud/serverless, dan otomatisasi alur kerja bisnis menggunakan n8n.',
-      en: 'Custom API integration, cloud/serverless databases, and business workflow automation with n8n.',
-    },
-    tags: [
-      { name: 'n8n', icon: SiN8N },
-      { name: 'Supabase', icon: SiSupabase },
-      { name: 'Python', icon: SiPython },
-    ],
-    icon: PiFlowArrowDuotone,
   },
   {
-    id: 'design',
-    label: 'Design',
-    title: { id: 'UI/UX & Brand System', en: 'UI/UX & Brand System' },
-    href: '/gallery',
-    description: {
-      id: 'Wireframe fungsional, design system terstruktur, prototipe interaktif di Figma, serta aset visual produk.',
-      en: 'Functional wireframes, structured design systems, interactive Figma prototypes, and product visuals.',
+    index: '04',
+    title: { id: 'UI/UX & Brand', en: 'UI/UX & Brand' },
+    summary: {
+      id: 'Design system, prototipe, dan visual produk',
+      en: 'Design systems, prototypes, and product visuals',
     },
-    tags: [
-      { name: 'Figma', icon: SiFigma },
-      { name: 'Blender', icon: SiBlender },
-      { name: 'UI/UX', icon: PiPaletteDuotone },
-    ],
-    icon: PiPaletteDuotone,
+    href: '/gallery',
   },
 ];
 
 export function HeroStudioCard() {
-  const [activeId, setActiveId] = useState(tabs[0].id);
   const [lang, setLang] = useState<'id' | 'en'>('id');
 
   useEffect(() => {
@@ -124,89 +62,38 @@ export function HeroStudioCard() {
     return () => window.removeEventListener('langchange', onLang);
   }, []);
 
-  const current = tabs.find((t) => t.id === activeId) ?? tabs[0];
-  const ActiveIcon = current.icon;
-
   return (
-    <div className="overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-xs">
-      {/* Identity header */}
-      <div className="flex items-center gap-3.5 p-4">
-        <img
-          src={siteConfig.avatar}
-          alt={siteConfig.name}
-          className="size-12 shrink-0 rounded-full border object-cover"
-        />
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold">{siteConfig.name}</p>
-          <p className="truncate text-xs text-muted-foreground">@parzello.tech • Studio</p>
-          <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-            <HiOutlineRocketLaunch className="size-3" />
-            Product Studio &amp; Digital Agency
-          </p>
-        </div>
+    <div className="overflow-hidden rounded-2xl border bg-card text-card-foreground">
+      <div className="flex items-center justify-between border-b px-5 py-3">
+        <span className="text-[11px] font-medium uppercase tracking-widest text-muted-foreground">
+          {lang === 'en' ? 'Capabilities' : 'Kapabilitas'}
+        </span>
+        <span className="font-mono text-[11px] text-muted-foreground">01—04</span>
       </div>
 
-      {/* 4-tab bar */}
-      <div className="grid grid-cols-4 border-y bg-muted/30" role="tablist" aria-label="Layanan utama">
-        {tabs.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = tab.id === activeId;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              onClick={() => setActiveId(tab.id)}
-              className={`relative flex flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-medium transition-colors ${
-                isActive
-                  ? 'bg-background text-foreground'
-                  : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
-              }`}
-            >
-              <Icon className={`size-4 ${isActive ? 'text-emerald-600 dark:text-emerald-400' : ''}`} />
-              <span>{tab.label}</span>
-              {isActive && (
-                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-foreground" aria-hidden="true" />
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Tab detail content */}
-      <div className="space-y-3 p-4" role="tabpanel">
-        <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-1.5 text-sm font-semibold">
-            <ActiveIcon className="size-4 text-emerald-600 dark:text-emerald-400" />
-            <span>{current.title[lang]}</span>
-          </div>
+      <nav aria-label={lang === 'en' ? 'Core capabilities' : 'Layanan utama'} className="divide-y">
+        {capabilities.map((item) => (
           <a
-            href={current.href}
-            className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            key={item.index}
+            href={item.href}
+            className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40"
           >
-            {lang === 'en' ? 'View work' : 'Lihat karya'}
-            <HiArrowRight className="size-3" />
+            <div className="flex min-w-0 items-baseline gap-3.5">
+              <span className="font-mono text-[11px] text-muted-foreground/70">{item.index}</span>
+              <div className="min-w-0">
+                <p className="text-sm font-medium tracking-tight text-foreground">
+                  {item.title[lang]}
+                </p>
+                <p className="truncate text-xs text-muted-foreground">{item.summary[lang]}</p>
+              </div>
+            </div>
+            <HiArrowUpRight
+              className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+              aria-hidden="true"
+            />
           </a>
-        </div>
-
-        <p className="text-xs leading-relaxed text-muted-foreground">{current.description[lang]}</p>
-
-        <div className="flex flex-wrap gap-1.5 pt-0.5">
-          {current.tags.map((tag) => {
-            const TagIcon = tag.icon;
-            return (
-              <span
-                key={tag.name}
-                className="inline-flex items-center gap-1.5 rounded-md border bg-muted/50 px-2 py-0.5 text-[11px] font-medium text-foreground/85"
-              >
-                <TagIcon className="size-3 text-muted-foreground" />
-                <span>{tag.name}</span>
-              </span>
-            );
-          })}
-        </div>
-      </div>
+        ))}
+      </nav>
     </div>
   );
 }
