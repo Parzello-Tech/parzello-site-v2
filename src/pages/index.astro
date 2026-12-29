@@ -151,7 +151,7 @@ const stats = [
 
       <div class="grid gap-4 md:grid-cols-3">
         {
-          [...workProjects, ...appItems].map((item) => {
+          [...workProjects.slice(0, 1), ...appItems.slice(0, 2)].map((item) => {
             const isWork = workProjects.some((w) => w.slug === item.slug);
             const href = isWork ? `/work/${item.slug}` : `/apps/${item.slug}`;
             return (

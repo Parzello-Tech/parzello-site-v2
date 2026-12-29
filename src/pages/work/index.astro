@@ -1,10 +1,32 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { pagesSeo } from '@/config/site';
 import { workProjects } from '@/data/site-content';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Check } from 'lucide-react';
+import { FaFlutter } from 'react-icons/fa6';
+import {
+  SiDart,
+  SiFirebase,
+  SiNextdotjs,
+  SiReact,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+} from 'react-icons/si';
+
+const techIcons: Record<string, any> = {
+  'Next.js': SiNextdotjs,
+  TypeScript: SiTypescript,
+  Tailwind: SiTailwindcss,
+  Supabase: SiSupabase,
+  Flutter: FaFlutter,
+  Dart: SiDart,
+  Firebase: SiFirebase,
+  React: SiReact,
+};
 ---
 
 <BaseLayout
@@ -14,53 +36,156 @@ import { ArrowRight } from 'lucide-react';
   image={pagesSeo.work.image}
   schemaType="webPage"
 >
-  <section class="flex flex-col gap-10">
-    <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
-      <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-        Portfolio
-      </span>
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{pagesSeo.work.title}</h1>
-      <p class="text-sm text-muted-foreground sm:text-base">{pagesSeo.work.description}</p>
+  <section class="relative flex flex-col gap-10">
+    <!-- Subtle ambient brand glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[420px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]"
+    >
+      <div
+        class="absolute left-[10%] top-[4%] h-[320px] w-[42%] rounded-full bg-brand/[0.06] blur-[110px] dark:bg-brand/[0.11]"
+      ></div>
+      <div
+        class="absolute right-[10%] top-[8%] h-[300px] w-[40%] rounded-full bg-brand-accent/[0.045] blur-[120px] dark:bg-brand-accent/[0.07]"
+      ></div>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-2">
+    <!-- Header -->
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-3 text-center">
+      <Badge
+        variant="outline"
+        className="gap-1.5 rounded-full bg-card/20 px-3 py-1 text-[11px] font-medium text-foreground backdrop-blur-sm"
+      >
+        <Briefcase className="size-3 text-muted-foreground" />
+        <span>{workProjects.length} Proyek Software</span>
+      </Badge>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{pagesSeo.work.label}</h1>
+      <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {pagesSeo.work.description}
+      </p>
+    </div>
+
+    <!-- 3-Column Detailed Cards Grid -->
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         workProjects.map((project) => (
-          <a href={`/work/${project.slug}`} class="group block md:col-span-2">
-            <Card className="overflow-hidden transition-colors hover:bg-muted/20">
-              <div class="grid md:grid-cols-5">
-                {project.image && (
-                  <div class="aspect-video overflow-hidden border-b bg-muted md:col-span-3 md:border-r md:border-b-0">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
+          <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/[0.06]">
+            <!-- Image Header with Floating Badges -->
+            <a href={`/work/${project.slug}`} class="relative block aspect-[16/10] overflow-hidden border-b bg-muted">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                />
+              )}
+              <div class="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+                {project.tag && (
+                  <span class="rounded-md bg-zinc-900/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                    {project.tag}
+                  </span>
+                )}
+                {project.featured && (
+                  <span class="rounded-md border border-brand/30 bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand backdrop-blur-sm">
+                    Unggulan
+                  </span>
+                )}
+              </div>
+              <span class="absolute right-3 top-3 rounded-md bg-black/55 px-2 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-sm">
+                {project.publishedAt.slice(0, 4)}
+              </span>
+            </a>
+
+            <!-- Card Body -->
+            <div class="flex flex-1 flex-col justify-between gap-4 p-5">
+              <div class="space-y-3">
+                <div class="space-y-1.5">
+                  <a href={`/work/${project.slug}`} class="block">
+                    <h2 class="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight transition-colors group-hover:text-brand">
+                      {project.title}
+                    </h2>
+                  </a>
+                  <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    {project.summary}
+                  </p>
+                </div>
+
+                {/* Feature Highlights */}
+                {project.highlights && project.highlights.length > 0 && (
+                  <ul class="space-y-1.5 pt-1">
+                    {project.highlights.map((item) => (
+                      <li class="flex items-start gap-2 text-xs text-muted-foreground">
+                        <Check className="mt-0.5 size-3.5 shrink-0 text-brand/80" />
+                        <span class="line-clamp-1">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <!-- Footer: Tech Stack Icons + Action Button -->
+              <div class="space-y-3 border-t pt-3.5">
+                {project.techStack && project.techStack.length > 0 && (
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    {project.techStack.map((tech) => {
+                      const TechIcon = techIcons[tech];
+                      return (
+                        <span
+                          title={tech}
+                          class="inline-flex size-7 items-center justify-center rounded-md border bg-muted/40 text-muted-foreground transition-colors hover:border-brand/30 hover:text-foreground"
+                        >
+                          {TechIcon ? (
+                            <TechIcon className="size-3.5" />
+                          ) : (
+                            <span class="text-[9px] font-semibold">{tech.slice(0, 2)}</span>
+                          )}
+                        </span>
+                      );
+                    })}
                   </div>
                 )}
-                <div class="flex flex-col justify-center gap-3 p-6 md:col-span-2">
-                  <div class="flex items-center gap-2">
-                    {project.tag && <Badge variant="secondary">{project.tag}</Badge>}
-                    <time class="text-xs text-muted-foreground" datetime={project.publishedAt}>
-                      {project.publishedAt}
-                    </time>
-                  </div>
-                  <CardTitle className="text-xl">{project.title}</CardTitle>
-                  <CardDescription className="text-sm leading-relaxed">
-                    {project.summary}
-                  </CardDescription>
-                  <CardFooter className="p-0 pt-2">
-                    <span class="inline-flex items-center gap-1 text-sm font-medium">
-                      Lihat studi kasus
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
-                  </CardFooter>
+
+                <div class="flex items-center gap-2">
+                  <a href={`/work/${project.slug}`} class="inline-flex">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-8 rounded-lg border-border bg-card px-3 text-xs font-medium hover:border-brand/40 hover:bg-brand/[0.05] hover:text-brand"
+                    >
+                      Lihat Detail
+                    </Button>
+                  </a>
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Buka studi kasus ${project.title}`}
+                      class="inline-flex size-8 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand"
+                    >
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
-            </Card>
-          </a>
+            </div>
+          </Card>
         ))
       }
+    </div>
+
+    <!-- Link to full portfolio -->
+    <div class="flex justify-center pt-2">
+      <a
+        href="https://kholis.parzello.my.id/projects"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full border bg-card px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
+      >
+        Lihat portofolio lengkap di kholis.parzello.my.id
+        <ArrowUpRight className="size-3.5" />
+      </a>
     </div>
   </section>
 </BaseLayout>

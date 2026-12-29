@@ -7,6 +7,7 @@ import { Separator } from '@/components/ui/separator';
 import { pagesSeo, siteConfig } from '@/config/site';
 import { appItems, privacyPolicies, type ContentEntry } from '@/data/site-content';
 import { loadMarkdownHtml } from '@/lib/markdown';
+import { FaGooglePlay } from 'react-icons/fa6';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -46,7 +47,8 @@ const platform = isPlayStore
       ? 'Web'
       : 'Mobile';
 const primaryCtaLabel = isPlayStore ? 'Play Store' : isDirectDownload ? 'Unduh Gratis' : 'Open App';
-const PrimaryIcon = isDirectDownload ? Download : ExternalLink;
+const PrimaryIcon = isDirectDownload ? Download : isPlayStore ? FaGooglePlay : ExternalLink;
+const showSeparatePlayStore = Boolean(app.playStore && app.playStore !== app.link);
 const PlatformIcon = isDirectDownload ? MonitorSmartphone : Smartphone;
 const appName = app.title.split(' — ')[0].split(':')[0];
 const screenshots = (app.images || []).slice(1);
@@ -101,7 +103,7 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
               </Badge>
             )
           }
-          <Badge variant="outline" className="gap-1.5 rounded-full bg-card px-2.5 py-0.5 text-[11px] text-muted-foreground">
+          <Badge variant="outline" className="gap-1.5 rounded-full bg-card/20 px-2.5 py-0.5 text-[11px] text-muted-foreground backdrop-blur-sm">
             <PlatformIcon className="size-3" />
             {platform}
           </Badge>
@@ -120,6 +122,16 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
                 <Button variant="outline" size="lg" className="gap-2 rounded-full border-brand/40 bg-card px-5 text-brand hover:border-brand hover:bg-brand/[0.06] hover:text-brand">
                   <PrimaryIcon className="size-4" />
                   {primaryCtaLabel}
+                </Button>
+              </a>
+            )
+          }
+          {
+            showSeparatePlayStore && (
+              <a href={app.playStore} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="lg" className="gap-2 rounded-full bg-card px-5">
+                  <FaGooglePlay className="size-3.5" />
+                  Play Store
                 </Button>
               </a>
             )
@@ -160,7 +172,7 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
 
     <!-- Structured Specs Grid -->
     <section class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      <Card className="flex flex-col gap-1.5 rounded-xl p-4 shadow-xs">
+      <Card className="flex flex-col gap-1.5 rounded-xl bg-card/20 p-4 shadow-xs backdrop-blur-sm">
         <span class="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
           <PlatformIcon className="size-3.5 text-brand" />
           Platform
@@ -168,7 +180,7 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
         <span class="truncate text-sm font-semibold">{platform}</span>
       </Card>
 
-      <Card className="flex flex-col gap-1.5 rounded-xl p-4 shadow-xs">
+      <Card className="flex flex-col gap-1.5 rounded-xl bg-card/20 p-4 shadow-xs backdrop-blur-sm">
         <span class="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
           <Calendar className="size-3.5 text-brand" />
           Diperbarui
@@ -178,7 +190,7 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
 
       {
         app.techStack && app.techStack.length > 0 && (
-          <Card className="col-span-2 flex flex-col gap-2 rounded-xl p-4 shadow-xs">
+          <Card className="col-span-2 flex flex-col gap-2 rounded-xl bg-card/20 p-4 shadow-xs backdrop-blur-sm">
             <span class="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               Tech Stack
             </span>
@@ -196,14 +208,14 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
 
     <!-- Content + Sticky Sidebar -->
     <section class="grid items-start gap-6 lg:grid-cols-12">
-      <Card className="rounded-2xl shadow-xs lg:col-span-8">
+      <Card className="rounded-2xl bg-card/20 shadow-xs backdrop-blur-sm lg:col-span-8">
         <CardContent className="p-6 sm:p-8">
           <div class="prose-shadcn" set:html={contentHtml} />
         </CardContent>
       </Card>
 
       <aside class="space-y-4 lg:sticky lg:top-20 lg:col-span-4">
-        <Card className="space-y-4 rounded-2xl p-5 shadow-xs">
+        <Card className="space-y-4 rounded-2xl bg-card/20 p-5 shadow-xs backdrop-blur-sm">
           <div class="space-y-1">
             <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Mulai Gunakan
@@ -220,6 +232,16 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
                   <Button variant="outline" className="w-full gap-2 rounded-full border-brand/40 bg-card text-brand hover:border-brand hover:bg-brand/[0.06] hover:text-brand">
                     <PrimaryIcon className="size-4" />
                     {primaryCtaLabel}
+                  </Button>
+                </a>
+              )
+            }
+            {
+              showSeparatePlayStore && (
+                <a href={app.playStore} target="_blank" rel="noopener noreferrer" class="w-full">
+                  <Button variant="outline" className="w-full gap-2 rounded-full">
+                    <FaGooglePlay className="size-3.5" />
+                    Google Play
                   </Button>
                 </a>
               )
@@ -250,7 +272,7 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
 
         {
           teamMember && (
-            <Card className="rounded-2xl p-5 shadow-xs">
+            <Card className="rounded-2xl bg-card/20 p-5 shadow-xs backdrop-blur-sm">
               <p class="mb-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Dibuat Oleh
               </p>
@@ -332,6 +354,14 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
                   </Button>
                 </a>
               )}
+              {showSeparatePlayStore && (
+                <a href={app.playStore} target="_blank" rel="noopener noreferrer">
+                  <Button variant="outline" size="lg" className="gap-2 rounded-full bg-card px-6">
+                    <FaGooglePlay className="size-3.5" />
+                    Play Store
+                  </Button>
+                </a>
+              )}
               {app.website && (
                 <a href={app.website} target="_blank" rel="noopener noreferrer">
                   <Button variant="outline" size="lg" className="gap-2 rounded-full bg-card px-6">
@@ -361,7 +391,7 @@ const otherApps = appItems.filter((item) => item.slug !== app.slug);
           <div class="grid gap-4 sm:grid-cols-2">
             {otherApps.map((other) => (
               <a href={`/apps/${other.slug}`} class="group block">
-                <Card className="flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/[0.05]">
+                <Card className="flex h-full flex-col overflow-hidden rounded-2xl bg-card/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/[0.05]">
                   {other.image && (
                     <div class="aspect-video overflow-hidden border-b bg-muted">
                       <img

@@ -14,9 +14,12 @@ export interface ContentEntry {
   images?: string[];
   tag?: string;
   link?: string;
+  playStore?: string;
   website?: string;
   privacyPolicy?: boolean;
   techStack?: string[];
+  highlights?: string[];
+  featured?: boolean;
   team?: TeamMember[];
 }
 
@@ -53,14 +56,22 @@ export const blogPosts: ContentEntry[] = [
 
 export const workProjects: ContentEntry[] = [
   {
-    slug: "e-konsul-digital-consultation-platform",
-    title: "E-Konsul — Digital Consultation Platform",
+    slug: "sistem-erp-pt-semadam",
+    title: "PT Semadam ERP System",
     summary:
-      "Platform konsultasi digital yang memudahkan mahasiswa dan dosen untuk terhubung secara online melalui antarmuka modern, fitur chat real-time, serta sistem manajemen jadwal dan bimbingan yang efisien.",
-    publishedAt: "2025-11-02",
-    image: "/images/projects/ekonsul/ekonsul1.png",
-    images: ["/images/projects/ekonsul/ekonsul1.png"],
-    tag: "Web Platform",
+      "Sistem Enterprise Resource Planning (ERP) berbasis web untuk PT Semadam yang mengintegrasikan inventori, transaksi, logistik gudang, produksi harian, dan pelaporan berbasis peran.",
+    publishedAt: "2026-01-01",
+    image: "/images/projects/portfolio/erp-pt-semadam.webp",
+    images: ["/images/projects/portfolio/erp-pt-semadam.webp"],
+    tag: "ERP System",
+    featured: true,
+    highlights: [
+      "Manajemen inventori & logistik gudang",
+      "Pencatatan produksi & transaksi harian",
+      "Pelaporan analitik berbasis peran",
+    ],
+    techStack: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+    link: "https://kholis.parzello.my.id/projects/it/sistem-erp-pt-semadam",
     team: [
       {
         name: "Muhammad Kholis",
@@ -73,6 +84,164 @@ export const workProjects: ContentEntry[] = [
         role: "Development Team",
         avatar: "/images/parzello.png",
         linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
+  },
+  {
+    slug: "e-konsul-digital-consultation-platform",
+    title: "E-Konsul — Digital Consultation Platform",
+    summary:
+      "Platform konsultasi digital yang memudahkan mahasiswa dan dosen untuk terhubung secara online melalui antarmuka modern, fitur chat real-time, serta sistem manajemen jadwal dan bimbingan yang efisien.",
+    publishedAt: "2025-11-02",
+    image: "/images/projects/ekonsul/ekonsul1.png",
+    images: ["/images/projects/ekonsul/ekonsul1.png"],
+    tag: "Web Platform",
+    featured: true,
+    highlights: [
+      "Chat real-time mahasiswa & dosen",
+      "Manajemen jadwal & sesi bimbingan",
+      "Antarmuka web & mobile responsif",
+    ],
+    techStack: ["Flutter", "Firebase", "React", "Tailwind"],
+    link: "https://kholis.parzello.my.id/projects/it/e-konsul-pnl",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Fullstack Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+      {
+        name: "Parzello Tech",
+        role: "Development Team",
+        avatar: "/images/parzello.png",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
+  },
+  {
+    slug: "parzello-website",
+    title: "Parzello Digital Agency Website",
+    summary:
+      "Website resmi digital agency Parzello Tech yang menampilkan layanan, studi kasus, dan desain antarmuka berorientasi konversi.",
+    publishedAt: "2025-01-01",
+    image: "/images/projects/portfolio/parzello-website.webp",
+    images: ["/images/projects/portfolio/parzello-website.webp"],
+    tag: "Web Development",
+    highlights: [
+      "Showcase layanan & studi kasus klien",
+      "Desain antarmuka berorientasi konversi",
+      "Transisi halus & optimasi SEO",
+    ],
+    techStack: ["Next.js", "TypeScript", "Tailwind"],
+    link: "https://kholis.parzello.my.id/projects/it/parzello-website",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Frontend Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
+  },
+  {
+    slug: "centrepoint",
+    title: "Centrepoint — UKM POLICY Mobile App",
+    summary:
+      "Aplikasi mobile resmi UKM POLICY berbasis Flutter dengan desain Neo-Brutalism — manajemen absensi QR, keuangan kas, poin partisipasi, berita, dan panel admin dalam satu platform.",
+    publishedAt: "2024-11-20",
+    image: "/images/projects/centrepoint/centrepoint_banner.png",
+    images: ["/images/projects/centrepoint/centrepoint_banner.png"],
+    tag: "Mobile App",
+    privacyPolicy: true,
+    highlights: [
+      "Absensi QR & poin partisipasi anggota",
+      "Manajemen keuangan kas & berita",
+      "Panel admin & desain Neo-Brutalism",
+    ],
+    techStack: ["Flutter", "Dart", "Firebase"],
+    link: "https://kholis.parzello.my.id/projects/it/centrepoint-policy-app",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Mobile Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
+  },
+  {
+    slug: "ukm-policy-website",
+    title: "UKM POLICY Official Website",
+    summary:
+      "Website resmi responsif untuk Politeknik Linux Community (UKM POLICY) yang mendukung pengelolaan konten event, artikel, dan organisasi secara dinamis.",
+    publishedAt: "2024-01-01",
+    image: "/images/projects/portfolio/ukm-policy-website.webp",
+    images: ["/images/projects/portfolio/ukm-policy-website.webp"],
+    tag: "Web Platform",
+    highlights: [
+      "Manajemen event & artikel dinamis",
+      "Profil organisasi UKM POLICY",
+      "Tampilan responsif desktop & mobile",
+    ],
+    techStack: ["Next.js", "React", "Tailwind"],
+    link: "https://kholis.parzello.my.id/projects/it/ukm-policy-website",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Web Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
+  },
+  {
+    slug: "emergency-center-emter",
+    title: "Emergency Center (EMTER)",
+    summary:
+      "Aplikasi mobile tanggap darurat dengan fitur chat real-time, peta lokasi langsung (live location), dan panggilan cepat satu ketukan.",
+    publishedAt: "2024-01-01",
+    image: "/images/projects/portfolio/emter.webp",
+    images: ["/images/projects/portfolio/emter.webp"],
+    tag: "Mobile App",
+    highlights: [
+      "Chat darurat real-time",
+      "Peta lokasi langsung (live location)",
+      "Panggilan cepat satu ketukan",
+    ],
+    techStack: ["Flutter", "Dart", "Firebase"],
+    link: "https://kholis.parzello.my.id/projects/it/emergency-center-emter",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Mobile Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
+  },
+  {
+    slug: "sipaling-delivery",
+    title: "Sipaling Delivery App",
+    summary:
+      "Aplikasi mobile layanan pengantaran berbasis Flutter yang berfokus pada pola UI/UX bersih, modern, dan alur pemesanan yang mulus.",
+    publishedAt: "2023-01-01",
+    image: "/images/projects/portfolio/sipaling-delivery.webp",
+    images: ["/images/projects/portfolio/sipaling-delivery.webp"],
+    tag: "Mobile App",
+    highlights: [
+      "UI/UX pengantaran bersih & modern",
+      "Alur pemesanan cepat & ringkas",
+      "Komponen mobile responsif",
+    ],
+    techStack: ["Flutter", "Dart"],
+    link: "https://kholis.parzello.my.id/projects/it/sipaling-delivery",
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Mobile Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
   },
@@ -99,6 +268,7 @@ export const appItems: ContentEntry[] = [
     ],
     tag: "POS App",
     link: "https://zellopos.parzello.my.id/download",
+    playStore: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
     website: "https://zellopos.parzello.my.id/",
     privacyPolicy: true,
     techStack: ["Tauri v2", "Rust", "React 19", "Tailwind v4", "SQLite", "Supabase"],
@@ -121,32 +291,13 @@ export const appItems: ContentEntry[] = [
     images: ["/images/projects/ticzy/ticzy_banner.jpg"],
     tag: "Finance App",
     link: "https://play.google.com/store/apps/details?id=com.parzello.ticzy.finance",
+    playStore: "https://play.google.com/store/apps/details?id=com.parzello.ticzy.finance",
     privacyPolicy: true,
     techStack: ["Flutter", "Dart", "SQLite", "Supabase"],
     team: [
       {
         name: "Muhammad Kholis",
         role: "Founder & Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
-        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
-      },
-    ],
-  },
-  {
-    slug: "centrepoint",
-    title: "Centrepoint — UKM POLICY Mobile App",
-    summary:
-      "Aplikasi mobile resmi UKM POLICY berbasis Flutter dengan desain Neo-Brutalism — manajemen absensi QR, keuangan kas, poin partisipasi, berita, dan panel admin dalam satu platform.",
-    publishedAt: "2024-11-20",
-    image: "/images/projects/centrepoint/centrepoint_banner.png",
-    images: ["/images/projects/centrepoint/centrepoint_banner.png"],
-    tag: "Mobile App",
-    privacyPolicy: true,
-    techStack: ["Flutter", "Dart"],
-    team: [
-      {
-        name: "Muhammad Kholis",
-        role: "Mobile Developer",
         avatar: "/images/team/muhammad_kholis2.jpg",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
