@@ -36,11 +36,29 @@ export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURICom
 
 export const blogPosts: ContentEntry[] = [
   {
+    slug: "mengenal-blood-programming-language",
+    title:
+      "Mengenal Blood: Bahasa Pemrograman Sistem Cepat dengan Typed Effects & Built-in Verification",
+    summary:
+      "Blood adalah bahasa pemrograman sistem open-source tanpa garbage collector yang menawarkan memory safety tanpa lifetime parameter, typed effects, verifikasi bawaan, hingga ukuran WebAssembly lebih kecil dari Rust.",
+    publishedAt: "2026-12-30",
+    image: "/images/blog/mengenal-blood-programming-language/cover.webp",
+    tag: "Programming",
+    team: [
+      {
+        name: "Parzello Tech",
+        role: "Editorial Team",
+        avatar: "/images/parzello.webp",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
+  },
+  {
     slug: "kenapa-brand-besar-beralih-ke-rust",
     title: "Kenapa Banyak Brand Besar Beralih & Rebuild Software ke Rust?",
     summary:
       "Dari Cloudflare, Discord, Figma, hingga tool modern seperti uv, Ruff, dan Biome — ini alasan mengapa Rust menjadi pilihan utama untuk membangun ulang software agar jauh lebih ringan, kencang, dan aman.",
-    publishedAt: "2026-12-30",
+    publishedAt: "2026-12-29",
     image: "/images/blog/kenapa-brand-besar-beralih-ke-rust/cover.webp",
     tag: "Rust",
     team: [
@@ -53,14 +71,14 @@ export const blogPosts: ContentEntry[] = [
     ],
   },
   {
-    slug: "mengenal-blood-programming-language",
+    slug: "mengenal-zword-reverse-engineering-ai-agents",
     title:
-      "Mengenal Blood: Bahasa Pemrograman Sistem Cepat dengan Typed Effects & Built-in Verification",
+      "Mengenal Zword: Engine Reverse Engineering Berbasis Rust yang Dibangun untuk AI Agents",
     summary:
-      "Blood adalah bahasa pemrograman sistem open-source tanpa garbage collector yang menawarkan memory safety tanpa lifetime parameter, typed effects, verifikasi bawaan, hingga ukuran WebAssembly lebih kecil dari Rust.",
-    publishedAt: "2026-12-30",
-    image: "/images/blog/mengenal-blood-programming-language/cover.webp",
-    tag: "Programming",
+      "Zword adalah engine reverse engineering open-source berbasis Rust dengan dukungan CLI dan MCP server native yang mampu men-decompile seluruh binary dalam hitungan detik—39× lebih cepat dan 36× lebih hemat RAM dibanding Ghidra.",
+    publishedAt: "2026-12-28",
+    image: "/images/blog/mengenal-zword-reverse-engineering-ai-agents/cover.webp",
+    tag: "Reverse Engineering",
     team: [
       {
         name: "Parzello Tech",

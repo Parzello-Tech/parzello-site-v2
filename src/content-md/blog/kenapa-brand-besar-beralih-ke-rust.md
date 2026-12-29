@@ -2,7 +2,7 @@
 title: "Kenapa Banyak Brand Besar Beralih & Rebuild Software ke Rust?"
 summary: "Dari Cloudflare, Discord, Figma, hingga tool modern seperti uv, Ruff, dan Biome — ini alasan mengapa Rust menjadi pilihan utama untuk membangun ulang software agar jauh lebih ringan, kencang, dan aman."
 image: "/images/blog/kenapa-brand-besar-beralih-ke-rust/cover.webp"
-publishedAt: "2026-12-30"
+publishedAt: "2026-12-29"
 tag: "Rust"
 ---
 
