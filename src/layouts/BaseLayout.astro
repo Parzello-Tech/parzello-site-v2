@@ -135,14 +135,10 @@ const isActive = (href: string) =>
     <meta name="msvalidate.01" content={siteConfig.bingVerification} />
 
     <!-- Google Analytics -->
+    <!-- Google Analytics (deferred to avoid blocking initial load / main thread) -->
     <script
       is:inline
-      async
-      src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.googleAnalyticsId}`}
-    ></script>
-    <script
-      is:inline
-      set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${siteConfig.googleAnalyticsId}');`}
+      set:html={`(function(){var loaded=false;var id='${siteConfig.googleAnalyticsId}';function loadGA(){if(loaded)return;loaded=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',id);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(s);}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){window.addEventListener(e,loadGA,{once:true,passive:true});});window.addEventListener('load',function(){if('requestIdleCallback' in window){requestIdleCallback(loadGA,{timeout:3500});}else{setTimeout(loadGA,3500);}},{once:true});})();`}
     />
 
     <!-- Structured Data (JSON-LD) -->
@@ -165,6 +161,8 @@ const isActive = (href: string) =>
           <img
             src={siteConfig.avatar}
             alt={siteConfig.name}
+            width="256"
+            height="256"
             decoding="async"
             class="size-8 rounded-full border object-cover"
           />
@@ -304,6 +302,8 @@ const isActive = (href: string) =>
             <img
               src={siteConfig.avatar}
               alt={siteConfig.name}
+              width="256"
+              height="256"
               loading="lazy"
               decoding="async"
               class="size-16 shrink-0 rounded-full border border-brand/25 object-cover shadow-[0_0_40px_-10px_rgba(108,36,254,0.4)] transition-transform duration-300 group-hover:scale-105 sm:size-24 lg:size-28"
@@ -320,6 +320,8 @@ const isActive = (href: string) =>
               <img
                 src={siteConfig.avatar}
                 alt={siteConfig.name}
+                width="256"
+                height="256"
                 loading="lazy"
                 decoding="async"
                 class="size-5 rounded-full border object-cover"
@@ -333,24 +335,24 @@ const isActive = (href: string) =>
 
           <div class="space-y-2 text-xs">
             <p class="font-semibold" data-i18n="footer.navigation">Navigasi</p>
-            <ul class="space-y-1 text-muted-foreground">
-              <li><a href="/" class="hover:text-foreground" data-i18n="nav.home">Beranda</a></li>
-              <li><a href="/work" class="hover:text-foreground" data-i18n="nav.work">Proyek</a></li>
-              <li><a href="/apps" class="hover:text-foreground" data-i18n="nav.apps">Apps</a></li>
-              <li><a href="/about" class="hover:text-foreground" data-i18n="nav.about">Tentang</a></li>
-              <li><a href="/blog" class="hover:text-foreground" data-i18n="nav.blog">Blog</a></li>
-              <li><a href="/gallery" class="hover:text-foreground" data-i18n="nav.gallery">Galeri</a></li>
+            <ul class="space-y-0.5 text-muted-foreground">
+              <li><a href="/" class="inline-flex min-h-8 items-center hover:text-foreground" data-i18n="nav.home">Beranda</a></li>
+              <li><a href="/work" class="inline-flex min-h-8 items-center hover:text-foreground" data-i18n="nav.work">Proyek</a></li>
+              <li><a href="/apps" class="inline-flex min-h-8 items-center hover:text-foreground" data-i18n="nav.apps">Apps</a></li>
+              <li><a href="/about" class="inline-flex min-h-8 items-center hover:text-foreground" data-i18n="nav.about">Tentang</a></li>
+              <li><a href="/blog" class="inline-flex min-h-8 items-center hover:text-foreground" data-i18n="nav.blog">Blog</a></li>
+              <li><a href="/gallery" class="inline-flex min-h-8 items-center hover:text-foreground" data-i18n="nav.gallery">Galeri</a></li>
             </ul>
           </div>
 
           <div class="space-y-2 text-xs">
             <p class="font-semibold" data-i18n="footer.connect">Terhubung</p>
-            <ul class="space-y-1.5 text-muted-foreground">
-              <li><a href={siteConfig.sameAs.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaInstagram className="size-3.5" />Instagram</a></li>
-              <li><a href={siteConfig.sameAs.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaGithub className="size-3.5" />GitHub</a></li>
-              <li><a href={siteConfig.sameAs.linkedin} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaLinkedin className="size-3.5" />LinkedIn</a></li>
-              <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-foreground"><FaWhatsapp className="size-3.5" />WhatsApp</a></li>
-              <li><a href={`mailto:${siteConfig.email}`} class="inline-flex items-center gap-1.5 hover:text-foreground"><HiEnvelope className="size-3.5" />{siteConfig.email}</a></li>
+            <ul class="space-y-0.5 text-muted-foreground">
+              <li><a href={siteConfig.sameAs.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-1.5 hover:text-foreground"><FaInstagram className="size-3.5" aria-hidden="true" />Instagram</a></li>
+              <li><a href={siteConfig.sameAs.github} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-1.5 hover:text-foreground"><FaGithub className="size-3.5" aria-hidden="true" />GitHub</a></li>
+              <li><a href={siteConfig.sameAs.linkedin} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-1.5 hover:text-foreground"><FaLinkedin className="size-3.5" aria-hidden="true" />LinkedIn</a></li>
+              <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-8 items-center gap-1.5 hover:text-foreground"><FaWhatsapp className="size-3.5" aria-hidden="true" />WhatsApp</a></li>
+              <li><a href={`mailto:${siteConfig.email}`} class="inline-flex min-h-8 items-center gap-1.5 hover:text-foreground"><HiEnvelope className="size-3.5" aria-hidden="true" />{siteConfig.email}</a></li>
             </ul>
           </div>
         </div>

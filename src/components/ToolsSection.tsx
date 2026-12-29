@@ -80,7 +80,7 @@ export function ToolsSection() {
         key={key}
         className="inline-flex shrink-0 items-center gap-2 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium text-foreground/90 transition-colors hover:bg-muted/60"
       >
-        <Icon className="size-3.5 text-muted-foreground" />
+        <Icon className="size-3.5 text-muted-foreground" aria-hidden="true" focusable="false" />
         <span>{tool.name}</span>
       </span>
     );
