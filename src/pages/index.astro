@@ -52,13 +52,13 @@ const stats = [
           class="absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_40%,black_30%,transparent_100%)] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)]"
         ></div>
         <div
-          class="absolute -left-[8%] top-[6%] h-[420px] w-[52%] rounded-full bg-brand/[0.055] blur-[110px] dark:bg-brand/[0.09]"
+          class="absolute -left-[8%] top-[6%] h-[420px] w-[52%] rounded-full bg-brand/[0.055] blur-[60px] sm:blur-[110px] dark:bg-brand/[0.09]"
         ></div>
         <div
-          class="absolute -right-[8%] top-[10%] h-[420px] w-[52%] rounded-full bg-brand-accent/[0.045] blur-[120px] dark:bg-brand-accent/[0.06]"
+          class="absolute -right-[8%] top-[10%] h-[420px] w-[52%] rounded-full bg-brand-accent/[0.045] blur-[60px] sm:blur-[120px] dark:bg-brand-accent/[0.06]"
         ></div>
         <div
-          class="absolute left-[32%] -top-[6%] h-[280px] w-[36%] rounded-full bg-brand-deep/[0.03] blur-[100px] dark:bg-brand-deep/[0.12]"
+          class="absolute left-[32%] -top-[6%] h-[280px] w-[36%] rounded-full bg-brand-deep/[0.03] blur-[50px] sm:blur-[100px] dark:bg-brand-deep/[0.12]"
         ></div>
       </div>
 
@@ -155,6 +155,7 @@ const stats = [
                         src={item.image}
                         alt={item.title}
                         loading="lazy"
+                        decoding="async"
                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
@@ -219,6 +220,7 @@ const stats = [
                         src={post.image}
                         alt={post.title}
                         loading="lazy"
+                        decoding="async"
                         class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
@@ -267,6 +269,8 @@ const stats = [
                 <img
                   src={member.avatar}
                   alt={member.name}
+                  loading="lazy"
+                  decoding="async"
                   class="size-28 shrink-0 rounded-2xl border object-cover shadow-xs sm:size-36 lg:size-40"
                 />
                 <div class="min-w-0 space-y-2">

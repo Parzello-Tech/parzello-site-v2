@@ -4,7 +4,7 @@ export const siteConfig = {
   role: "Startup & Digital Agency",
   email: "parzello.dev@gmail.com",
   alternateEmail: "parzivalxdd@gmail.com",
-  avatar: "/images/parzello.png",
+  avatar: "/images/parzello.webp",
   location: "Asia/Jakarta",
   languages: ["English", "Bahasa"],
   googleAnalyticsId: "G-JL9RRRRGL2",
@@ -15,7 +15,7 @@ export const siteConfig = {
     description:
       "Parzello Tech adalah startup sekaligus digital agency yang berfokus pada pengembangan aplikasi dan solusi digital yang intuitif, efisien, dan relevan untuk kehidupan modern.",
     email: "parzello.dev@gmail.com",
-    logo: "/images/parzello.png",
+    logo: "/images/parzello.webp",
   },
   sameAs: {
     instagram: "https://www.instagram.com/parzello.tech",

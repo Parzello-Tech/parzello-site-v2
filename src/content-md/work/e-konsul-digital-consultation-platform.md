@@ -4,7 +4,7 @@ publishedAt: "2025-11-02"
 summary: "Platform konsultasi digital yang memudahkan mahasiswa dan dosen untuk terhubung secara online melalui antarmuka modern, fitur chat real-time, serta sistem manajemen jadwal dan bimbingan yang efisien."
 
 images:
-    - "/images/projects/ekonsul/ekonsul1.png"
+    - "/images/projects/ekonsul/ekonsul1.webp"
 team:
     - name: "Muhammad Kholis"
       role: "Fullstack Developers"
@@ -12,7 +12,7 @@ team:
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"
     - name: "Parzello Tech"
       role: "Development Team"
-      avatar: "/images/parzello.png"
+      avatar: "/images/parzello.webp"
       linkedIn: "https://www.linkedin.com/company/parzello-tech/"
 ---
 

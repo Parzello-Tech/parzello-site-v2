@@ -26,7 +26,7 @@ import { galleryImages } from '@/data/site-content';
         galleryImages.map((img) => (
           <Card className="group overflow-hidden">
             <div class="aspect-video overflow-hidden bg-muted">
-              <img
+              <img decoding="async"
                 src={img.src}
                 alt={img.alt}
                 loading="lazy"

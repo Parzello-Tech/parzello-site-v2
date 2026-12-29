@@ -73,7 +73,7 @@ const techIcons: Record<string, any> = {
             <!-- Image Header with Floating Badges -->
             <a href={`/work/${project.slug}`} class="relative block aspect-[16/10] overflow-hidden border-b bg-muted">
               {project.image && (
-                <img
+                <img decoding="async"
                   src={project.image}
                   alt={project.title}
                   loading="lazy"

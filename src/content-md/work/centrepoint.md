@@ -5,7 +5,7 @@ summary: "Aplikasi mobile resmi UKM POLICY berbasis Flutter dengan desain Neo-Br
 tag: "Mobile App"
 accent: "blue"
 images:
-    - "/images/projects/centrepoint/centrepoint_banner.png"
+    - "/images/projects/centrepoint/centrepoint_banner.webp"
 team:
     - name: "Muhammad Kholis"
       role: "Mobile Developer"

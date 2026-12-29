@@ -67,7 +67,7 @@ const [featuredApp, ...otherApps] = appItems;
               <div class="grid md:grid-cols-12">
                 {featuredApp.image && (
                   <div class="relative aspect-video overflow-hidden border-b bg-muted md:col-span-7 md:aspect-auto md:border-r md:border-b-0">
-                    <img
+                    <img decoding="async"
                       src={featuredApp.image}
                       alt={featuredApp.title}
                       class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
@@ -144,7 +144,7 @@ const [featuredApp, ...otherApps] = appItems;
                 <Card className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06]">
                   {app.image && (
                     <div class="relative aspect-video overflow-hidden border-b bg-muted">
-                      <img
+                      <img decoding="async"
                         src={app.image}
                         alt={app.title}
                         loading="lazy"

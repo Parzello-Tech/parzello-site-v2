@@ -5,7 +5,7 @@ summary: "Asisten keuangan pribadi yang simpel dan elegan — fitur multi-buku, 
 tag: "Finance App"
 accent: "cyan"
 images:
-    - "/images/projects/ticzy/ticzy_banner.jpg"
+    - "/images/projects/ticzy/ticzy_banner.webp"
 team:
     - name: "Muhammad Kholis"
       role: "Founder & Developer"
