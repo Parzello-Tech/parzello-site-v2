@@ -43,10 +43,10 @@ const techIcons: Record<string, any> = {
       class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[420px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]"
     >
       <div
-        class="absolute left-[10%] top-[4%] h-[320px] w-[42%] rounded-full bg-brand/[0.06] blur-[110px] dark:bg-brand/[0.11]"
+        class="absolute left-[10%] top-[4%] h-[320px] w-[42%] rounded-full bg-brand/[0.06] blur-[55px] sm:blur-[110px] dark:bg-brand/[0.11]"
       ></div>
       <div
-        class="absolute right-[10%] top-[8%] h-[300px] w-[40%] rounded-full bg-brand-accent/[0.045] blur-[120px] dark:bg-brand-accent/[0.07]"
+        class="absolute right-[10%] top-[8%] h-[300px] w-[40%] rounded-full bg-brand-accent/[0.045] blur-[55px] sm:blur-[120px] dark:bg-brand-accent/[0.07]"
       ></div>
     </div>
 
@@ -54,7 +54,7 @@ const techIcons: Record<string, any> = {
     <div class="mx-auto flex max-w-xl flex-col items-center gap-3 text-center">
       <Badge
         variant="outline"
-        className="gap-1.5 rounded-full bg-card/20 px-3 py-1 text-[11px] font-medium text-foreground backdrop-blur-sm"
+        className="gap-1.5 rounded-full bg-card/80 px-3 py-1 text-[11px] font-medium text-foreground md:bg-card/20 md:backdrop-blur-sm"
       >
         <Briefcase className="size-3 text-muted-foreground" />
         <span>{workProjects.length} Proyek Software</span>
@@ -69,30 +69,35 @@ const techIcons: Record<string, any> = {
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         workProjects.map((project) => (
-          <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/[0.06]">
+          <Card
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 [content-visibility:auto] [contain-intrinsic-size:auto_420px] hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/[0.06] md:bg-card/20 md:backdrop-blur-sm"
+          >
             <!-- Image Header with Floating Badges -->
             <a href={`/work/${project.slug}`} class="relative block aspect-[16/10] overflow-hidden border-b bg-muted">
               {project.image && (
-                <img decoding="async"
+                <img
+                  decoding="async"
                   src={project.image}
                   alt={project.title}
+                  width="1200"
+                  height="675"
                   loading="lazy"
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                 />
               )}
               <div class="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
                 {project.tag && (
-                  <span class="rounded-md bg-zinc-900/85 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                  <span class="rounded-md bg-zinc-900/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                     {project.tag}
                   </span>
                 )}
                 {project.featured && (
-                  <span class="rounded-md border border-brand/30 bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand backdrop-blur-sm">
+                  <span class="rounded-md border border-brand/30 bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">
                     Unggulan
                   </span>
                 )}
               </div>
-              <span class="absolute right-3 top-3 rounded-md bg-black/55 px-2 py-0.5 font-mono text-[10px] font-medium text-white backdrop-blur-sm">
+              <span class="absolute right-3 top-3 rounded-md bg-black/70 px-2 py-0.5 font-mono text-[10px] font-medium text-white">
                 {project.publishedAt.slice(0, 4)}
               </span>
             </a>
