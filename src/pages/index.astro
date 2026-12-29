@@ -42,56 +42,56 @@ const stats = [
 >
   <div class="flex flex-col gap-10 md:gap-12">
     <!-- HERO -->
-    <section class="relative flex flex-col items-center">
+    <section class="relative flex flex-col items-center py-10 sm:py-16 lg:py-20">
       <!-- Soft full-bleed ambient mesh gradient (Parzello palette, low opacity) -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[540px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] sm:h-[620px]"
+        class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[640px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] sm:h-[760px]"
       >
         <div
           class="absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_40%,black_30%,transparent_100%)] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)]"
         ></div>
         <div
-          class="absolute -left-[8%] top-[6%] h-[420px] w-[52%] rounded-full bg-brand/[0.055] blur-[60px] sm:blur-[110px] dark:bg-brand/[0.09]"
+          class="absolute -left-[8%] top-[6%] h-[460px] w-[52%] rounded-full bg-brand/[0.055] blur-[60px] sm:blur-[110px] dark:bg-brand/[0.09]"
         ></div>
         <div
-          class="absolute -right-[8%] top-[10%] h-[420px] w-[52%] rounded-full bg-brand-accent/[0.045] blur-[60px] sm:blur-[120px] dark:bg-brand-accent/[0.06]"
+          class="absolute -right-[8%] top-[10%] h-[460px] w-[52%] rounded-full bg-brand-accent/[0.045] blur-[60px] sm:blur-[120px] dark:bg-brand-accent/[0.06]"
         ></div>
         <div
-          class="absolute left-[32%] -top-[6%] h-[280px] w-[36%] rounded-full bg-brand-deep/[0.03] blur-[50px] sm:blur-[100px] dark:bg-brand-deep/[0.12]"
+          class="absolute left-[32%] -top-[6%] h-[320px] w-[36%] rounded-full bg-brand-deep/[0.03] blur-[50px] sm:blur-[100px] dark:bg-brand-deep/[0.12]"
         ></div>
       </div>
 
-      <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+      <div class="mx-auto flex max-w-4xl flex-col items-center gap-5 text-center sm:gap-6">
         <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-85">
           <Badge
             variant="outline"
-            className="h-auto gap-2.5 rounded-full border-brand/25 bg-brand/[0.08] px-3.5 py-1.5 text-[11px] leading-none backdrop-blur-sm dark:border-brand/30 dark:bg-brand/[0.18]"
+            className="h-auto gap-2.5 rounded-full border-brand/25 bg-brand/[0.08] px-4 py-1.5 text-xs leading-none backdrop-blur-sm dark:border-brand/30 dark:bg-brand/[0.18]"
           >
             <span class="font-semibold text-foreground" data-i18n="home.badge">Terbuka untuk proyek</span>
             <span class="h-3 w-px bg-brand/30 dark:bg-white/20" aria-hidden="true"></span>
-            <span class="font-normal text-brand dark:text-violet-300">Kota Langsa, Indonesia</span>
+            <span class="font-normal text-brand dark:text-violet-300">Indonesia</span>
           </Badge>
         </a>
 
-        <h1 data-i18n="home.heroTitle" class="text-3xl font-bold tracking-tight text-balance leading-[1.12] sm:text-4xl lg:text-[42px]">
+        <h1 data-i18n="home.heroTitle" class="text-4xl font-bold tracking-tight text-balance leading-[1.08] sm:text-5xl lg:text-6xl">
           Membangun Sistem Digital &amp; Produk Modern untuk Bisnis.
         </h1>
 
-        <p data-i18n="home.heroSub" class="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+        <p data-i18n="home.heroSub" class="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
           Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti <strong class="font-semibold text-foreground">ZelloPOS</strong>.
         </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          <a href="/work">
-            <Button className="h-9 gap-1.5 rounded-full px-4 text-xs font-medium">
-              <span data-i18n="home.ctaWork">Lihat semua proyek</span>
-              <ArrowRight className="size-3.5" />
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/apps">
+            <Button className="h-10 gap-2 rounded-full px-5 text-xs font-medium sm:h-11 sm:px-6 sm:text-sm">
+              <span data-i18n="home.ctaApps">Produk &amp; Apps</span>
+              <ArrowRight className="size-4" />
             </Button>
           </a>
-          <a href="/apps">
-            <Button variant="outline" className="h-9 rounded-full bg-card px-4 text-xs font-medium">
-              <span data-i18n="home.ctaApps">Produk &amp; Apps</span>
+          <a href="/work">
+            <Button variant="outline" className="h-10 rounded-full bg-card px-5 text-xs font-medium sm:h-11 sm:px-6 sm:text-sm">
+              <span data-i18n="home.ctaWork">Lihat semua proyek</span>
             </Button>
           </a>
           <a
@@ -99,7 +99,7 @@ const stats = [
             target="_blank"
             rel="noopener noreferrer"
             data-i18n="home.ctaStart"
-            class="inline-flex h-9 items-center px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            class="inline-flex h-10 items-center px-3.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:h-11 sm:text-sm"
           >
             Mulai Proyek
           </a>
