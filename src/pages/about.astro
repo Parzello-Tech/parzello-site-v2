@@ -5,14 +5,53 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { pagesSeo, siteConfig } from '@/config/site';
-import { aboutData, whatsappLink } from '@/data/site-content';
-import { ArrowRight, ArrowUpRight, Globe, Mail } from 'lucide-react';
+import { aboutData, teamData, whatsappLink } from '@/data/site-content';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Code2,
+  Layers,
+  Mail,
+  MapPin,
+  Rocket,
+  Sparkles,
+} from 'lucide-react';
+
+const founder = teamData[0];
 
 const socialLinks = [
   { name: 'Instagram', href: siteConfig.sameAs.instagram },
   { name: 'GitHub', href: siteConfig.sameAs.github },
   { name: 'LinkedIn', href: siteConfig.sameAs.linkedin },
   { name: 'Email', href: `mailto:${siteConfig.email}` },
+];
+
+const founderPillars = [
+  {
+    title: 'Rekayasa Perangkat Lunak',
+    description:
+      'Aplikasi mobile & web lintas platform dengan fokus offline-first, SQLite lokal, dan sinkronisasi cloud Supabase.',
+    icon: Code2,
+  },
+  {
+    title: 'Produk Mandiri',
+    description:
+      'Merancang dan merilis produk internal seperti ZelloPOS dan Ticzy yang teruji langsung di lapangan.',
+    icon: Rocket,
+  },
+  {
+    title: 'Solusi Kustom & ERP',
+    description:
+      'Membangun sistem web, mobile, dan ERP terintegrasi bagi bisnis maupun instansi yang membutuhkan keandalan tinggi.',
+    icon: Layers,
+  },
+];
+
+const studioHighlights = [
+  'Berdiri sejak 2024',
+  '2+ Produk Rilis Publik',
+  'Arsitektur Offline-First',
+  'Berbasis di Aceh, Melayani Global',
 ];
 ---
 
@@ -23,91 +62,188 @@ const socialLinks = [
   image={pagesSeo.about.image}
   schemaType="webPage"
 >
-  <div class="grid gap-10 lg:grid-cols-12">
-    <!-- Sticky Sidebar -->
-    <aside class="lg:col-span-4">
-      <div class="flex flex-col items-center gap-4 text-center lg:sticky lg:top-24">
-        <img
-          src={siteConfig.avatar}
-          alt={siteConfig.name}
-          class="size-32 rounded-full border bg-muted object-cover shadow-xs"
-        />
-        <div class="space-y-1">
-          <h1 class="text-2xl font-semibold tracking-tight">{siteConfig.name}</h1>
-          <p class="text-sm text-muted-foreground">{siteConfig.role}</p>
-        </div>
+  <div class="relative flex flex-col gap-14">
+    <!-- Subtle full-bleed ambient glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[460px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
+    >
+      <div
+        class="absolute -left-[6%] top-[6%] h-[340px] w-[46%] rounded-full bg-brand/[0.055] blur-[110px] dark:bg-brand/[0.09]"
+      ></div>
+      <div
+        class="absolute -right-[6%] top-[10%] h-[320px] w-[44%] rounded-full bg-brand-accent/[0.045] blur-[120px] dark:bg-brand-accent/[0.06]"
+      ></div>
+    </div>
 
-        <div class="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Globe className="size-4" />
-          <span>{siteConfig.location}</span>
-        </div>
+    <!-- 1. Centered Hero -->
+    <section class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+      <Badge
+        variant="outline"
+        className="gap-1.5 rounded-full bg-card/20 px-3 py-1 text-[11px] font-medium text-foreground backdrop-blur-sm"
+      >
+        <Sparkles className="size-3 text-muted-foreground" />
+        <span>{siteConfig.name}</span>
+      </Badge>
 
-        <div class="flex flex-wrap justify-center gap-2">
-          {siteConfig.languages.map((lang) => <Badge variant="secondary">{lang}</Badge>)}
-        </div>
+      <h1 class="text-3xl font-bold tracking-tight text-balance leading-[1.12] sm:text-4xl lg:text-[42px]">
+        Latar Belakang, Filosofi &amp; Kepemimpinan
+      </h1>
 
-        <div class="flex flex-wrap justify-center gap-2 pt-2">
-          {
-            socialLinks.map((item) => (
+      <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Product Studio &amp; Digital Agency independen yang membangun ekosistem aplikasi cepat, ringan, dan offline-first untuk bisnis dan produktivitas modern.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-2 pt-1">
+        {
+          socialLinks.map((item) => (
+            <a
+              href={item.href}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              <Button variant="outline" size="sm" className="gap-1 rounded-full bg-card/20 backdrop-blur-sm">
+                {item.name}
+                <ArrowUpRight className="size-3.5" />
+              </Button>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 2. Company Manifesto -->
+    <section>
+      <Card className="rounded-2xl bg-card/20 p-6 shadow-xs backdrop-blur-sm sm:p-10">
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="space-y-4 lg:col-span-8">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+              {siteConfig.name}
+            </p>
+            <h2 class="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+              Mengubah Gagasan Menjadi Solusi Bermakna.
+            </h2>
+            <p class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              Banyak perangkat lunak modern terlalu rumit, mahal, dan bergantung penuh pada koneksi internet stabil. <strong class="font-medium text-foreground">Parzello Tech</strong> didirikan pada 2024 di Kota Langsa, Aceh, dengan keyakinan bahwa teknologi seharusnya mempermudah pekerjaan nyata — cepat diadopsi, ringan dijalankan, dan andal di berbagai kondisi.
+            </p>
+            <p class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              Kami tidak hanya mengerjakan proyek klien. Kami juga merancang, menguji, dan merilis produk mandiri seperti <strong class="font-medium text-foreground">ZelloPOS</strong> dan <strong class="font-medium text-foreground">Ticzy</strong> — menggabungkan kecepatan inovasi produk studio dengan ketelitian rekayasa sistem bisnis.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-center gap-4 lg:col-span-4">
+            <img
+              src={siteConfig.avatar}
+              alt={siteConfig.name}
+              class="size-24 rounded-full border bg-muted object-cover shadow-xs"
+            />
+            <div class="flex flex-wrap justify-center gap-1.5">
+              {
+                studioHighlights.map((item) => (
+                  <span class="rounded-full border bg-card/30 px-2.5 py-1 text-[11px] font-medium text-muted-foreground">
+                    {item}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </Card>
+    </section>
+
+    <Separator />
+
+    <!-- 3. Founder & Leadership Split -->
+    <section class="grid items-start gap-8 lg:grid-cols-12">
+      <!-- Founder Profile Card -->
+      <div class="lg:col-span-4 lg:sticky lg:top-20">
+        <Card className="overflow-hidden rounded-2xl bg-card/20 p-6 shadow-xs backdrop-blur-sm">
+          <div class="flex flex-col items-center gap-4 text-center">
+            <div class="w-full overflow-hidden rounded-xl border bg-muted shadow-xs">
+              <img
+                src={founder.avatar}
+                alt={founder.name}
+                class="aspect-[4/5] w-full object-cover object-top"
+              />
+            </div>
+            <div class="space-y-1">
+              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                Pendiri &amp; Pengembang
+              </p>
+              <h2 class="text-xl font-bold tracking-tight">{founder.name}</h2>
+              <p class="text-xs text-muted-foreground">{founder.role}</p>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              <MapPin className="size-3.5" />
+              <span>Berbasis di Aceh, Indonesia</span>
+            </div>
+
+            <div class="flex w-full flex-col gap-2 pt-2">
               <a
-                href={item.href}
-                target={item.href.startsWith('http') ? '_blank' : undefined}
-                rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                href="https://kholis.parzello.my.id"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full"
               >
-                <Button variant="outline" size="sm" className="gap-1">
-                  {item.name}
+                <Button
+                  variant="outline"
+                  className="w-full gap-1.5 rounded-full border-brand/40 bg-card/20 text-brand hover:border-brand hover:bg-brand/[0.06] hover:text-brand"
+                >
+                  Kunjungi Portofolio
                   <ArrowUpRight className="size-3.5" />
                 </Button>
               </a>
-            ))
-          }
-        </div>
+              <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="w-full">
+                <Button variant="outline" className="w-full gap-1.5 rounded-full bg-card/20">
+                  Mulai Diskusi
+                  <ArrowRight className="size-3.5" />
+                </Button>
+              </a>
+            </div>
+          </div>
+        </Card>
       </div>
-    </aside>
 
-    <!-- Main Content -->
-    <div class="flex flex-col gap-12 lg:col-span-8">
-      <!-- Intro -->
-      <section class="space-y-4">
-        <h2 class="text-3xl font-semibold tracking-tight">Introduction</h2>
-        <p class="text-base leading-relaxed text-foreground">
-          <strong>Parzello Tech membangun aplikasi mobile dan sistem bisnis untuk UMKM hingga perusahaan — dari POS ritel sampai ERP terintegrasi.</strong>
-        </p>
-        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Sebagai <strong class="font-medium text-foreground">Product Studio &amp; Digital Agency</strong> (berdiri sejak 2024 di Kota Langsa), kami tidak hanya membangun untuk klien — kami merancang, menguji, dan merilis produk kami sendiri. ZelloPOS adalah bukti nyata bahwa solusi teknologi yang kami kirimkan telah teruji keandalannya di lapangan, menggabungkan kecepatan inovasi produk mandiri dengan profesionalisme pengerjaan proyek enterprise.
-        </p>
-      </section>
+      <!-- Founder Story & Pillars -->
+      <div class="space-y-6 lg:col-span-8">
+        <div class="space-y-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+            Dari Engineering Menuju Dampak Nyata
+          </p>
+          <h2 class="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+            Bukan sekadar bikin software. Membangun solusi.
+          </h2>
+          <p class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            {founder.description} Melalui Parzello Tech, fokusnya adalah mengubah masalah nyata di lapangan menjadi perangkat lunak yang bersih, tahan banting, dan siap digunakan oleh UMKM, kampus, maupun perusahaan.
+          </p>
+        </div>
 
-      <Separator />
-
-      <!-- Projects & Experience -->
-      <section class="space-y-6">
-        <h2 class="text-2xl font-semibold tracking-tight">Projects &amp; Experience</h2>
-        <div class="flex flex-col gap-4">
+        <div class="grid gap-4 sm:grid-cols-3">
           {
-            aboutData.experiences.map((exp) => (
-              <Card>
-                <CardHeader>
-                  <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <CardTitle className="text-lg">{exp.company}</CardTitle>
-                    <Badge variant="outline">{exp.timeframe}</Badge>
+            founderPillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <Card className="flex flex-col gap-3 rounded-2xl bg-card/20 p-5 shadow-xs backdrop-blur-sm">
+                  <span class="inline-flex size-8 items-center justify-center rounded-lg border bg-card/30 text-muted-foreground">
+                    <Icon className="size-4" />
+                  </span>
+                  <div class="space-y-1">
+                    <h3 class="text-sm font-semibold tracking-tight">{pillar.title}</h3>
+                    <p class="text-xs leading-relaxed text-muted-foreground">
+                      {pillar.description}
+                    </p>
                   </div>
-                  <CardDescription>{exp.role}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-                    {exp.achievements.map((item) => <li>{item}</li>)}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))
+                </Card>
+              );
+            })
           }
         </div>
 
-        <!-- Testimonial -->
-        <Card className="border-l-4 border-l-primary bg-muted/30">
-          <CardContent className="space-y-4 pt-6">
-            <blockquote class="text-sm leading-relaxed italic text-foreground sm:text-base">
+        <!-- Testimonial / Quote -->
+        <Card className="rounded-2xl border-l-4 border-l-foreground/30 bg-card/20 backdrop-blur-sm">
+          <CardContent className="space-y-3 p-6">
+            <blockquote class="text-sm leading-relaxed italic text-foreground sm:text-[15px]">
               "{aboutData.testimonial.quote}"
             </blockquote>
             <div class="flex items-center gap-3">
@@ -117,86 +253,131 @@ const socialLinks = [
                 class="size-8 rounded-full border object-cover"
               />
               <div>
-                <p class="text-sm font-medium">{aboutData.testimonial.author}</p>
-                <p class="text-xs text-muted-foreground">{aboutData.testimonial.role}</p>
+                <p class="text-xs font-semibold">{aboutData.testimonial.author}</p>
+                <p class="text-[11px] text-muted-foreground">{aboutData.testimonial.role}</p>
               </div>
             </div>
           </CardContent>
         </Card>
-      </section>
+      </div>
+    </section>
 
-      <Separator />
+    <Separator />
 
-      <!-- Mission & Values -->
-      <section class="space-y-6">
-        <h2 class="text-2xl font-semibold tracking-tight">Mission &amp; Values</h2>
-        <div class="grid gap-4 sm:grid-cols-2">
-          {
-            aboutData.mission.map((item) => (
-              <Card className="bg-muted/20">
-                <CardHeader>
-                  <CardTitle className="text-base">{item.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p class="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-                </CardContent>
-              </Card>
-            ))
-          }
-        </div>
-      </section>
+    <!-- 4. Mission & Values -->
+    <section class="space-y-6">
+      <div class="space-y-1">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          Nilai &amp; Prinsip
+        </p>
+        <h2 class="text-2xl font-bold tracking-tight">Mission &amp; Values</h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          aboutData.mission.map((item) => (
+            <Card className="rounded-2xl bg-card/20 shadow-xs backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-base">{item.name}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p class="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+              </CardContent>
+            </Card>
+          ))
+        }
+      </div>
+    </section>
 
-      <Separator />
+    <!-- 5. Projects & Experience -->
+    <section class="space-y-6">
+      <div class="space-y-1">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          Rekam Jejak
+        </p>
+        <h2 class="text-2xl font-bold tracking-tight">Projects &amp; Experience</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          aboutData.experiences.map((exp) => (
+            <Card className="rounded-2xl bg-card/20 shadow-xs backdrop-blur-sm">
+              <CardHeader>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <CardTitle className="text-lg">{exp.company}</CardTitle>
+                  <Badge variant="outline" className="bg-card/20">{exp.timeframe}</Badge>
+                </div>
+                <CardDescription>{exp.role}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  {exp.achievements.map((item) => <li>{item}</li>)}
+                </ul>
+              </CardContent>
+            </Card>
+          ))
+        }
+      </div>
+    </section>
 
-      <!-- Technical Skills -->
-      <section class="space-y-6">
-        <h2 class="text-2xl font-semibold tracking-tight">Technical Skills</h2>
-        <div class="flex flex-col gap-4">
-          {
-            aboutData.skills.map((skill) => (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">{skill.title}</CardTitle>
-                  <CardDescription className="text-sm leading-relaxed">
-                    {skill.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div class="flex flex-wrap gap-2">
-                    {skill.tags.map((tag) => <Badge variant="secondary">{tag}</Badge>)}
-                  </div>
-                </CardContent>
-              </Card>
-            ))
-          }
-        </div>
-      </section>
+    <!-- 6. Technical Skills -->
+    <section class="space-y-6">
+      <div class="space-y-1">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          Kapabilitas Teknis
+        </p>
+        <h2 class="text-2xl font-bold tracking-tight">Technical Skills</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          aboutData.skills.map((skill) => (
+            <Card className="rounded-2xl bg-card/20 shadow-xs backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-base">{skill.title}</CardTitle>
+                <CardDescription className="text-sm leading-relaxed">
+                  {skill.description}
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div class="flex flex-wrap gap-1.5">
+                  {skill.tags.map((tag) => (
+                    <Badge variant="secondary" className="text-[11px]">{tag}</Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          ))
+        }
+      </div>
+    </section>
 
-      <!-- Contact CTA -->
-      <section>
-        <Card className="bg-muted/30">
-          <CardHeader>
-            <CardTitle className="text-xl">Hubungi Kami</CardTitle>
-            <CardDescription className="text-sm leading-relaxed">
-              Apakah Anda memiliki proyek yang ingin didiskusikan atau ingin berkonsultasi mengenai solusi digital bisnis Anda? Hubungi kami langsung, kami biasanya membalas pesan dalam waktu 1x24 jam.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-3">
+    <!-- 7. Contact CTA -->
+    <section>
+      <Card className="rounded-2xl bg-card/20 p-6 shadow-xs backdrop-blur-sm sm:p-8">
+        <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div class="max-w-lg space-y-1.5">
+            <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Mulai Kolaborasi</h2>
+            <p class="text-sm leading-relaxed text-muted-foreground">
+              Punya proyek yang ingin didiskusikan atau butuh solusi digital bisnis? Kami biasanya membalas pesan dalam waktu 1×24 jam.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
-              <Button className="gap-2">
-                Mulai Konsultasi Gratis
+              <Button
+                variant="outline"
+                className="gap-2 rounded-full border-brand/40 bg-card/20 text-brand hover:border-brand hover:bg-brand/[0.06] hover:text-brand"
+              >
+                Mulai Diskusi
                 <ArrowRight className="size-4" />
               </Button>
             </a>
             <a href={`mailto:${siteConfig.email}`}>
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" className="gap-2 rounded-full bg-card/20">
                 <Mail className="size-4" />
                 Kirim Email
               </Button>
             </a>
-          </CardContent>
-        </Card>
-      </section>
-    </div>
+          </div>
+        </div>
+      </Card>
+    </section>
   </div>
 </BaseLayout>
