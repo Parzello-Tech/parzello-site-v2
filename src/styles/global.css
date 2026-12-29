@@ -305,3 +305,28 @@
   background-color: var(--muted);
   font-weight: 600;
 }
+
+.prose-shadcn img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--muted);
+}
+
+.prose-shadcn figure {
+  margin: 1.5rem 0;
+}
+
+.prose-shadcn figure img {
+  margin: 0 auto;
+}
+
+.prose-shadcn figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted-foreground);
+}

@@ -7,7 +7,7 @@ import { Separator } from '@/components/ui/separator';
 import { pagesSeo, siteConfig } from '@/config/site';
 import { blogPosts, type ContentEntry } from '@/data/site-content';
 import { loadMarkdownHtml } from '@/lib/markdown';
-import { ArrowLeft, Copy, Mail, Share2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Copy, List, Mail, Share2 } from 'lucide-react';
 
 export function getStaticPaths() {
   return blogPosts.map((post) => ({
@@ -21,7 +21,34 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const contentHtml = loadMarkdownHtml(`blog/${post.slug}.md`);
+const rawHtml = loadMarkdownHtml(`blog/${post.slug}.md`);
+
+// Estimate reading time (~200 words/min)
+const plainText = rawHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const wordCount = plainText ? plainText.split(' ').length : 0;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 200));
+
+// Inject stable IDs into <h2> tags and extract Table of Contents
+const tocItems: { id: string; text: string }[] = [];
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+const contentHtml = rawHtml.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner) => {
+  const text = inner.replace(/<[^>]+>/g, '').trim();
+  const id = slugify(text);
+  if (id && text) tocItems.push({ id, text });
+  return `<h2 id="${id}">${inner}</h2>`;
+});
+
+const currentIndex = blogPosts.findIndex((p) => p.slug === post.slug);
+const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
+const nextPost =
+  currentIndex >= 0 && currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
 const postUrl = `${siteConfig.baseURL}${pagesSeo.blog.path}/${post.slug}`;
 const encodedUrl = encodeURIComponent(postUrl);
 const encodedTitle = encodeURIComponent(post.title);
@@ -39,20 +66,38 @@ const encodedTitle = encodeURIComponent(post.title);
 >
   <article class="mx-auto flex max-w-3xl flex-col gap-8">
     <div class="flex flex-col items-center gap-4 text-center">
-      <a href="/blog" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" />
-        Blog
+      <a href="/blog" class="inline-flex">
+        <Button
+          variant="outline"
+          size="sm"
+          className="h-9 gap-2 rounded-full border-border bg-card px-4 text-xs font-medium shadow-xs transition-colors hover:border-brand/40 hover:bg-brand/[0.06] hover:text-brand"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Kembali ke Blog</span>
+        </Button>
       </a>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center justify-center gap-2">
         {post.tag && <Badge variant="outline">{post.tag}</Badge>}
         <time class="text-xs text-muted-foreground" datetime={post.publishedAt}>
           {post.publishedAt}
         </time>
+        <span class="text-xs text-muted-foreground" aria-hidden="true">•</span>
+        <span class="inline-flex items-center gap-1 text-xs text-muted-foreground">
+          <Clock className="size-3" aria-hidden="true" />
+          {readingMinutes} menit baca
+        </span>
       </div>
       <h1 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{post.title}</h1>
       <p class="max-w-2xl text-sm text-muted-foreground sm:text-base">{post.summary}</p>
       <div class="inline-flex items-center gap-2 pt-1">
-        <img src={siteConfig.avatar} alt={siteConfig.name} class="size-7 rounded-full border object-cover" />
+        <img
+          src={siteConfig.avatar}
+          alt={siteConfig.name}
+          width="256"
+          height="256"
+          decoding="async"
+          class="size-7 rounded-full border object-cover"
+        />
         <span class="text-sm font-medium">{siteConfig.name}</span>
       </div>
     </div>
@@ -60,10 +105,38 @@ const encodedTitle = encodeURIComponent(post.title);
     {
       post.image && (
         <div class="aspect-video overflow-hidden rounded-xl border bg-muted">
-          <img src={post.image} alt={post.title} class="h-full w-full object-cover" />
+          <img
+            src={post.image}
+            alt={post.title}
+            width="1200"
+            height="675"
+            decoding="async"
+            class="h-full w-full object-cover"
+          />
         </div>
       )
     }
+
+    {tocItems.length >= 3 && (
+      <details class="rounded-xl border bg-card p-4 shadow-xs" open>
+        <summary class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <List className="size-3.5" aria-hidden="true" />
+          <span>Daftar Isi</span>
+        </summary>
+        <ul class="mt-3 space-y-1.5 pl-5 text-sm">
+          {tocItems.map((item) => (
+            <li>
+              <a
+                href={`#${item.id}`}
+                class="text-muted-foreground transition-colors hover:text-brand hover:underline underline-offset-4"
+              >
+                {item.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
 
     <Card>
       <CardContent className="p-6 sm:p-10">
@@ -111,6 +184,50 @@ const encodedTitle = encodeURIComponent(post.title);
         </button>
       </div>
     </div>
+
+    <!-- Bottom navigation: Back + Previous / Next -->
+    {(prevPost || nextPost) && (
+      <nav aria-label="Navigasi artikel" class="grid gap-3 border-t pt-6 sm:grid-cols-2">
+        {prevPost ? (
+          <a
+            href={`/blog/${prevPost.slug}`}
+            class="group flex items-start gap-3 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-brand/40 hover:bg-muted/30"
+          >
+            <ArrowLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-0.5 group-hover:text-brand" />
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-[11px] font-medium text-muted-foreground">Sebelumnya</p>
+              <p class="line-clamp-1 text-sm font-semibold">{prevPost.title}</p>
+            </div>
+          </a>
+        ) : (
+          <div class="hidden sm:block" />
+        )}
+        {nextPost && (
+          <a
+            href={`/blog/${nextPost.slug}`}
+            class="group flex items-start justify-end gap-3 rounded-xl border bg-card p-4 text-right shadow-xs transition-colors hover:border-brand/40 hover:bg-muted/30"
+          >
+            <div class="min-w-0 space-y-0.5">
+              <p class="text-[11px] font-medium text-muted-foreground">Berikutnya</p>
+              <p class="line-clamp-1 text-sm font-semibold">{nextPost.title}</p>
+            </div>
+            <ArrowRight className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
+          </a>
+        )}
+      </nav>
+    )}
+
+    <div class="flex justify-center pt-2">
+      <a href="/blog" class="inline-flex">
+        <Button
+          variant="outline"
+          className="h-9 gap-2 rounded-full border-border bg-card px-5 text-xs font-medium shadow-xs transition-colors hover:border-brand/40 hover:bg-brand/[0.06] hover:text-brand"
+        >
+          <ArrowLeft className="size-3.5" />
+          <span>Kembali ke Blog</span>
+        </Button>
+      </a>
+    </div>
   </article>
 
   <script is:inline>
@@ -129,6 +246,25 @@ const encodedTitle = encodeURIComponent(post.title);
           }, 2000);
         }
       } catch (e) {}
+    });
+
+    // Add copy buttons to all code blocks inside blog content
+    document.querySelectorAll('.prose-shadcn pre').forEach((pre) => {
+      pre.style.position = 'relative';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.className =
+        'absolute top-2.5 right-2.5 rounded-md border bg-background/90 px-2 py-1 text-[11px] font-medium text-muted-foreground transition-colors hover:bg-background hover:text-foreground';
+      btn.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.textContent || pre.textContent || '';
+        try {
+          await navigator.clipboard.writeText(code.trim());
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1800);
+        } catch (e) {}
+      });
+      pre.appendChild(btn);
     });
   </script>
 </BaseLayout>

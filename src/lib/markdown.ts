@@ -25,5 +25,6 @@ export function loadMarkdownHtml(relativePathFromContentMd: string): string {
   }
   const raw = fs.readFileSync(fullPath, 'utf-8');
   const body = stripFrontmatter(raw);
-  return marked.parse(body, { async: false }) as string;
+  const html = marked.parse(body, { async: false }) as string;
+  return html.replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
 }

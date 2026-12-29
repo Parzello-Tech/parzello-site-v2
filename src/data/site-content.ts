@@ -36,6 +36,24 @@ export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURICom
 
 export const blogPosts: ContentEntry[] = [
   {
+    slug: "mengenal-blood-programming-language",
+    title:
+      "Mengenal Blood: Bahasa Pemrograman Sistem Cepat dengan Typed Effects & Built-in Verification",
+    summary:
+      "Blood adalah bahasa pemrograman sistem open-source tanpa garbage collector yang menawarkan memory safety tanpa lifetime parameter, typed effects, verifikasi bawaan, hingga ukuran WebAssembly lebih kecil dari Rust.",
+    publishedAt: "2026-12-30",
+    image: "/images/blog/mengenal-blood-programming-language/cover.webp",
+    tag: "Programming",
+    team: [
+      {
+        name: "Parzello Tech",
+        role: "Editorial Team",
+        avatar: "/images/parzello.webp",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
+  },
+  {
     slug: "otomatisasi-tanpa-batas-yuk-kenalan-dengan-n8n",
     title: "Otomatisasi Tanpa Batas: Yuk Kenalan Dengan N8N",
     summary:
