@@ -3,7 +3,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { HeroStudioCard } from '@/components/HeroStudioCard';
 import { ToolsSection } from '@/components/ToolsSection';
 import { pagesSeo, siteConfig } from '@/config/site';
 import {
@@ -13,26 +12,23 @@ import {
   whatsappLink,
   workProjects,
 } from '@/data/site-content';
-import { ArrowRight, Briefcase, Clock, ExternalLink, Layers, Mail } from 'lucide-react';
+import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
 
 const stats = [
   {
     value: '8+',
     key: 'home.stat1',
     label: 'Aplikasi & sistem web, mobile, POS & ERP',
-    icon: Layers,
   },
   {
     value: '100%',
     key: 'home.stat2',
     label: 'Komitmen kualitas & kepuasan klien',
-    icon: Clock,
   },
   {
     value: '24/7',
     key: 'home.stat3',
     label: 'Dukungan teknis & kolaborasi prioritas',
-    icon: Briefcase,
   },
 ];
 ---
@@ -45,13 +41,16 @@ const stats = [
   schemaType="webPage"
 >
   <div class="flex flex-col gap-10 md:gap-12">
-    <!-- COMPACT 2-COLUMN HERO -->
-    <section class="relative grid items-center gap-8 lg:grid-cols-12">
+    <!-- HERO -->
+    <section class="relative flex flex-col items-center">
       <!-- Soft full-bleed ambient mesh gradient (Parzello palette, low opacity) -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[540px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] sm:h-[620px]"
       >
+        <div
+          class="absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.12)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_40%,black_30%,transparent_100%)] dark:bg-[radial-gradient(rgba(255,255,255,0.1)_1px,transparent_1px)]"
+        ></div>
         <div
           class="absolute -left-[8%] top-[6%] h-[420px] w-[52%] rounded-full bg-brand/[0.055] blur-[110px] dark:bg-brand/[0.09]"
         ></div>
@@ -63,16 +62,15 @@ const stats = [
         ></div>
       </div>
 
-      <div class="flex flex-col items-center gap-4 text-center lg:col-span-7 lg:items-start lg:text-left">
-        <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-80">
+      <div class="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
+        <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-85">
           <Badge
             variant="outline"
-            className="h-auto gap-2 rounded-full bg-card px-3 py-1 text-[11px] font-medium text-muted-foreground"
+            className="h-auto gap-2.5 rounded-full border-brand/25 bg-brand/[0.08] px-3.5 py-1.5 text-[11px] leading-none backdrop-blur-sm dark:border-brand/30 dark:bg-brand/[0.18]"
           >
-            <span class="inline-block size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-            <span data-i18n="home.badge">Terbuka untuk proyek</span>
-            <span aria-hidden="true">•</span>
-            <span>Kota Langsa, Indonesia</span>
+            <span class="font-semibold text-foreground" data-i18n="home.badge">Terbuka untuk proyek</span>
+            <span class="h-3 w-px bg-brand/30 dark:bg-white/20" aria-hidden="true"></span>
+            <span class="font-normal text-brand dark:text-violet-300">Kota Langsa, Indonesia</span>
           </Badge>
         </a>
 
@@ -80,11 +78,11 @@ const stats = [
           Membangun Sistem Digital &amp; Produk Modern untuk Bisnis.
         </h1>
 
-        <p data-i18n="home.heroSub" class="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px] lg:mx-0">
+        <p data-i18n="home.heroSub" class="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
           Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti <strong class="font-semibold text-foreground">ZelloPOS</strong>.
         </p>
 
-        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1 lg:justify-start">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <a href="/work">
             <Button className="h-9 gap-1.5 rounded-full px-4 text-xs font-medium">
               <span data-i18n="home.ctaWork">Lihat semua proyek</span>
@@ -107,29 +105,23 @@ const stats = [
           </a>
         </div>
       </div>
-
-      <div class="lg:col-span-5">
-        <HeroStudioCard client:load />
-      </div>
     </section>
 
-    <!-- COMPACT 3-COLUMN STATS -->
-    <section class="grid gap-3.5 sm:grid-cols-3">
+    <!-- MINIMAL INLINE STATS -->
+    <section class="mx-auto grid w-full max-w-2xl grid-cols-2 gap-y-5 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border">
       {
-        stats.map((stat) => {
-          const Icon = stat.icon;
-          return (
-            <Card className="flex flex-row items-start justify-between gap-3 p-4 shadow-xs">
-              <div class="space-y-1">
-                <p class="text-2xl font-bold tracking-tight">{stat.value}</p>
-                <p class="text-xs leading-snug text-muted-foreground" data-i18n={stat.key}>{stat.label}</p>
-              </div>
-              <div class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border bg-muted/40 text-muted-foreground">
-                <Icon className="size-3.5" />
-              </div>
-            </Card>
-          );
-        })
+        stats.map((stat, idx) => (
+          <div
+            class:list={[
+              'flex flex-col items-center gap-1 px-3 text-center sm:px-4',
+              idx === 0 && 'border-r border-border sm:border-r-0',
+              idx === stats.length - 1 && 'col-span-2 sm:col-span-1',
+            ]}
+          >
+            <p class="text-xl font-bold tracking-tight sm:text-[26px]">{stat.value}</p>
+            <p class="max-w-[160px] text-[11px] leading-snug text-muted-foreground sm:max-w-[190px] sm:text-xs" data-i18n={stat.key}>{stat.label}</p>
+          </div>
+        ))
       }
     </section>
 
@@ -149,7 +141,7 @@ const stats = [
         </a>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-3">
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
         {
           [...workProjects.slice(0, 1), ...appItems.slice(0, 2)].map((item) => {
             const isWork = workProjects.some((w) => w.slug === item.slug);
@@ -167,19 +159,19 @@ const stats = [
                       />
                     </div>
                   )}
-                  <CardHeader className="space-y-1.5 p-4">
-                    <div class="flex items-center justify-between gap-2">
+                  <CardHeader className="space-y-1.5 p-3 sm:p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
                       {item.tag && (
-                        <Badge variant="secondary" className="px-2 py-0 text-[10px]">
+                        <Badge variant="secondary" className="px-1.5 py-0 text-[9px] sm:px-2 sm:text-[10px]">
                           {item.tag}
                         </Badge>
                       )}
-                      <time class="text-[11px] text-muted-foreground" datetime={item.publishedAt}>
+                      <time class="text-[10px] text-muted-foreground sm:text-[11px]" datetime={item.publishedAt}>
                         {item.publishedAt}
                       </time>
                     </div>
-                    <CardTitle className="line-clamp-2 text-sm leading-snug">{item.title}</CardTitle>
-                    <CardDescription className="line-clamp-2 text-xs leading-relaxed">
+                    <CardTitle className="line-clamp-2 text-xs leading-snug sm:text-sm">{item.title}</CardTitle>
+                    <CardDescription className="line-clamp-2 text-[11px] leading-relaxed sm:text-xs">
                       {item.summary}
                     </CardDescription>
                   </CardHeader>
@@ -189,25 +181,40 @@ const stats = [
           })
         }
       </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
+        <a href="/work">
+          <Button variant="outline" className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs font-medium">
+            <span data-i18n="home.ctaWork">Lihat semua proyek</span>
+            <ArrowRight className="size-3.5" />
+          </Button>
+        </a>
+        <a href="/apps">
+          <Button variant="outline" className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs font-medium">
+            <span data-i18n="home.allApps">Semua apps</span>
+            <ArrowRight className="size-3.5" />
+          </Button>
+        </a>
+      </div>
     </section>
 
-    <!-- BLOG & TEAM (compact 2-col split) -->
-    <section class="grid gap-4 border-t pt-8 lg:grid-cols-12">
-      <div class="space-y-4 lg:col-span-7">
-        <div class="flex items-center justify-between">
-          <h2 class="text-lg font-semibold tracking-tight" data-i18n="home.latestBlog">Latest from the blog</h2>
-          <a href="/blog" class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
-            <span data-i18n="home.allPosts">Semua artikel</span>
-            <ArrowRight className="size-3.5" />
-          </a>
-        </div>
+    <!-- LATEST FROM THE BLOG -->
+    <section class="space-y-4 border-t pt-8">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold tracking-tight" data-i18n="home.latestBlog">Latest from the blog</h2>
+        <a href="/blog" class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+          <span data-i18n="home.allPosts">Semua artikel</span>
+          <ArrowRight className="size-3.5" />
+        </a>
+      </div>
+      <div class="grid gap-4">
         {
           blogPosts.map((post) => (
             <a href={`/blog/${post.slug}`} class="group block">
               <Card className="overflow-hidden shadow-xs transition-colors hover:bg-muted/30">
-                <div class="grid sm:grid-cols-5">
+                <div class="grid sm:grid-cols-12">
                   {post.image && (
-                    <div class="aspect-video overflow-hidden border-b bg-muted sm:col-span-2 sm:aspect-auto sm:border-r sm:border-b-0">
+                    <div class="aspect-video overflow-hidden border-b bg-muted sm:col-span-4 sm:aspect-auto sm:border-r sm:border-b-0">
                       <img
                         src={post.image}
                         alt={post.title}
@@ -216,7 +223,7 @@ const stats = [
                       />
                     </div>
                   )}
-                  <div class="space-y-1.5 p-4 sm:col-span-3">
+                  <div class="flex flex-col justify-center space-y-2 p-4 sm:col-span-8 sm:p-5">
                     <div class="flex items-center gap-2">
                       {post.tag && (
                         <Badge variant="outline" className="px-2 py-0 text-[10px]">
@@ -227,8 +234,8 @@ const stats = [
                         {post.publishedAt}
                       </time>
                     </div>
-                    <h3 class="text-sm font-semibold leading-snug">{post.title}</h3>
-                    <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                    <h3 class="text-base font-semibold leading-snug">{post.title}</h3>
+                    <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                       {post.summary}
                     </p>
                   </div>
@@ -239,23 +246,35 @@ const stats = [
         }
       </div>
 
-      <div class="space-y-4 lg:col-span-5">
-        <h2 class="text-lg font-semibold tracking-tight" data-i18n="home.founderTitle">Founder &amp; Team</h2>
+      <div class="flex justify-center pt-2">
+        <a href="/blog">
+          <Button variant="outline" className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs font-medium">
+            <span data-i18n="home.allPosts">Semua artikel</span>
+            <ArrowRight className="size-3.5" />
+          </Button>
+        </a>
+      </div>
+    </section>
+
+    <!-- FOUNDER & TEAM -->
+    <section class="space-y-4 border-t pt-8">
+      <h2 class="text-lg font-semibold tracking-tight" data-i18n="home.founderTitle">Founder &amp; Team</h2>
+      <div class="grid gap-4">
         {
           teamData.map((member) => (
             <Card className="shadow-xs">
-              <CardContent className="flex items-start gap-3.5 p-4">
+              <CardContent className="flex flex-col items-center gap-5 p-5 text-center sm:flex-row sm:items-center sm:gap-6 sm:p-6 sm:text-left">
                 <img
                   src={member.avatar}
                   alt={member.name}
-                  class="size-14 shrink-0 rounded-xl border object-cover"
+                  class="size-28 shrink-0 rounded-2xl border object-cover shadow-xs sm:size-36 lg:size-40"
                 />
-                <div class="min-w-0 space-y-1.5">
+                <div class="min-w-0 space-y-2">
                   <div>
-                    <p class="text-sm font-semibold leading-tight">{member.name}</p>
-                    <p class="text-xs text-muted-foreground">{member.role}</p>
+                    <p class="text-base font-semibold leading-tight sm:text-lg">{member.name}</p>
+                    <p class="text-xs text-muted-foreground sm:text-sm">{member.role}</p>
                   </div>
-                  <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+                  <p class="max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
                     {member.description}
                   </p>
                   {member.profileLink && (
@@ -263,10 +282,10 @@ const stats = [
                       href={member.profileLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 pt-0.5 text-xs font-medium hover:underline underline-offset-4"
+                      class="inline-flex items-center gap-1 pt-1 text-xs font-medium hover:underline underline-offset-4 sm:text-sm"
                     >
                       <span data-i18n="home.viewPortfolio">Lihat portofolio</span>
-                      <ExternalLink className="size-3" />
+                      <ExternalLink className="size-3.5" />
                     </a>
                   )}
                 </div>

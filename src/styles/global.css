@@ -141,6 +141,25 @@
   }
 }
 
+@keyframes tools-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-tools-marquee {
+  animation: tools-marquee var(--marquee-duration, 26s) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tools-marquee {
+    animation: none;
+  }
+}
+
 /* Clean shadcn-inspired prose styling for rendered markdown */
 .prose-shadcn {
   color: var(--foreground);

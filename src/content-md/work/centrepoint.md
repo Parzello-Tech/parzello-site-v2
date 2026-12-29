@@ -9,7 +9,7 @@ images:
 team:
     - name: "Muhammad Kholis"
       role: "Mobile Developer"
-      avatar: "/images/team/muhammad_kholis2.jpg"
+      avatar: "/images/team/muhammad_kholis.webp"
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"
 link: ""
 privacyPolicy: true

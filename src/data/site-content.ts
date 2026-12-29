@@ -76,7 +76,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Fullstack Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
       {
@@ -108,7 +108,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Fullstack Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
       {
@@ -139,7 +139,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Frontend Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -165,7 +165,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Mobile Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -190,7 +190,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Web Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -215,7 +215,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Mobile Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -240,7 +240,7 @@ export const workProjects: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Mobile Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -276,7 +276,7 @@ export const appItems: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Founder & Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -298,7 +298,7 @@ export const appItems: ContentEntry[] = [
       {
         name: "Muhammad Kholis",
         role: "Founder & Developer",
-        avatar: "/images/team/muhammad_kholis2.jpg",
+        avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
       },
     ],
@@ -396,10 +396,10 @@ export const teamData = [
   {
     name: "Muhammad Kholis",
     role: "Founder & Lead Developer",
-    avatar: "/images/team/muhammad_kholis2.jpg",
+    avatar: "/images/team/muhammad_kholis.webp",
     description:
       "Flutter & Web Developer yang passionate dalam membangun aplikasi modern. Mahasiswa Teknik Informatika PNL dengan fokus pada software development dan teknologi kreatif.",
-    profileLink: "https://portfolio-mkholis.vercel.app/",
+    profileLink: "https://kholis.parzello.my.id/",
   },
 ];
 

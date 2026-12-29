@@ -70,6 +70,21 @@ export function ToolsSection() {
   }, []);
 
   const visible = selected === 'all' ? tools : tools.filter((t) => t.category === selected);
+  const mobileHalf = visible.length >= 6 ? visible : [...visible, ...visible];
+  const marqueeDuration = `${Math.max(16, mobileHalf.length * 1.9)}s`;
+
+  const renderToolChip = (tool: ToolItem, key: string) => {
+    const Icon = tool.icon;
+    return (
+      <span
+        key={key}
+        className="inline-flex shrink-0 items-center gap-2 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium text-foreground/90 transition-colors hover:bg-muted/60"
+      >
+        <Icon className="size-3.5 text-muted-foreground" />
+        <span>{tool.name}</span>
+      </span>
+    );
+  };
 
   return (
     <section className="space-y-4">
@@ -99,19 +114,25 @@ export function ToolsSection() {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {visible.map((tool) => {
-          const Icon = tool.icon;
-          return (
-            <span
-              key={tool.name}
-              className="inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-1.5 text-xs font-medium text-foreground/90 transition-colors hover:bg-muted/60"
-            >
-              <Icon className="size-3.5 text-muted-foreground" />
-              <span>{tool.name}</span>
-            </span>
-          );
-        })}
+      {/* Mobile: seamless running marquee */}
+      <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] sm:hidden">
+        <div
+          key={selected}
+          className="animate-tools-marquee flex w-max hover:[animation-play-state:paused] active:[animation-play-state:paused]"
+          style={{ '--marquee-duration': marqueeDuration } as React.CSSProperties}
+        >
+          <div className="flex shrink-0 items-center gap-2 pr-2">
+            {mobileHalf.map((tool, i) => renderToolChip(tool, `a-${i}-${tool.name}`))}
+          </div>
+          <div className="flex shrink-0 items-center gap-2 pr-2" aria-hidden="true">
+            {mobileHalf.map((tool, i) => renderToolChip(tool, `b-${i}-${tool.name}`))}
+          </div>
+        </div>
+      </div>
+
+      {/* Desktop: wrapped grid */}
+      <div className="hidden flex-wrap gap-2 sm:flex">
+        {visible.map((tool) => renderToolChip(tool, tool.name))}
       </div>
     </section>
   );
