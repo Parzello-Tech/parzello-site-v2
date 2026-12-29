@@ -36,6 +36,23 @@ export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURICom
 
 export const blogPosts: ContentEntry[] = [
   {
+    slug: "kenapa-brand-besar-beralih-ke-rust",
+    title: "Kenapa Banyak Brand Besar Beralih & Rebuild Software ke Rust?",
+    summary:
+      "Dari Cloudflare, Discord, Figma, hingga tool modern seperti uv, Ruff, dan Biome — ini alasan mengapa Rust menjadi pilihan utama untuk membangun ulang software agar jauh lebih ringan, kencang, dan aman.",
+    publishedAt: "2026-12-30",
+    image: "/images/blog/kenapa-brand-besar-beralih-ke-rust/cover.webp",
+    tag: "Rust",
+    team: [
+      {
+        name: "Parzello Tech",
+        role: "Editorial Team",
+        avatar: "/images/parzello.webp",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
+  },
+  {
     slug: "mengenal-blood-programming-language",
     title:
       "Mengenal Blood: Bahasa Pemrograman Sistem Cepat dengan Typed Effects & Built-in Verification",
