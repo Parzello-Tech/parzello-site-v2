@@ -63,7 +63,7 @@ const [featuredApp, ...otherApps] = appItems;
         const PlatformIcon = meta.icon;
         return (
           <a href={`/apps/${featuredApp.slug}`} class="group block">
-            <Card className="overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06] md:bg-card/20 md:backdrop-blur-sm">
+            <Card className="gap-0 overflow-hidden rounded-2xl border bg-card p-0 transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06] md:bg-card/20 md:backdrop-blur-sm">
               <div class="grid md:grid-cols-12">
                 {featuredApp.image && (
                   <div class="relative aspect-video overflow-hidden border-b bg-muted md:col-span-7 md:aspect-auto md:border-r md:border-b-0">
@@ -144,7 +144,7 @@ const [featuredApp, ...otherApps] = appItems;
             const PlatformIcon = meta.icon;
             return (
               <a href={`/apps/${app.slug}`} class="group block">
-                <Card className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card transition-all duration-300 [content-visibility:auto] [contain-intrinsic-size:auto_380px] hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06] md:bg-card/20 md:backdrop-blur-sm">
+                <Card className="flex h-full flex-col gap-0 overflow-hidden rounded-2xl border bg-card p-0 transition-all duration-300 [content-visibility:auto] [contain-intrinsic-size:auto_380px] hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06] md:bg-card/20 md:backdrop-blur-sm">
                   {app.image && (
                     <div class="relative aspect-video overflow-hidden border-b bg-muted">
                       <img

@@ -538,14 +538,4 @@ export const galleryImages = [
     alt: "E-Konsul Platform",
     caption: "E-Konsul — Digital Consultation Platform",
   },
-  {
-    src: "/images/gallery/horizontal-1.webp",
-    alt: "Gallery photo 1",
-    caption: "Workspace & Exploration",
-  },
-  {
-    src: "/images/gallery/horizontal-2.webp",
-    alt: "Gallery photo 2",
-    caption: "Creative Process",
-  },
 ];
