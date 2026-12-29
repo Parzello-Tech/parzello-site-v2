@@ -46,8 +46,24 @@ const stats = [
 >
   <div class="flex flex-col gap-10 md:gap-12">
     <!-- COMPACT 2-COLUMN HERO -->
-    <section class="grid items-center gap-8 lg:grid-cols-12">
-      <div class="flex flex-col items-start gap-4 lg:col-span-7">
+    <section class="relative grid items-center gap-8 lg:grid-cols-12">
+      <!-- Soft full-bleed ambient mesh gradient (Parzello palette, low opacity) -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[540px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] sm:h-[620px]"
+      >
+        <div
+          class="absolute -left-[8%] top-[6%] h-[420px] w-[52%] rounded-full bg-brand/[0.055] blur-[110px] dark:bg-brand/[0.09]"
+        ></div>
+        <div
+          class="absolute -right-[8%] top-[10%] h-[420px] w-[52%] rounded-full bg-brand-accent/[0.045] blur-[120px] dark:bg-brand-accent/[0.06]"
+        ></div>
+        <div
+          class="absolute left-[32%] -top-[6%] h-[280px] w-[36%] rounded-full bg-brand-deep/[0.03] blur-[100px] dark:bg-brand-deep/[0.12]"
+        ></div>
+      </div>
+
+      <div class="flex flex-col items-center gap-4 text-center lg:col-span-7 lg:items-start lg:text-left">
         <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-80">
           <Badge
             variant="outline"
@@ -64,11 +80,11 @@ const stats = [
           Membangun Sistem Digital &amp; Produk Modern untuk Bisnis.
         </h1>
 
-        <p data-i18n="home.heroSub" class="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+        <p data-i18n="home.heroSub" class="mx-auto max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-[15px] lg:mx-0">
           Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti <strong class="font-semibold text-foreground">ZelloPOS</strong>.
         </p>
 
-        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1 lg:justify-start">
           <a href="/work">
             <Button className="h-9 gap-1.5 rounded-full px-4 text-xs font-medium">
               <span data-i18n="home.ctaWork">Lihat semua proyek</span>

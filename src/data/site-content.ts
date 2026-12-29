@@ -16,6 +16,7 @@ export interface ContentEntry {
   link?: string;
   website?: string;
   privacyPolicy?: boolean;
+  techStack?: string[];
   team?: TeamMember[];
 }
 
@@ -80,9 +81,9 @@ export const workProjects: ContentEntry[] = [
 export const appItems: ContentEntry[] = [
   {
     slug: "zellopos",
-    title: "ZelloPOS — Aplikasi Kasir Modern untuk UMKM",
+    title: "ZelloPOS — Aplikasi Kasir Offline-First Lintas Platform",
     summary:
-      "Aplikasi kasir (POS) modern berbasis Android & tablet untuk UMKM, F&B, dan retail — transaksi cepat, aman, dan ergonomis, serta mudah digunakan.",
+      "Aplikasi Point of Sale (POS) modern berbasis offline-first untuk Windows & Android. Dibangun dengan Tauri v2 (Rust), SQLite lokal, React 19, Tailwind CSS v4, dan sinkronisasi otomatis ke Supabase.",
     publishedAt: "2026-06-14",
     image: "/images/projects/zellopos/zellopos_banner.png",
     images: [
@@ -97,9 +98,31 @@ export const appItems: ContentEntry[] = [
       "/images/projects/zellopos/screenshot/dahboard-pelanggan.png",
     ],
     tag: "POS App",
-    link: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile",
-    website: "https://parzello-pos.vercel.app/",
+    link: "https://zellopos.parzello.my.id/download",
+    website: "https://zellopos.parzello.my.id/",
     privacyPolicy: true,
+    techStack: ["Tauri v2", "Rust", "React 19", "Tailwind v4", "SQLite", "Supabase"],
+    team: [
+      {
+        name: "Muhammad Kholis",
+        role: "Founder & Developer",
+        avatar: "/images/team/muhammad_kholis2.jpg",
+        linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
+      },
+    ],
+  },
+  {
+    slug: "ticzy",
+    title: "Ticzy: Keuangan — Catat Keuangan Multi-Buku",
+    summary:
+      "Asisten keuangan pribadi yang simpel dan elegan — fitur multi-buku, mode offline cerdas, sinkronisasi cloud otomatis, laporan saldo real-time, serta ekspor/impor CSV & Excel.",
+    publishedAt: "2026-06-21",
+    image: "/images/projects/ticzy/ticzy_banner.jpg",
+    images: ["/images/projects/ticzy/ticzy_banner.jpg"],
+    tag: "Finance App",
+    link: "https://play.google.com/store/apps/details?id=com.parzello.ticzy.finance",
+    privacyPolicy: true,
+    techStack: ["Flutter", "Dart", "SQLite", "Supabase"],
     team: [
       {
         name: "Muhammad Kholis",
@@ -119,6 +142,7 @@ export const appItems: ContentEntry[] = [
     images: ["/images/projects/centrepoint/centrepoint_banner.png"],
     tag: "Mobile App",
     privacyPolicy: true,
+    techStack: ["Flutter", "Dart"],
     team: [
       {
         name: "Muhammad Kholis",

@@ -1,10 +1,22 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { pagesSeo } from '@/config/site';
 import { appItems } from '@/data/site-content';
-import { ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Layers, MonitorSmartphone, Smartphone, Sparkles } from 'lucide-react';
+
+const getPlatformMeta = (link?: string) => {
+  if (link?.includes('/download')) {
+    return { label: 'Windows & Android', icon: MonitorSmartphone };
+  }
+  if (link?.includes('play.google.com')) {
+    return { label: 'Google Play', icon: Smartphone };
+  }
+  return { label: 'Showcase', icon: Sparkles };
+};
+
+const [featuredApp, ...otherApps] = appItems;
 ---
 
 <BaseLayout
@@ -14,53 +26,167 @@ import { ArrowRight } from 'lucide-react';
   image={pagesSeo.apps.image}
   schemaType="webPage"
 >
-  <section class="flex flex-col gap-10">
-    <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
-      <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-        Products
-      </span>
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{pagesSeo.apps.label}</h1>
-      <p class="text-sm text-muted-foreground sm:text-base">{pagesSeo.apps.description}</p>
+  <section class="relative flex flex-col gap-10">
+    <!-- Subtle full-bleed ambient brand glow -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute left-1/2 -top-28 -z-10 h-[420px] w-screen -translate-x-1/2 overflow-hidden [mask-image:linear-gradient(to_bottom,black_50%,transparent_100%)]"
+    >
+      <div
+        class="absolute left-[10%] top-[4%] h-[320px] w-[42%] rounded-full bg-brand/[0.06] blur-[110px] dark:bg-brand/[0.11]"
+      ></div>
+      <div
+        class="absolute right-[10%] top-[8%] h-[300px] w-[40%] rounded-full bg-brand-accent/[0.045] blur-[120px] dark:bg-brand-accent/[0.07]"
+      ></div>
     </div>
 
-    <div class="grid gap-6 md:grid-cols-2">
-      {
-        appItems.map((app) => (
-          <a href={`/apps/${app.slug}`} class="group block">
-            <Card className="h-full overflow-hidden transition-colors hover:bg-muted/20">
-              {app.image && (
-                <div class="aspect-video overflow-hidden border-b bg-muted">
-                  <img
-                    src={app.image}
-                    alt={app.title}
-                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
+    <!-- Header -->
+    <div class="mx-auto flex max-w-xl flex-col items-center gap-3 text-center">
+      <Badge
+        variant="outline"
+        className="gap-1.5 rounded-full border-brand/20 bg-brand/[0.04] px-3 py-1 text-[11px] font-medium text-foreground/80"
+      >
+        <Layers className="size-3 text-brand" />
+        <span>{appItems.length} Produk &amp; Aplikasi</span>
+      </Badge>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{pagesSeo.apps.label}</h1>
+      <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+        {pagesSeo.apps.description}
+      </p>
+    </div>
+
+    <!-- Featured flagship app card -->
+    {
+      featuredApp && (() => {
+        const meta = getPlatformMeta(featuredApp.link);
+        const PlatformIcon = meta.icon;
+        return (
+          <a href={`/apps/${featuredApp.slug}`} class="group block">
+            <Card className="overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06]">
+              <div class="grid md:grid-cols-12">
+                {featuredApp.image && (
+                  <div class="relative aspect-video overflow-hidden border-b bg-muted md:col-span-7 md:aspect-auto md:border-r md:border-b-0">
+                    <img
+                      src={featuredApp.image}
+                      alt={featuredApp.title}
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40"
+                    />
+                    <div class="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
+                      <span class="rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-md">
+                        Featured
+                      </span>
+                      {featuredApp.tag && (
+                        <span class="rounded-full border border-white/20 bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-zinc-900 backdrop-blur-md">
+                          {featuredApp.tag}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div class="flex flex-col justify-between gap-6 p-6 md:col-span-5 md:p-7">
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                      <span class="inline-flex items-center gap-1.5 font-medium text-foreground/80">
+                        <PlatformIcon className="size-3.5 text-brand" />
+                        {meta.label}
+                      </span>
+                      <time datetime={featuredApp.publishedAt}>{featuredApp.publishedAt}</time>
+                    </div>
+
+                    <h2 class="text-xl font-bold tracking-tight text-balance transition-colors group-hover:text-brand sm:text-2xl">
+                      {featuredApp.title}
+                    </h2>
+
+                    <p class="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                      {featuredApp.summary}
+                    </p>
+                  </div>
+
+                  <div class="flex items-center justify-between border-t pt-4">
+                    <span class="text-xs font-semibold text-foreground">
+                      Jelajahi aplikasi
+                    </span>
+                    <span class="inline-flex size-8 items-center justify-center rounded-full border bg-muted/50 text-foreground transition-all duration-300 group-hover:border-brand/50 group-hover:bg-brand/[0.06] group-hover:text-brand">
+                      <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
                 </div>
-              )}
-              <CardHeader>
-                <div class="flex items-center justify-between gap-2">
-                  {app.tag && <Badge variant="secondary">{app.tag}</Badge>}
-                  <time class="text-xs text-muted-foreground" datetime={app.publishedAt}>
-                    {app.publishedAt}
-                  </time>
-                </div>
-                <CardTitle className="pt-2 text-xl">{app.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-sm leading-relaxed">
-                  {app.summary}
-                </CardDescription>
-              </CardContent>
-              <CardFooter>
-                <span class="inline-flex items-center gap-1 text-sm font-medium">
-                  Lihat detail aplikasi
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </CardFooter>
+              </div>
             </Card>
           </a>
-        ))
-      }
-    </div>
+        );
+      })()
+    }
+
+    <!-- Other apps grid -->
+    {
+      otherApps.length > 0 && (
+        <div class="grid gap-6 md:grid-cols-2">
+          {otherApps.map((app) => {
+            const meta = getPlatformMeta(app.link);
+            const PlatformIcon = meta.icon;
+            return (
+              <a href={`/apps/${app.slug}`} class="group block">
+                <Card className="flex h-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-xl hover:shadow-brand/[0.06]">
+                  {app.image && (
+                    <div class="relative aspect-video overflow-hidden border-b bg-muted">
+                      <img
+                        src={app.image}
+                        alt={app.title}
+                        loading="lazy"
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40"
+                      />
+                      <div class="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
+                        {app.tag && (
+                          <span class="rounded-full border border-white/20 bg-white/90 px-2.5 py-0.5 text-[10px] font-medium text-zinc-900 backdrop-blur-md">
+                            {app.tag}
+                          </span>
+                        )}
+                        <span class="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/55 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-md">
+                          <PlatformIcon className="size-3" />
+                          {meta.label}
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  <div class="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+                    <div class="space-y-2">
+                      <time class="block text-[11px] text-muted-foreground" datetime={app.publishedAt}>
+                        Diperbarui {app.publishedAt}
+                      </time>
+                      <h2 class="text-lg font-bold tracking-tight transition-colors group-hover:text-brand sm:text-xl">
+                        {app.title}
+                      </h2>
+                      <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                        {app.summary}
+                      </p>
+                    </div>
+
+                    <div class="flex items-center justify-between border-t pt-4">
+                      <span class="text-xs font-semibold text-foreground">
+                        Lihat detail aplikasi
+                      </span>
+                      <span class="inline-flex size-8 items-center justify-center rounded-full border bg-muted/50 text-foreground transition-all duration-300 group-hover:border-brand/50 group-hover:bg-brand/[0.06] group-hover:text-brand">
+                        <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Card>
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
   </section>
 </BaseLayout>

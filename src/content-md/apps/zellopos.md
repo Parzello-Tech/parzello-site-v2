@@ -1,7 +1,7 @@
 ---
-title: "ZelloPOS — Aplikasi Kasir Modern untuk UMKM"
+title: "ZelloPOS — Aplikasi Kasir Offline-First Lintas Platform"
 publishedAt: "2026-06-14"
-summary: "Aplikasi kasir (POS) modern berbasis Android & tablet untuk UMKM, F&B, dan retail — transaksi cepat, aman, dan ergonomis, serta mudah digunakan."
+summary: "Aplikasi Point of Sale (POS) modern berbasis offline-first untuk Windows & Android. Dibangun dengan Tauri v2 (Rust), SQLite lokal, React 19, Tailwind CSS v4, dan sinkronisasi otomatis ke Supabase."
 tag: "POS App"
 accent: "green"
 images:
@@ -19,39 +19,45 @@ team:
       role: "Founder & Developer"
       avatar: "/images/team/muhammad_kholis2.jpg"
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"
-link: "https://play.google.com/store/apps/details?id=com.parzello.pos_mobile"
-website: "https://parzello-pos.vercel.app/"
+link: "https://zellopos.parzello.my.id/download"
+website: "https://zellopos.parzello.my.id/"
 privacyPolicy: true
 ---
 
 ## Overview
 
-**ZelloPOS** adalah solusi Point of Sale berbasis ponsel dan tablet yang dirancang untuk menghadirkan pengalaman transaksi yang cepat, aman, dan ergonomis. Aplikasi ini dibuat untuk UMKM, F&B, dan retail yang membutuhkan kasir digital modern namun tetap mudah digunakan.
+**ZelloPOS** adalah aplikasi Point of Sale (POS) modern lintas platform berbasis **offline-first** untuk **Windows dan Android**. Dibangun dengan **Tauri v2 (Rust)**, **SQLite lokal**, **React 19**, **Tailwind CSS v4**, dan **shadcn/ui** — dirancang agar transaksi kasir tetap berjalan cepat walau koneksi internet terputus, lalu sinkronisasi otomatis ke **Supabase** saat perangkat kembali online.
 
-Sudah tersedia dan dirilis di Google Play Store oleh **Parzello Tech**.
+- **Website Resmi**: [zellopos.parzello.my.id](https://zellopos.parzello.my.id/)
+- **Halaman Download (v0.1.0)**: [zellopos.parzello.my.id/download](https://zellopos.parzello.my.id/download)
+- **Repositori GitHub**: [Parzello-Tech/ZelloPOS-Tauri](https://github.com/Parzello-Tech/ZelloPOS-Tauri)
 
 ## Fitur Utama
 
--   **Antarmuka Touch-Friendly**: Tampilan kasir yang nyaman disentuh dengan dukungan gesture swipe.
--   **Scan Barcode Instan**: Pemindaian barcode produk langsung melalui kamera ponsel.
--   **Manajemen Multi-Toko**: Kelola beberapa outlet/cabang dalam satu aplikasi.
--   **Laporan Real-time**: Laporan dan analitik penjualan untuk memantau performa bisnis secara langsung.
--   **Mode Offline (Eksperimental)**: Tetap dapat memproses transaksi tanpa koneksi internet.
--   **Manajemen Akses Berbasis Peran**: Pemisahan hak akses Owner/Admin dan Staff/Kasir.
--   **Desain Modern**: Menggunakan palet warna *Vibrant Lime* yang segar dan konsisten.
+-   **Keranjang & Kasir Cepat**: Pencarian produk instan, produk kustom, diskon per item maupun global (`Rp` / `%`), serta preferensi pajak PPN otomatis per toko.
+-   **Tunai, QRIS & Bukti Transfer**: Tampilkan kode QRIS toko saat checkout dan unggah foto bukti bayar dengan kompresi otomatis langsung dari kamera atau galeri.
+-   **Hold Bill, Void & Refund**: Tahan tagihan sementara, kelola pembatalan (*void*) dengan alasan & PIN otorisasi, serta retur barang dengan penyesuaian stok otomatis.
+-   **Katalog & Mutasi Stok**: Pemotongan stok otomatis saat transaksi, pencatatan restock, stock opname, kartu mutasi stok lengkap, dan peringatan stok menipis.
+-   **Multi-Toko, RBAC & PIN Staf**: Kelola beberapa cabang dalam satu akun dengan hak akses Kasir, Supervisor, dan Owner lengkap dengan otorisasi PIN.
+-   **Dashboard & Laporan Ekspor**: Pantau omzet harian, produk terlaris, dan rekap metode pembayaran dengan grafik Recharts serta ekspor data pembukuan.
 
-## Integrasi Hardware
+## Arsitektur Offline-First & Sinkronisasi
 
--   Dukungan **thermal printer 58mm & 80mm** untuk cetak struk.
--   Integrasi **laci kasir (cash drawer)**.
--   **Sistem Tabletop** dan **Kitchen Display System (KDS)** untuk kebutuhan restoran.
+1.  **Lokal (SQLite Transaksional)**: Setiap transaksi, mutasi stok, dan bukti transfer ditulis langsung ke SQLite lokal sebagai sumber kebenaran utama tanpa menunggu server.
+2.  **Antrean (Outbox Sync Queue)**: Transaksi antre otomatis dengan UUID & *idempotency key* untuk mencegah duplikasi serta *retry* otomatis saat sinyal kembali.
+3.  **Cloud (Supabase & Storage)**: Sinkronisasi data terpusat untuk multi-cabang, backup bukti transfer, dan akses struk digital publik.
 
-## Cocok Untuk
+## Integrasi Hardware & Struk Digital
 
-F&B, toko retail, coffee shop, bakery, food truck, toko kelontong, butik, hingga apotek.
+-   **Printer Thermal ESC/POS**: Koneksi USB, LAN (TCP/IP), dan Bluetooth dengan kustomisasi template struk.
+-   **Scanner Barcode Ganda**: Mendukung scanner fisik USB/Bluetooth (HID) dan pemindai kamera langsung di Android.
+-   **Cash Drawer Otomatis**: Picu pembukaan laci uang otomatis setelah pembayaran tunai atau manual sesuai izin role.
+-   **Struk Online Tanpa Login**: Pelanggan cukup scan QR Code dari struk untuk membuka struk digital publik siap cetak PDF.
 
-## Persyaratan
+## Paket Unduhan & Tech Stack
 
--   **Kategori**: Bisnis / Tools
--   **Pengembang**: Parzello Tech
--   **Perangkat**: Android 5.0 (Lollipop) atau lebih tinggi
+-   **Windows**: Installer NSIS (`2.94 MB`), MSI (`3.86 MB`), dan Portable (`7.38 MB`) — tanpa *bloat* Electron.
+-   **Android**: APK Universal (`31.25 MB`) dengan navigasi bawah khusus mobile dan scanner barcode kamera.
+-   **Tech Stack**: Tauri v2 (Rust), React 19, Tailwind CSS v4, shadcn/ui, SQLite, Supabase, Recharts.
+-   **App ID / Versi**: `com.parzello.pos` · `v0.1.0`
+-   **Cocok Untuk**: UMKM, kafe, F&B, toko ritel, dan bisnis multi-cabang.

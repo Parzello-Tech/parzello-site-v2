@@ -114,4 +114,4 @@ Pertanyaan atau keberatan terkait privasi dapat diajukan ke:
 
 **Parzello Tech**
 Email: parzivalxdd@gmail.com
-Website: [parzello-pos.vercel.app](https://parzello-pos.vercel.app/)
+Website: [zellopos.parzello.my.id](https://zellopos.parzello.my.id/)

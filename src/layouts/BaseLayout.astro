@@ -96,7 +96,7 @@ const isActive = (href: string) =>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.name} />
-    <meta name="theme-color" content="#18181b" />
+    <meta name="theme-color" content="#6c24fe" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
 
@@ -155,7 +155,7 @@ const isActive = (href: string) =>
       dateModified={dateModified}
     />
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased">
+  <body class="min-h-screen overflow-x-clip bg-background text-foreground antialiased">
     <!-- Compact Sticky Header (inspired by kholis.parzello.my.id) -->
     <header class="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
       <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
