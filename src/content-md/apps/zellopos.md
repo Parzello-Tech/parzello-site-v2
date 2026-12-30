@@ -15,7 +15,7 @@ images:
     - "/images/projects/zellopos/screenshot/riwayat-owner.webp"
     - "/images/projects/zellopos/screenshot/dahboard-pelanggan.webp"
 team:
-    - name: "Muhammad Kholis"
+    - name: "Muhammad Kholis S.Tr.Kom."
       role: "Founder & Developer"
       avatar: "/images/team/muhammad_kholis.webp"
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"

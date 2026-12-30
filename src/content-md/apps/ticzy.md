@@ -7,7 +7,7 @@ accent: "cyan"
 images:
     - "/images/projects/ticzy/ticzy_banner.webp"
 team:
-    - name: "Muhammad Kholis"
+    - name: "Muhammad Kholis S.Tr.Kom."
       role: "Founder & Developer"
       avatar: "/images/team/muhammad_kholis.webp"
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"

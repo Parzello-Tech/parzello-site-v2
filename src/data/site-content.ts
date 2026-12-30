@@ -127,7 +127,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/sistem-erp-pt-semadam",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Fullstack Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -159,7 +159,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/e-konsul-pnl",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Fullstack Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -190,7 +190,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/parzello-website",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Frontend Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -216,7 +216,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/centrepoint-policy-app",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Mobile Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -241,7 +241,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/ukm-policy-website",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Web Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -266,7 +266,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/emergency-center-emter",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Mobile Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -291,7 +291,7 @@ export const workProjects: ContentEntry[] = [
     link: "https://kholis.parzello.my.id/projects/it/sipaling-delivery",
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Mobile Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -327,7 +327,7 @@ export const appItems: ContentEntry[] = [
     techStack: ["Tauri v2", "Rust", "React 19", "Tailwind v4", "SQLite", "Supabase"],
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Founder & Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -349,7 +349,7 @@ export const appItems: ContentEntry[] = [
     techStack: ["Flutter", "Dart", "SQLite", "Supabase"],
     team: [
       {
-        name: "Muhammad Kholis",
+        name: "Muhammad Kholis S.Tr.Kom.",
         role: "Founder & Developer",
         avatar: "/images/team/muhammad_kholis.webp",
         linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/",
@@ -447,7 +447,7 @@ export const whyChooseData = [
 
 export const teamData = [
   {
-    name: "Muhammad Kholis",
+    name: "Muhammad Kholis S.Tr.Kom.",
     role: "Founder & Lead Developer",
     avatar: "/images/team/muhammad_kholis.webp",
     description:

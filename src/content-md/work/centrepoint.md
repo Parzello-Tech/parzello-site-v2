@@ -7,7 +7,7 @@ accent: "blue"
 images:
     - "/images/projects/centrepoint/centrepoint_banner.webp"
 team:
-    - name: "Muhammad Kholis"
+    - name: "Muhammad Kholis S.Tr.Kom."
       role: "Mobile Developer"
       avatar: "/images/team/muhammad_kholis.webp"
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"

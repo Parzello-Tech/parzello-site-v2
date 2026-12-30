@@ -6,7 +6,7 @@ summary: "Platform konsultasi digital yang memudahkan mahasiswa dan dosen untuk 
 images:
     - "/images/projects/ekonsul/ekonsul1.webp"
 team:
-    - name: "Muhammad Kholis"
+    - name: "Muhammad Kholis S.Tr.Kom."
       role: "Fullstack Developers"
       avatar: "/images/team/muhammad_kholis.webp"
       linkedIn: "https://www.linkedin.com/in/muhammad-kholis-51ba57195/"
