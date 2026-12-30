@@ -14,6 +14,7 @@ export const siteConfig = {
     name: "Parzello Tech",
     description:
       "Parzello Tech adalah startup sekaligus digital agency yang berfokus pada pengembangan aplikasi dan solusi digital yang intuitif, efisien, dan relevan untuk kehidupan modern.",
+    foundingDate: "2025-04",
     email: "parzello.dev@gmail.com",
     logo: "/images/parzello.webp",
   },
