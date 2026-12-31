@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import SeoSchema from '@/components/SeoSchema.astro';
 import { siteConfig } from '@/config/site';
 import { whatsappLink } from '@/data/site-content';
@@ -454,5 +455,6 @@ const isActive = (href: string) =>
         applyLang(nextLang);
       });
     </script>
+    <Analytics />
   </body>
 </html>
