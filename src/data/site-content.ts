@@ -36,12 +36,30 @@ export const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURICom
 
 export const blogPosts: ContentEntry[] = [
   {
+    slug: "mengenal-tinyasr-telegram-speech-to-text",
+    title:
+      "Mengenal TinyASR dari Telegram: Speech-to-Text 75 Bahasa yang Hanya ~30 MiB & Jalan Offline",
+    summary:
+      "TinyASR adalah library dan koleksi model speech-to-text open-source dari Telegram berlisensi Apache 2.0. Hanya ~30–38 MiB per model dengan kuantisasi INT4, mampu berjalan 100% offline di HP, desktop, hingga browser (WebAssembly) — lengkap dengan dukungan Bahasa Indonesia yang akurat.",
+    publishedAt: "2026-12-31T17:28:00+07:00",
+    image: "/images/blog/mengenal-tinyasr-telegram-speech-to-text/cover.webp",
+    tag: "AI",
+    team: [
+      {
+        name: "Parzello Tech",
+        role: "Editorial Team",
+        avatar: "/images/parzello.webp",
+        linkedIn: "https://www.linkedin.com/company/parzello-tech/",
+      },
+    ],
+  },
+  {
     slug: "mengenal-blood-programming-language",
     title:
       "Mengenal Blood: Bahasa Pemrograman Sistem Cepat dengan Typed Effects & Built-in Verification",
     summary:
       "Blood adalah bahasa pemrograman sistem open-source tanpa garbage collector yang menawarkan memory safety tanpa lifetime parameter, typed effects, verifikasi bawaan, hingga ukuran WebAssembly lebih kecil dari Rust.",
-    publishedAt: "2026-12-30",
+    publishedAt: "2026-12-30T00:35:00+07:00",
     image: "/images/blog/mengenal-blood-programming-language/cover.webp",
     tag: "Programming",
     team: [
@@ -58,7 +76,7 @@ export const blogPosts: ContentEntry[] = [
     title: "Kenapa Banyak Brand Besar Beralih & Rebuild Software ke Rust?",
     summary:
       "Dari Cloudflare, Discord, Figma, hingga tool modern seperti uv, Ruff, dan Biome — ini alasan mengapa Rust menjadi pilihan utama untuk membangun ulang software agar jauh lebih ringan, kencang, dan aman.",
-    publishedAt: "2026-12-29",
+    publishedAt: "2026-12-29T00:41:00+07:00",
     image: "/images/blog/kenapa-brand-besar-beralih-ke-rust/cover.webp",
     tag: "Rust",
     team: [
@@ -76,7 +94,7 @@ export const blogPosts: ContentEntry[] = [
       "Mengenal Zword: Engine Reverse Engineering Berbasis Rust yang Dibangun untuk AI Agents",
     summary:
       "Zword adalah engine reverse engineering open-source berbasis Rust dengan dukungan CLI dan MCP server native yang mampu men-decompile seluruh binary dalam hitungan detik—39× lebih cepat dan 36× lebih hemat RAM dibanding Ghidra.",
-    publishedAt: "2026-12-28",
+    publishedAt: "2026-12-28T00:57:00+07:00",
     image: "/images/blog/mengenal-zword-reverse-engineering-ai-agents/cover.webp",
     tag: "Reverse Engineering",
     team: [
@@ -93,7 +111,7 @@ export const blogPosts: ContentEntry[] = [
     title: "Otomatisasi Tanpa Batas: Yuk Kenalan Dengan N8N",
     summary:
       "n8n adalah tool otomatisasi workflow open-source, self-hosted, dan tanpa kode yang membantu Anda menghubungkan lebih dari 500 aplikasi.",
-    publishedAt: "2025-11-03",
+    publishedAt: "2025-11-03T09:00:00+07:00",
     image: "/images/blog/otomatisasi-tanpa-batas-panduan-cepat-mengenal-n8n/cover.webp",
     tag: "n8n",
     team: [

@@ -7,6 +7,7 @@ import { Separator } from '@/components/ui/separator';
 import { pagesSeo, siteConfig } from '@/config/site';
 import { blogPosts, type ContentEntry } from '@/data/site-content';
 import { loadMarkdownHtml } from '@/lib/markdown';
+import { formatPublishedDateTime } from '@/lib/utils';
 import { ArrowLeft, ArrowRight, Clock, Copy, List, Mail, Share2 } from 'lucide-react';
 
 export function getStaticPaths() {
@@ -79,7 +80,7 @@ const encodedTitle = encodeURIComponent(post.title);
       <div class="flex flex-wrap items-center justify-center gap-2">
         {post.tag && <Badge variant="outline">{post.tag}</Badge>}
         <time class="text-xs text-muted-foreground" datetime={post.publishedAt}>
-          {post.publishedAt}
+          {formatPublishedDateTime(post.publishedAt)}
         </time>
         <span class="text-xs text-muted-foreground" aria-hidden="true">•</span>
         <span class="inline-flex items-center gap-1 text-xs text-muted-foreground">

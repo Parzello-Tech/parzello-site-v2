@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardDescription, CardFooter, CardTitle } from '@/components/ui/card';
 import { pagesSeo } from '@/config/site';
 import { blogPosts } from '@/data/site-content';
+import { formatPublishedDateTime } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
 ---
 
@@ -39,10 +40,10 @@ import { ArrowRight } from 'lucide-react';
                   </div>
                 )}
                 <div class="flex flex-col justify-center gap-3 p-6">
-                  <div class="flex items-center gap-2">
+                  <div class="flex flex-wrap items-center gap-2">
                     {post.tag && <Badge variant="outline">{post.tag}</Badge>}
                     <time class="text-xs text-muted-foreground" datetime={post.publishedAt}>
-                      {post.publishedAt}
+                      {formatPublishedDateTime(post.publishedAt)}
                     </time>
                   </div>
                   <CardTitle className="text-2xl">{post.title}</CardTitle>

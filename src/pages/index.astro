@@ -12,6 +12,7 @@ import {
   whatsappLink,
   workProjects,
 } from '@/data/site-content';
+import { formatPublishedDateTime } from '@/lib/utils';
 import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
 
 const stats = [
@@ -230,14 +231,14 @@ const stats = [
                     </div>
                   )}
                   <div class="flex flex-col justify-center space-y-2 p-4 sm:col-span-8 sm:p-5">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       {post.tag && (
                         <Badge variant="outline" className="px-2 py-0 text-[10px]">
                           {post.tag}
                         </Badge>
                       )}
                       <time class="text-[11px] text-muted-foreground" datetime={post.publishedAt}>
-                        {post.publishedAt}
+                        {formatPublishedDateTime(post.publishedAt)}
                       </time>
                     </div>
                     <h3 class="text-base font-semibold leading-snug">{post.title}</h3>
