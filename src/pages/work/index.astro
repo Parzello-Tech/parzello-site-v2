@@ -27,6 +27,8 @@ const techIcons: Record<string, any> = {
   Firebase: SiFirebase,
   React: SiReact,
 };
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 ---
 
 <BaseLayout
@@ -80,7 +82,7 @@ const techIcons: Record<string, any> = {
             className="group flex h-full flex-col gap-0 overflow-hidden rounded-2xl border bg-card p-0 transition-all duration-300 [content-visibility:auto] [contain-intrinsic-size:auto_420px] hover:-translate-y-1 hover:border-brand/35 hover:shadow-lg hover:shadow-brand/[0.06] md:bg-card/20 md:backdrop-blur-sm"
           >
             <!-- Image Header with Floating Badges -->
-            <a href={`/work/${project.slug}`} class="relative block aspect-[16/10] overflow-hidden border-b bg-muted">
+            <a href={`${lp}/work/${project.slug}`} class="relative block aspect-[16/10] overflow-hidden border-b bg-muted">
               {project.image && (
                 <img
                   decoding="async"
@@ -114,7 +116,7 @@ const techIcons: Record<string, any> = {
             <div class="flex flex-1 flex-col justify-between gap-4 p-5">
               <div class="space-y-3">
                 <div class="space-y-1.5">
-                  <a href={`/work/${project.slug}`} class="block">
+                  <a href={`${lp}/work/${project.slug}`} class="block">
                     <h2 class="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight transition-colors group-hover:text-brand">
                       <span data-lang="id">{project.title}</span>
                       <span data-lang="en">{project.titleEn || project.title}</span>
@@ -172,7 +174,7 @@ const techIcons: Record<string, any> = {
                 )}
 
                 <div class="flex items-center gap-2">
-                  <a href={`/work/${project.slug}`} class="inline-flex">
+                  <a href={`${lp}/work/${project.slug}`} class="inline-flex">
                     <Button
                       variant="outline"
                       size="sm"

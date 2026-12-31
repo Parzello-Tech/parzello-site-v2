@@ -22,6 +22,8 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 const localizedRaw = loadLocalizedMarkdownHtml('blog', post.slug);
 
 const slugify = (s: string) =>
@@ -55,7 +57,7 @@ const currentIndex = blogPosts.findIndex((p) => p.slug === post.slug);
 const prevPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
 const nextPost =
   currentIndex >= 0 && currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
-const postUrl = `${siteConfig.baseURL}${pagesSeo.blog.path}/${post.slug}`;
+const postUrl = `${siteConfig.baseURL}${lp}${pagesSeo.blog.path}/${post.slug}`;
 const encodedUrl = encodeURIComponent(postUrl);
 const encodedTitle = encodeURIComponent(post.title);
 ---
@@ -74,7 +76,7 @@ const encodedTitle = encodeURIComponent(post.title);
 >
   <article class="mx-auto flex max-w-3xl flex-col gap-8">
     <div class="flex flex-col items-center gap-4 text-center">
-      <a href="/blog" class="inline-flex">
+      <a href={`${lp}/blog`} class="inline-flex">
         <Button
           variant="outline"
           size="sm"
@@ -230,7 +232,7 @@ const encodedTitle = encodeURIComponent(post.title);
       <nav aria-label="Article navigation" class="grid gap-3 border-t pt-6 sm:grid-cols-2">
         {prevPost ? (
           <a
-            href={`/blog/${prevPost.slug}`}
+            href={`${lp}/blog/${prevPost.slug}`}
             class="group flex items-start gap-3 rounded-xl border bg-card p-4 shadow-xs transition-colors hover:border-brand/40 hover:bg-muted/30"
           >
             <ArrowLeft className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-hover:-translate-x-0.5 group-hover:text-brand" />
@@ -250,7 +252,7 @@ const encodedTitle = encodeURIComponent(post.title);
         )}
         {nextPost && (
           <a
-            href={`/blog/${nextPost.slug}`}
+            href={`${lp}/blog/${nextPost.slug}`}
             class="group flex items-start justify-end gap-3 rounded-xl border bg-card p-4 text-right shadow-xs transition-colors hover:border-brand/40 hover:bg-muted/30"
           >
             <div class="min-w-0 space-y-0.5">
@@ -270,7 +272,7 @@ const encodedTitle = encodeURIComponent(post.title);
     )}
 
     <div class="flex justify-center pt-2">
-      <a href="/blog" class="inline-flex">
+      <a href={`${lp}/blog`} class="inline-flex">
         <Button
           variant="outline"
           className="h-9 gap-2 rounded-full border-border bg-card px-5 text-xs font-medium shadow-xs transition-colors hover:border-brand/40 hover:bg-brand/[0.06] hover:text-brand"

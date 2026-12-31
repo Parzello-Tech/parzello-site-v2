@@ -15,6 +15,8 @@ import {
 import { formatPublishedDateTime } from '@/lib/utils';
 import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
 
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 const stats = [
   {
     value: '8+',
@@ -66,7 +68,7 @@ const stats = [
       </div>
 
       <div class="mx-auto flex max-w-4xl flex-col items-center gap-5 text-center sm:gap-6">
-        <a href="/apps/zellopos" class="inline-flex items-center transition-opacity hover:opacity-85">
+        <a href={`${lp}/apps/zellopos`} class="inline-flex items-center transition-opacity hover:opacity-85">
           <Badge
             variant="outline"
             className="h-auto gap-2.5 rounded-full border-brand/25 bg-brand/[0.08] px-4 py-1.5 text-xs leading-none backdrop-blur-sm dark:border-brand/30 dark:bg-brand/[0.18]"
@@ -91,13 +93,13 @@ const stats = [
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <a href="/apps">
+          <a href={`${lp}/apps`}>
             <Button className="h-10 gap-2 rounded-full px-5 text-xs font-medium sm:h-11 sm:px-6 sm:text-sm">
               <span data-i18n="home.ctaApps">Produk &amp; Apps</span>
               <ArrowRight className="size-4" />
             </Button>
           </a>
-          <a href="/work">
+          <a href={`${lp}/work`}>
             <Button variant="outline" className="h-10 rounded-full bg-card px-5 text-xs font-medium sm:h-11 sm:px-6 sm:text-sm">
               <span data-i18n="home.ctaWork">Lihat semua proyek</span>
             </Button>
@@ -143,7 +145,7 @@ const stats = [
           <h2 class="text-lg font-semibold tracking-tight" data-i18n="home.featuredTitle">Proyek &amp; Produk Pilihan</h2>
           <p class="text-xs text-muted-foreground" data-i18n="home.featuredSub">Studi kasus klien dan produk digital yang dirilis Parzello Tech.</p>
         </div>
-        <a href="/apps" class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+        <a href={`${lp}/apps`} class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
           <span data-i18n="home.allApps">Semua apps</span>
           <ArrowRight className="size-3.5" />
         </a>
@@ -153,7 +155,7 @@ const stats = [
         {
           [...workProjects.slice(0, 1), ...appItems.slice(0, 2)].map((item) => {
             const isWork = workProjects.some((w) => w.slug === item.slug);
-            const href = isWork ? `/work/${item.slug}` : `/apps/${item.slug}`;
+            const href = isWork ? `${lp}/work/${item.slug}` : `${lp}/apps/${item.slug}`;
             return (
               <a href={href} class="group block">
                 <Card className="h-full gap-0 overflow-hidden p-0 shadow-xs transition-colors hover:bg-muted/30">
@@ -198,13 +200,13 @@ const stats = [
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-        <a href="/work">
+        <a href={`${lp}/work`}>
           <Button variant="outline" className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs font-medium">
             <span data-i18n="home.ctaWork">Lihat semua proyek</span>
             <ArrowRight className="size-3.5" />
           </Button>
         </a>
-        <a href="/apps">
+        <a href={`${lp}/apps`}>
           <Button variant="outline" className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs font-medium">
             <span data-i18n="home.allApps">Semua apps</span>
             <ArrowRight className="size-3.5" />
@@ -217,7 +219,7 @@ const stats = [
     <section class="space-y-4 border-t pt-8">
       <div class="flex items-center justify-between">
         <h2 class="text-lg font-semibold tracking-tight" data-i18n="home.latestBlog">Latest from the blog</h2>
-        <a href="/blog" class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
+        <a href={`${lp}/blog`} class="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground">
           <span data-i18n="home.allPosts">Semua artikel</span>
           <ArrowRight className="size-3.5" />
         </a>
@@ -225,7 +227,7 @@ const stats = [
       <div class="grid gap-4">
         {
           blogPosts.map((post) => (
-            <a href={`/blog/${post.slug}`} class="group block">
+            <a href={`${lp}/blog/${post.slug}`} class="group block">
               <Card className="gap-0 overflow-hidden p-0 shadow-xs transition-colors hover:bg-muted/30">
                 <div class="grid sm:grid-cols-12">
                   {post.image && (
@@ -269,7 +271,7 @@ const stats = [
       </div>
 
       <div class="flex justify-center pt-2">
-        <a href="/blog">
+        <a href={`${lp}/blog`}>
           <Button variant="outline" className="h-9 gap-1.5 rounded-full bg-card px-4 text-xs font-medium">
             <span data-i18n="home.allPosts">Semua artikel</span>
             <ArrowRight className="size-3.5" />

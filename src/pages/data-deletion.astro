@@ -8,6 +8,8 @@ import { pagesSeo, siteConfig } from '@/config/site';
 import { ArrowLeft, Mail, ShieldCheck } from 'lucide-react';
 
 const supportEmail = siteConfig.email;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 const alternateEmail = siteConfig.alternateEmail;
 
 const mailtoSubjectId = encodeURIComponent('Permintaan Penghapusan Akun & Data Pengguna');
@@ -50,7 +52,7 @@ Thank you.
   schemaType="webPage"
 >
   <article class="mx-auto flex max-w-3xl flex-col gap-8">
-    <a href="/" class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+    <a href={lp || '/'} class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
       <ArrowLeft className="size-4" />
       <span data-lang="id">Kembali ke Beranda</span>
       <span data-lang="en">Back to Home</span>

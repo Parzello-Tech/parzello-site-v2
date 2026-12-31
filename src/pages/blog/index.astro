@@ -6,6 +6,9 @@ import { pagesSeo } from '@/config/site';
 import { blogPosts } from '@/data/site-content';
 import { formatPublishedDateTime } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 ---
 
 <BaseLayout
@@ -36,7 +39,7 @@ import { ArrowRight } from 'lucide-react';
     <div class="grid gap-6">
       {
         blogPosts.map((post) => (
-          <a href={`/blog/${post.slug}`} class="group block">
+          <a href={`${lp}/blog/${post.slug}`} class="group block">
             <Card className="gap-0 overflow-hidden p-0 transition-colors hover:bg-muted/20">
               <div class="grid md:grid-cols-2">
                 {post.image && (

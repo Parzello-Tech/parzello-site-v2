@@ -18,6 +18,8 @@ interface Props {
 }
 
 const { policy } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 const contentHtml = loadLocalizedMarkdownHtml('privacy-policy', policy.slug);
 const hasAppPage = appItems.some((app) => app.slug === policy.slug);
 ---
@@ -33,7 +35,7 @@ const hasAppPage = appItems.some((app) => app.slug === policy.slug);
 >
   <article class="mx-auto flex max-w-3xl flex-col gap-8">
     <a
-      href={hasAppPage ? `/apps/${policy.slug}` : '/apps'}
+      href={hasAppPage ? `${lp}/apps/${policy.slug}` : `${lp}/apps`}
       class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
     >
       <ArrowLeft className="size-4" />

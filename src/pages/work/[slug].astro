@@ -19,6 +19,8 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const lp = currentPath === '/en' || currentPath.startsWith('/en/') ? '/en' : '';
 const contentHtml = loadLocalizedMarkdownHtml('work', project.slug);
 ---
 
@@ -36,7 +38,7 @@ const contentHtml = loadLocalizedMarkdownHtml('work', project.slug);
 >
   <article class="mx-auto flex max-w-4xl flex-col gap-8">
     <div class="flex flex-col items-center gap-4 text-center">
-      <a href="/work" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <a href={`${lp}/work`} class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" />
         <span data-lang="id">Proyek</span>
         <span data-lang="en">Projects</span>
