@@ -31,7 +31,9 @@ const techIcons: Record<string, any> = {
 
 <BaseLayout
   title={pagesSeo.work.title}
+  titleEn={pagesSeo.work.titleEn}
   description={pagesSeo.work.description}
+  descriptionEn={pagesSeo.work.descriptionEn}
   path={pagesSeo.work.path}
   image={pagesSeo.work.image}
   schemaType="webPage"
@@ -57,11 +59,16 @@ const techIcons: Record<string, any> = {
         className="gap-1.5 rounded-full bg-card/80 px-3 py-1 text-[11px] font-medium text-foreground md:bg-card/20 md:backdrop-blur-sm"
       >
         <Briefcase className="size-3 text-muted-foreground" />
-        <span>{workProjects.length} Proyek Software</span>
+        <span data-lang="id">{workProjects.length} Proyek Software</span>
+        <span data-lang="en">{workProjects.length} Software Projects</span>
       </Badge>
-      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{pagesSeo.work.label}</h1>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        <span data-lang="id">{pagesSeo.work.label}</span>
+        <span data-lang="en">{pagesSeo.work.labelEn}</span>
+      </h1>
       <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-        {pagesSeo.work.description}
+        <span data-lang="id">{pagesSeo.work.description}</span>
+        <span data-lang="en">{pagesSeo.work.descriptionEn}</span>
       </p>
     </div>
 
@@ -93,7 +100,8 @@ const techIcons: Record<string, any> = {
                 )}
                 {project.featured && (
                   <span class="rounded-md border border-brand/30 bg-white/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">
-                    Unggulan
+                    <span data-lang="id">Unggulan</span>
+                    <span data-lang="en">Featured</span>
                   </span>
                 )}
               </div>
@@ -108,24 +116,36 @@ const techIcons: Record<string, any> = {
                 <div class="space-y-1.5">
                   <a href={`/work/${project.slug}`} class="block">
                     <h2 class="line-clamp-2 text-[15px] font-bold leading-snug tracking-tight transition-colors group-hover:text-brand">
-                      {project.title}
+                      <span data-lang="id">{project.title}</span>
+                      <span data-lang="en">{project.titleEn || project.title}</span>
                     </h2>
                   </a>
                   <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {project.summary}
+                    <span data-lang="id">{project.summary}</span>
+                    <span data-lang="en">{project.summaryEn || project.summary}</span>
                   </p>
                 </div>
 
                 {/* Feature Highlights */}
                 {project.highlights && project.highlights.length > 0 && (
-                  <ul class="space-y-1.5 pt-1">
-                    {project.highlights.map((item) => (
-                      <li class="flex items-start gap-2 text-xs text-muted-foreground">
-                        <Check className="mt-0.5 size-3.5 shrink-0 text-brand/80" />
-                        <span class="line-clamp-1">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    <ul data-lang="id" class="space-y-1.5 pt-1">
+                      {project.highlights.map((item) => (
+                        <li class="flex items-start gap-2 text-xs text-muted-foreground">
+                          <Check className="mt-0.5 size-3.5 shrink-0 text-brand/80" />
+                          <span class="line-clamp-1">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ul data-lang="en" class="space-y-1.5 pt-1">
+                      {(project.highlightsEn || project.highlights).map((item) => (
+                        <li class="flex items-start gap-2 text-xs text-muted-foreground">
+                          <Check className="mt-0.5 size-3.5 shrink-0 text-brand/80" />
+                          <span class="line-clamp-1">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
                 )}
               </div>
 
@@ -158,7 +178,8 @@ const techIcons: Record<string, any> = {
                       size="sm"
                       className="h-8 rounded-lg border-border bg-card px-3 text-xs font-medium hover:border-brand/40 hover:bg-brand/[0.05] hover:text-brand"
                     >
-                      Lihat Detail
+                      <span data-lang="id">Lihat Detail</span>
+                      <span data-lang="en">View Details</span>
                     </Button>
                   </a>
                   {project.link && (
@@ -166,7 +187,7 @@ const techIcons: Record<string, any> = {
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Buka studi kasus ${project.title}`}
+                      aria-label={`Open case study ${project.title}`}
                       class="inline-flex size-8 items-center justify-center rounded-lg border bg-card text-muted-foreground transition-colors hover:border-brand/40 hover:text-brand"
                     >
                       <ArrowUpRight className="size-3.5" />
@@ -188,7 +209,8 @@ const techIcons: Record<string, any> = {
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 rounded-full border bg-card px-4 py-2 text-xs font-medium text-muted-foreground transition-colors hover:border-brand/40 hover:text-foreground"
       >
-        Lihat portofolio lengkap di kholis.parzello.my.id
+        <span data-lang="id">Lihat portofolio lengkap di kholis.parzello.my.id</span>
+        <span data-lang="en">View full portfolio at kholis.parzello.my.id</span>
         <ArrowUpRight className="size-3.5" />
       </a>
     </div>

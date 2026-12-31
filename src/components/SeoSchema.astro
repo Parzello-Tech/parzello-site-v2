@@ -9,6 +9,7 @@ interface Props {
   image?: string;
   datePublished?: string;
   dateModified?: string;
+  lang?: 'id' | 'en';
 }
 
 const {
@@ -19,6 +20,7 @@ const {
   image = '/images/og/home.jpg',
   datePublished,
   dateModified,
+  lang = 'id',
 } = Astro.props;
 
 const canonicalUrl = `${siteConfig.baseURL}${path === '/' ? '' : path}`;
@@ -29,9 +31,15 @@ const schemaTypeMap = {
   blogPosting: 'BlogPosting',
 } as const;
 
+const publisherDescription =
+  lang === 'en'
+    ? 'Parzello Tech is a startup and digital agency focused on building intuitive, efficient, and relevant applications and digital solutions for modern life.'
+    : siteConfig.schema.description;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': schemaTypeMap[type],
+  inLanguage: lang === 'en' ? 'en-US' : 'id-ID',
   headline: title,
   name: title,
   description,
@@ -46,13 +54,13 @@ const jsonLd = {
   author: {
     '@type': 'Organization',
     name: siteConfig.name,
-    url: `${siteConfig.baseURL}/about`,
+    url: `${siteConfig.baseURL}${lang === 'en' ? '/en/about' : '/about'}`,
     image: `${siteConfig.baseURL}${siteConfig.avatar}`,
   },
   publisher: {
     '@type': siteConfig.schema.type,
     name: siteConfig.schema.name,
-    description: siteConfig.schema.description,
+    description: publisherDescription,
     foundingDate: siteConfig.schema.foundingDate,
     email: siteConfig.schema.email,
     url: siteConfig.baseURL,

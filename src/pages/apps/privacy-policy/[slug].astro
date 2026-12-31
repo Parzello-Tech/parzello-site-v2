@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { appItems, privacyPolicies, type PrivacyPolicyEntry } from '@/data/site-content';
-import { loadMarkdownHtml } from '@/lib/markdown';
+import { loadLocalizedMarkdownHtml } from '@/lib/markdown';
 import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export function getStaticPaths() {
@@ -18,14 +18,15 @@ interface Props {
 }
 
 const { policy } = Astro.props;
-const pageTitle = `Privacy Policy — ${policy.title}`;
-const contentHtml = loadMarkdownHtml(`privacy-policy/${policy.slug}.md`);
+const contentHtml = loadLocalizedMarkdownHtml('privacy-policy', policy.slug);
 const hasAppPage = appItems.some((app) => app.slug === policy.slug);
 ---
 
 <BaseLayout
-  title={pageTitle}
+  title={`Kebijakan Privasi — ${policy.title}`}
+  titleEn={`Privacy Policy — ${policy.title}`}
   description={policy.summary}
+  descriptionEn={policy.summaryEn}
   path={`/apps/privacy-policy/${policy.slug}`}
   schemaType="webPage"
   dateModified={policy.updatedAt}
@@ -36,21 +37,27 @@ const hasAppPage = appItems.some((app) => app.slug === policy.slug);
       class="inline-flex w-fit items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
     >
       <ArrowLeft className="size-4" />
-      {hasAppPage ? `Kembali ke ${policy.title}` : 'Kembali ke Apps'}
+      <span data-lang="id">{hasAppPage ? `Kembali ke ${policy.title}` : 'Kembali ke Apps'}</span>
+      <span data-lang="en">{hasAppPage ? `Back to ${policy.title}` : 'Back to Apps'}</span>
     </a>
 
     <div class="space-y-3">
       <Badge variant="secondary" className="gap-1.5">
         <ShieldCheck className="size-3.5" />
-        Kebijakan Privasi
+        <span data-lang="id">Kebijakan Privasi</span>
+        <span data-lang="en">Privacy Policy</span>
       </Badge>
       <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{policy.title}</h1>
-      <p class="text-sm text-muted-foreground">Terakhir diperbarui: {policy.updatedAt}</p>
+      <p class="text-sm text-muted-foreground">
+        <span data-lang="id">Terakhir diperbarui: {policy.updatedAt}</span>
+        <span data-lang="en">Last updated: {policy.updatedAt}</span>
+      </p>
     </div>
 
     <Card>
       <CardContent className="p-6 sm:p-10">
-        <div class="prose-shadcn" set:html={contentHtml} />
+        <div data-lang="id" class="prose-shadcn" set:html={contentHtml.id} />
+        <div data-lang="en" class="prose-shadcn" set:html={contentHtml.en} />
       </CardContent>
     </Card>
   </article>

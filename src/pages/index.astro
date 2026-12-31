@@ -36,7 +36,9 @@ const stats = [
 
 <BaseLayout
   title={pagesSeo.home.title}
+  titleEn={pagesSeo.home.titleEn}
   description={pagesSeo.home.description}
+  descriptionEn={pagesSeo.home.descriptionEn}
   path={pagesSeo.home.path}
   image={pagesSeo.home.image}
   schemaType="webPage"
@@ -79,8 +81,13 @@ const stats = [
           Membangun Sistem Digital &amp; Produk Modern untuk Bisnis.
         </h1>
 
-        <p data-i18n="home.heroSub" class="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
-          Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti <strong class="font-semibold text-foreground">ZelloPOS</strong>.
+        <p class="mx-auto max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base lg:text-lg">
+          <span data-lang="id">
+            Sebagai <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti <strong class="font-semibold text-foreground">ZelloPOS</strong>.
+          </span>
+          <span data-lang="en">
+            As a <strong class="font-semibold text-foreground">Product Studio &amp; Digital Agency</strong>, we craft mobile apps, web engineering, and integrated systems from retail POS to enterprise ERP—while shipping our own products like <strong class="font-semibold text-foreground">ZelloPOS</strong>.
+          </span>
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -174,9 +181,13 @@ const stats = [
                         {item.publishedAt}
                       </time>
                     </div>
-                    <CardTitle className="line-clamp-2 text-xs leading-snug sm:text-sm">{item.title}</CardTitle>
+                    <CardTitle className="line-clamp-2 text-xs leading-snug sm:text-sm">
+                      <span data-lang="id">{item.title}</span>
+                      <span data-lang="en">{item.titleEn || item.title}</span>
+                    </CardTitle>
                     <CardDescription className="line-clamp-2 text-[11px] leading-relaxed sm:text-xs">
-                      {item.summary}
+                      <span data-lang="id">{item.summary}</span>
+                      <span data-lang="en">{item.summaryEn || item.summary}</span>
                     </CardDescription>
                   </CardHeader>
                 </Card>
@@ -241,9 +252,13 @@ const stats = [
                         {formatPublishedDateTime(post.publishedAt)}
                       </time>
                     </div>
-                    <h3 class="text-base font-semibold leading-snug">{post.title}</h3>
+                    <h3 class="text-base font-semibold leading-snug">
+                      <span data-lang="id">{post.title}</span>
+                      <span data-lang="en">{post.titleEn || post.title}</span>
+                    </h3>
                     <p class="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                      {post.summary}
+                      <span data-lang="id">{post.summary}</span>
+                      <span data-lang="en">{post.summaryEn || post.summary}</span>
                     </p>
                   </div>
                 </div>
@@ -286,7 +301,8 @@ const stats = [
                     <p class="text-xs text-muted-foreground sm:text-sm">{member.role}</p>
                   </div>
                   <p class="max-w-2xl text-xs leading-relaxed text-muted-foreground sm:text-sm">
-                    {member.description}
+                    <span data-lang="id">{member.description}</span>
+                    <span data-lang="en">{member.descriptionEn || member.description}</span>
                   </p>
                   {member.profileLink && (
                     <a

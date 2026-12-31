@@ -22,7 +22,9 @@ const [featuredApp, ...otherApps] = appItems;
 
 <BaseLayout
   title={pagesSeo.apps.title}
+  titleEn={pagesSeo.apps.titleEn}
   description={pagesSeo.apps.description}
+  descriptionEn={pagesSeo.apps.descriptionEn}
   path={pagesSeo.apps.path}
   image={pagesSeo.apps.image}
   schemaType="webPage"
@@ -48,11 +50,16 @@ const [featuredApp, ...otherApps] = appItems;
         className="gap-1.5 rounded-full bg-card/80 px-3 py-1 text-[11px] font-medium text-foreground md:bg-card/20 md:backdrop-blur-sm"
       >
         <Layers className="size-3 text-muted-foreground" />
-        <span>{appItems.length} Produk &amp; Aplikasi</span>
+        <span data-lang="id">{appItems.length} Produk &amp; Aplikasi</span>
+        <span data-lang="en">{appItems.length} Products &amp; Apps</span>
       </Badge>
-      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{pagesSeo.apps.label}</h1>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+        <span data-lang="id">{pagesSeo.apps.label}</span>
+        <span data-lang="en">{pagesSeo.apps.labelEn}</span>
+      </h1>
       <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-        {pagesSeo.apps.description}
+        <span data-lang="id">{pagesSeo.apps.description}</span>
+        <span data-lang="en">{pagesSeo.apps.descriptionEn}</span>
       </p>
     </div>
 
@@ -81,7 +88,8 @@ const [featuredApp, ...otherApps] = appItems;
                     />
                     <div class="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-1.5">
                       <span class="rounded-full border border-white/20 bg-black/75 px-2.5 py-0.5 text-[10px] font-medium text-white">
-                        Featured
+                        <span data-lang="id">Unggulan</span>
+                        <span data-lang="en">Featured</span>
                       </span>
                       {featuredApp.tag && (
                         <span class="rounded-full border border-white/20 bg-white/95 px-2.5 py-0.5 text-[10px] font-medium text-zinc-900">
@@ -103,17 +111,20 @@ const [featuredApp, ...otherApps] = appItems;
                     </div>
 
                     <h2 class="text-xl font-bold tracking-tight text-balance transition-colors group-hover:text-brand sm:text-2xl">
-                      {featuredApp.title}
+                      <span data-lang="id">{featuredApp.title}</span>
+                      <span data-lang="en">{featuredApp.titleEn || featuredApp.title}</span>
                     </h2>
 
                     <p class="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-                      {featuredApp.summary}
+                      <span data-lang="id">{featuredApp.summary}</span>
+                      <span data-lang="en">{featuredApp.summaryEn || featuredApp.summary}</span>
                     </p>
                   </div>
 
                   <div class="flex items-center justify-between gap-2 border-t pt-4">
                     <span class="text-xs font-semibold text-foreground">
-                      Jelajahi aplikasi
+                      <span data-lang="id">Jelajahi aplikasi</span>
+                      <span data-lang="en">Explore app</span>
                     </span>
                     <div class="flex items-center gap-2">
                       {featuredApp.playStore && (
@@ -177,19 +188,23 @@ const [featuredApp, ...otherApps] = appItems;
                   <div class="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
                     <div class="space-y-2">
                       <time class="block text-[11px] text-muted-foreground" datetime={app.publishedAt}>
-                        Diperbarui {app.publishedAt}
+                        <span data-lang="id">Diperbarui {app.publishedAt}</span>
+                        <span data-lang="en">Updated {app.publishedAt}</span>
                       </time>
                       <h2 class="text-lg font-bold tracking-tight transition-colors group-hover:text-brand sm:text-xl">
-                        {app.title}
+                        <span data-lang="id">{app.title}</span>
+                        <span data-lang="en">{app.titleEn || app.title}</span>
                       </h2>
                       <p class="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                        {app.summary}
+                        <span data-lang="id">{app.summary}</span>
+                        <span data-lang="en">{app.summaryEn || app.summary}</span>
                       </p>
                     </div>
 
                     <div class="flex items-center justify-between gap-2 border-t pt-4">
                       <span class="text-xs font-semibold text-foreground">
-                        Lihat detail aplikasi
+                        <span data-lang="id">Lihat detail aplikasi</span>
+                        <span data-lang="en">View app details</span>
                       </span>
                       <div class="flex items-center gap-2">
                         {app.playStore && (

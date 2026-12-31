@@ -32,20 +32,29 @@ const socialLinks = [
 const founderPillars = [
   {
     title: 'Rekayasa Perangkat Lunak',
+    titleEn: 'Software Engineering',
     description:
       'Aplikasi mobile & web lintas platform dengan fokus offline-first, SQLite lokal, dan sinkronisasi cloud Supabase.',
+    descriptionEn:
+      'Cross-platform mobile & web apps focused on offline-first reliability, local SQLite, and Supabase cloud sync.',
     icon: Code2,
   },
   {
     title: 'Produk Mandiri',
+    titleEn: 'Independent Products',
     description:
       'Merancang dan merilis produk internal seperti ZelloPOS dan Ticzy yang teruji langsung di lapangan.',
+    descriptionEn:
+      'Designing and shipping in-house products like ZelloPOS and Ticzy battle-tested in real-world use.',
     icon: Rocket,
   },
   {
     title: 'Solusi Kustom & ERP',
+    titleEn: 'Custom Solutions & ERP',
     description:
       'Membangun sistem web, mobile, dan ERP terintegrasi bagi bisnis maupun instansi yang membutuhkan keandalan tinggi.',
+    descriptionEn:
+      'Building integrated web, mobile, and ERP systems for businesses and organizations requiring high reliability.',
     icon: Layers,
   },
 ];
@@ -53,7 +62,9 @@ const founderPillars = [
 
 <BaseLayout
   title={pagesSeo.about.title}
+  titleEn={pagesSeo.about.titleEn}
   description={pagesSeo.about.description}
+  descriptionEn={pagesSeo.about.descriptionEn}
   path={pagesSeo.about.path}
   image={pagesSeo.about.image}
   schemaType="webPage"
@@ -83,11 +94,17 @@ const founderPillars = [
       </Badge>
 
       <h1 class="text-3xl font-bold tracking-tight text-balance leading-[1.12] sm:text-4xl lg:text-[42px]">
-        Latar Belakang, Filosofi &amp; Kepemimpinan
+        <span data-lang="id">Latar Belakang, Filosofi &amp; Kepemimpinan</span>
+        <span data-lang="en">Background, Philosophy &amp; Leadership</span>
       </h1>
 
       <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Product Studio &amp; Digital Agency independen yang membangun ekosistem aplikasi cepat, ringan, dan offline-first untuk bisnis dan produktivitas modern.
+        <span data-lang="id">
+          Product Studio &amp; Digital Agency independen yang membangun ekosistem aplikasi cepat, ringan, dan offline-first untuk bisnis dan produktivitas modern.
+        </span>
+        <span data-lang="en">
+          An independent Product Studio &amp; Digital Agency building fast, lightweight, offline-first software ecosystems for modern business and productivity.
+        </span>
       </p>
 
       <div class="flex flex-wrap justify-center gap-2 pt-1">
@@ -120,13 +137,20 @@ const founderPillars = [
               {siteConfig.name}
             </p>
             <h2 class="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
-              Mengubah Gagasan Menjadi Solusi Bermakna.
+              <span data-lang="id">Mengubah Gagasan Menjadi Solusi Bermakna.</span>
+              <span data-lang="en">Turning Ideas Into Meaningful Solutions.</span>
             </h2>
-            <p class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            <p data-lang="id" class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               Banyak perangkat lunak modern terlalu rumit, mahal, dan bergantung penuh pada koneksi internet stabil. <strong class="font-medium text-foreground">Parzello Tech</strong> didirikan pada April 2025 di Indonesia, dengan keyakinan bahwa teknologi seharusnya mempermudah pekerjaan nyata — cepat diadopsi, ringan dijalankan, dan andal di berbagai kondisi.
             </p>
-            <p class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            <p data-lang="en" class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              Too much modern software is bloated, expensive, and completely dependent on constant internet access. <strong class="font-medium text-foreground">Parzello Tech</strong> was founded in April 2025 in Indonesia on the belief that technology should simplify real work — fast to adopt, lightweight to run, and reliable in every condition.
+            </p>
+            <p data-lang="id" class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
               Kami tidak hanya mengerjakan proyek klien. Kami juga merancang, menguji, dan merilis produk mandiri seperti <strong class="font-medium text-foreground">ZelloPOS</strong> dan <strong class="font-medium text-foreground">Ticzy</strong> — menggabungkan kecepatan inovasi produk studio dengan ketelitian rekayasa sistem bisnis.
+            </p>
+            <p data-lang="en" class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              We do more than ship client projects. We design, test, and release our own products like <strong class="font-medium text-foreground">ZelloPOS</strong> and <strong class="font-medium text-foreground">Ticzy</strong> — blending product-studio agility with enterprise engineering rigor.
             </p>
           </div>
 
@@ -166,7 +190,8 @@ const founderPillars = [
             </div>
             <div class="space-y-1">
               <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                Pendiri &amp; Pengembang
+                <span data-lang="id">Pendiri &amp; Pengembang</span>
+                <span data-lang="en">Founder &amp; Developer</span>
               </p>
               <h2 class="text-xl font-bold tracking-tight">{founder.name}</h2>
               <p class="text-xs text-muted-foreground">{founder.role}</p>
@@ -174,7 +199,8 @@ const founderPillars = [
 
             <div class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
               <MapPin className="size-3.5" />
-              <span>Berbasis di Aceh, Indonesia</span>
+              <span data-lang="id">Berbasis di Aceh, Indonesia</span>
+              <span data-lang="en">Based in Aceh, Indonesia</span>
             </div>
 
             <div class="flex w-full flex-col gap-2 pt-2">
@@ -188,13 +214,15 @@ const founderPillars = [
                   variant="outline"
                   className="w-full gap-1.5 rounded-full border-brand/40 bg-card/20 text-brand hover:border-brand hover:bg-brand/[0.06] hover:text-brand"
                 >
-                  Kunjungi Portofolio
+                  <span data-lang="id">Kunjungi Portofolio</span>
+                  <span data-lang="en">Visit Portfolio</span>
                   <ArrowUpRight className="size-3.5" />
                 </Button>
               </a>
               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="w-full">
                 <Button variant="outline" className="w-full gap-1.5 rounded-full bg-card/20">
-                  Mulai Diskusi
+                  <span data-lang="id">Mulai Diskusi</span>
+                  <span data-lang="en">Start a Discussion</span>
                   <ArrowRight className="size-3.5" />
                 </Button>
               </a>
@@ -207,13 +235,18 @@ const founderPillars = [
       <div class="space-y-6 lg:col-span-8">
         <div class="space-y-3">
           <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-            Dari Engineering Menuju Dampak Nyata
+            <span data-lang="id">Dari Engineering Menuju Dampak Nyata</span>
+            <span data-lang="en">From Engineering to Real Impact</span>
           </p>
           <h2 class="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
-            Bukan sekadar bikin software. Membangun solusi.
+            <span data-lang="id">Bukan sekadar bikin software. Membangun solusi.</span>
+            <span data-lang="en">Not just building software. Building solutions.</span>
           </h2>
-          <p class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+          <p data-lang="id" class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
             {founder.description} Melalui Parzello Tech, fokusnya adalah mengubah masalah nyata di lapangan menjadi perangkat lunak yang bersih, tahan banting, dan siap digunakan oleh UMKM, kampus, maupun perusahaan.
+          </p>
+          <p data-lang="en" class="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+            {founder.descriptionEn} Through Parzello Tech, the focus is turning real-world operational challenges into clean, resilient software ready for SMEs, campuses, and enterprises.
           </p>
         </div>
 
@@ -227,9 +260,13 @@ const founderPillars = [
                     <Icon className="size-4" />
                   </span>
                   <div class="space-y-1">
-                    <h3 class="text-sm font-semibold tracking-tight">{pillar.title}</h3>
+                    <h3 class="text-sm font-semibold tracking-tight">
+                      <span data-lang="id">{pillar.title}</span>
+                      <span data-lang="en">{pillar.titleEn}</span>
+                    </h3>
                     <p class="text-xs leading-relaxed text-muted-foreground">
-                      {pillar.description}
+                      <span data-lang="id">{pillar.description}</span>
+                      <span data-lang="en">{pillar.descriptionEn}</span>
                     </p>
                   </div>
                 </Card>
@@ -242,7 +279,8 @@ const founderPillars = [
         <Card className="rounded-2xl border-l-4 border-l-foreground/30 bg-card md:bg-card/20 md:backdrop-blur-sm">
           <CardContent className="space-y-3 p-6">
             <blockquote class="text-sm leading-relaxed italic text-foreground sm:text-[15px]">
-              "{aboutData.testimonial.quote}"
+              <span data-lang="id">"{aboutData.testimonial.quote}"</span>
+              <span data-lang="en">"{aboutData.testimonial.quoteEn}"</span>
             </blockquote>
             <div class="flex items-center gap-3">
               <img
@@ -256,7 +294,10 @@ const founderPillars = [
               />
               <div>
                 <p class="text-xs font-semibold">{aboutData.testimonial.author}</p>
-                <p class="text-[11px] text-muted-foreground">{aboutData.testimonial.role}</p>
+                <p class="text-[11px] text-muted-foreground">
+                  <span data-lang="id">{aboutData.testimonial.role}</span>
+                  <span data-lang="en">{aboutData.testimonial.roleEn}</span>
+                </p>
               </div>
             </div>
           </CardContent>
@@ -270,19 +311,29 @@ const founderPillars = [
     <section class="space-y-6 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
       <div class="space-y-1">
         <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          Nilai &amp; Prinsip
+          <span data-lang="id">Nilai &amp; Prinsip</span>
+          <span data-lang="en">Values &amp; Principles</span>
         </p>
-        <h2 class="text-2xl font-bold tracking-tight">Mission &amp; Values</h2>
+        <h2 class="text-2xl font-bold tracking-tight">
+          <span data-lang="id">Misi &amp; Nilai</span>
+          <span data-lang="en">Mission &amp; Values</span>
+        </h2>
       </div>
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           aboutData.mission.map((item) => (
             <Card className="rounded-2xl bg-card shadow-xs md:bg-card/20 md:backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="text-base">{item.name}</CardTitle>
+                <CardTitle className="text-base">
+                  <span data-lang="id">{item.name}</span>
+                  <span data-lang="en">{item.nameEn}</span>
+                </CardTitle>
               </CardHeader>
               <CardContent>
-                <p class="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                <p class="text-sm leading-relaxed text-muted-foreground">
+                  <span data-lang="id">{item.description}</span>
+                  <span data-lang="en">{item.descriptionEn}</span>
+                </p>
               </CardContent>
             </Card>
           ))
@@ -294,9 +345,13 @@ const founderPillars = [
     <section class="space-y-6 [content-visibility:auto] [contain-intrinsic-size:auto_420px]">
       <div class="space-y-1">
         <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          Rekam Jejak
+          <span data-lang="id">Rekam Jejak</span>
+          <span data-lang="en">Track Record</span>
         </p>
-        <h2 class="text-2xl font-bold tracking-tight">Projects &amp; Experience</h2>
+        <h2 class="text-2xl font-bold tracking-tight">
+          <span data-lang="id">Proyek &amp; Pengalaman</span>
+          <span data-lang="en">Projects &amp; Experience</span>
+        </h2>
       </div>
       <div class="grid gap-4 md:grid-cols-2">
         {
@@ -310,8 +365,11 @@ const founderPillars = [
                 <CardDescription>{exp.role}</CardDescription>
               </CardHeader>
               <CardContent>
-                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                <ul data-lang="id" class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
                   {exp.achievements.map((item) => <li>{item}</li>)}
+                </ul>
+                <ul data-lang="en" class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
+                  {exp.achievementsEn.map((item) => <li>{item}</li>)}
                 </ul>
               </CardContent>
             </Card>
@@ -324,18 +382,26 @@ const founderPillars = [
     <section class="space-y-6 [content-visibility:auto] [contain-intrinsic-size:auto_360px]">
       <div class="space-y-1">
         <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-          Kapabilitas Teknis
+          <span data-lang="id">Kapabilitas Teknis</span>
+          <span data-lang="en">Technical Capabilities</span>
         </p>
-        <h2 class="text-2xl font-bold tracking-tight">Technical Skills</h2>
+        <h2 class="text-2xl font-bold tracking-tight">
+          <span data-lang="id">Keahlian Teknis</span>
+          <span data-lang="en">Technical Skills</span>
+        </h2>
       </div>
       <div class="grid gap-4 md:grid-cols-2">
         {
           aboutData.skills.map((skill) => (
             <Card className="rounded-2xl bg-card shadow-xs md:bg-card/20 md:backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="text-base">{skill.title}</CardTitle>
+                <CardTitle className="text-base">
+                  <span data-lang="id">{skill.title}</span>
+                  <span data-lang="en">{skill.titleEn}</span>
+                </CardTitle>
                 <CardDescription className="text-sm leading-relaxed">
-                  {skill.description}
+                  <span data-lang="id">{skill.description}</span>
+                  <span data-lang="en">{skill.descriptionEn}</span>
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -356,9 +422,13 @@ const founderPillars = [
       <Card className="rounded-2xl bg-card p-6 shadow-xs sm:p-8 md:bg-card/20 md:backdrop-blur-sm">
         <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           <div class="max-w-lg space-y-1.5">
-            <h2 class="text-xl font-bold tracking-tight sm:text-2xl">Mulai Kolaborasi</h2>
+            <h2 class="text-xl font-bold tracking-tight sm:text-2xl">
+              <span data-lang="id">Mulai Kolaborasi</span>
+              <span data-lang="en">Start a Collaboration</span>
+            </h2>
             <p class="text-sm leading-relaxed text-muted-foreground">
-              Punya proyek yang ingin didiskusikan atau butuh solusi digital bisnis? Kami biasanya membalas pesan dalam waktu 1×24 jam.
+              <span data-lang="id">Punya proyek yang ingin didiskusikan atau butuh solusi digital bisnis? Kami biasanya membalas pesan dalam waktu 1×24 jam.</span>
+              <span data-lang="en">Have a project to discuss or need a digital business solution? We typically reply within 24 hours.</span>
             </p>
           </div>
           <div class="flex flex-wrap gap-2.5">
@@ -367,14 +437,16 @@ const founderPillars = [
                 variant="outline"
                 className="gap-2 rounded-full border-brand/40 bg-card/20 text-brand hover:border-brand hover:bg-brand/[0.06] hover:text-brand"
               >
-                Mulai Diskusi
+                <span data-lang="id">Mulai Diskusi</span>
+                <span data-lang="en">Start a Discussion</span>
                 <ArrowRight className="size-4" />
               </Button>
             </a>
             <a href={`mailto:${siteConfig.email}`}>
               <Button variant="outline" className="gap-2 rounded-full bg-card/20">
                 <Mail className="size-4" />
-                Kirim Email
+                <span data-lang="id">Kirim Email</span>
+                <span data-lang="en">Send Email</span>
               </Button>
             </a>
           </div>

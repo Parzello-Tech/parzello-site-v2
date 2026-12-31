@@ -330,3 +330,13 @@
   font-size: 0.8rem;
   color: var(--muted-foreground);
 }
+
+/* Multilingual visibility toggle (zero-FOUC via head inline script setting html[lang]) */
+html[lang="id"] [data-lang="en"],
+html:not([lang="en"]) [data-lang="en"] {
+  display: none !important;
+}
+
+html[lang="en"] [data-lang="id"] {
+  display: none !important;
+}

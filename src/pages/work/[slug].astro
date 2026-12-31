@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { pagesSeo } from '@/config/site';
 import { workProjects, type ContentEntry } from '@/data/site-content';
-import { loadMarkdownHtml } from '@/lib/markdown';
+import { loadLocalizedMarkdownHtml } from '@/lib/markdown';
 import { ArrowLeft } from 'lucide-react';
 
 export function getStaticPaths() {
@@ -19,12 +19,14 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const contentHtml = loadMarkdownHtml(`work/${project.slug}.md`);
+const contentHtml = loadLocalizedMarkdownHtml('work', project.slug);
 ---
 
 <BaseLayout
   title={project.title}
+  titleEn={project.titleEn || project.title}
   description={project.summary}
+  descriptionEn={project.summaryEn || project.summary}
   path={`${pagesSeo.work.path}/${project.slug}`}
   image={project.image}
   ogType="article"
@@ -36,7 +38,8 @@ const contentHtml = loadMarkdownHtml(`work/${project.slug}.md`);
     <div class="flex flex-col items-center gap-4 text-center">
       <a href="/work" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-4" />
-        Projects
+        <span data-lang="id">Proyek</span>
+        <span data-lang="en">Projects</span>
       </a>
       <div class="flex items-center gap-2">
         {project.tag && <Badge variant="secondary">{project.tag}</Badge>}
@@ -45,9 +48,13 @@ const contentHtml = loadMarkdownHtml(`work/${project.slug}.md`);
         </time>
       </div>
       <h1 class="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-        {project.title}
+        <span data-lang="id">{project.title}</span>
+        <span data-lang="en">{project.titleEn || project.title}</span>
       </h1>
-      <p class="max-w-2xl text-sm text-muted-foreground sm:text-base">{project.summary}</p>
+      <p class="max-w-2xl text-sm text-muted-foreground sm:text-base">
+        <span data-lang="id">{project.summary}</span>
+        <span data-lang="en">{project.summaryEn || project.summary}</span>
+      </p>
 
       {
         project.team && project.team.length > 0 && (
@@ -76,7 +83,8 @@ const contentHtml = loadMarkdownHtml(`work/${project.slug}.md`);
 
     <Card>
       <CardContent className="p-6 sm:p-10">
-        <div class="prose-shadcn" set:html={contentHtml} />
+        <div data-lang="id" class="prose-shadcn" set:html={contentHtml.id} />
+        <div data-lang="en" class="prose-shadcn" set:html={contentHtml.en} />
       </CardContent>
     </Card>
   </article>

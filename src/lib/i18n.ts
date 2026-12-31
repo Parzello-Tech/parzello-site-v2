@@ -1,5 +1,10 @@
 export type Lang = 'id' | 'en';
 
+export interface LocalizedText {
+  id: string;
+  en: string;
+}
+
 export const translations: Record<Lang, Record<string, string>> = {
   id: {
     'nav.home': 'Beranda',
@@ -12,10 +17,12 @@ export const translations: Record<Lang, Record<string, string>> = {
     'nav.contactWa': 'Kontak via WhatsApp',
     'footer.navigation': 'Navigasi',
     'footer.connect': 'Terhubung',
+    'footer.description':
+      'Parzello Tech adalah startup sekaligus digital agency yang berfokus pada pengembangan aplikasi dan solusi digital yang intuitif, efisien, dan relevan untuk kehidupan modern.',
+    'footer.rights': 'Hak cipta dilindungi.',
+    'footer.dataDeletion': 'Hapus Data',
     'home.badge': 'Terbuka untuk proyek',
     'home.heroTitle': 'Membangun Sistem Digital & Produk Modern untuk Bisnis.',
-    'home.heroSub':
-      'Sebagai Product Studio & Digital Agency, kami merancang aplikasi mobile, web engineering, dan sistem terintegrasi dari POS ritel hingga ERP perusahaan—sekaligus merilis produk sendiri seperti ZelloPOS.',
     'home.ctaWork': 'Lihat semua proyek',
     'home.ctaApps': 'Produk & Apps',
     'home.ctaStart': 'Mulai Proyek',
@@ -46,10 +53,12 @@ export const translations: Record<Lang, Record<string, string>> = {
     'nav.contactWa': 'Contact via WhatsApp',
     'footer.navigation': 'Navigation',
     'footer.connect': 'Connect',
+    'footer.description':
+      'Parzello Tech is a startup and digital agency focused on building intuitive, efficient, and relevant applications and digital solutions for modern life.',
+    'footer.rights': 'All rights reserved.',
+    'footer.dataDeletion': 'Data Deletion',
     'home.badge': 'Open for projects',
     'home.heroTitle': 'Building Digital Systems & Modern Products for Business.',
-    'home.heroSub':
-      'As a Product Studio & Digital Agency, we craft mobile apps, web engineering, and integrated systems from retail POS to enterprise ERP—while shipping our own products like ZelloPOS.',
     'home.ctaWork': 'View all projects',
     'home.ctaApps': 'Products & Apps',
     'home.ctaStart': 'Start a Project',

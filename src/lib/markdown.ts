@@ -28,3 +28,9 @@ export function loadMarkdownHtml(relativePathFromContentMd: string): string {
   const html = marked.parse(body, { async: false }) as string;
   return html.replace(/<img\b(?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async"');
 }
+
+export function loadLocalizedMarkdownHtml(section: string, slug: string): { id: string; en: string } {
+  const idHtml = loadMarkdownHtml(`${section}/${slug}.md`);
+  const enHtml = loadMarkdownHtml(`${section}/en/${slug}.md`) || idHtml;
+  return { id: idHtml, en: enHtml };
+}

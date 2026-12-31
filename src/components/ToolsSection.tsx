@@ -58,9 +58,8 @@ export function ToolsSection() {
   const [lang, setLang] = useState<'id' | 'en'>('id');
 
   useEffect(() => {
-    try {
-      setLang(localStorage.getItem('lang') === 'en' ? 'en' : 'id');
-    } catch {}
+    const docLang = document.documentElement.lang;
+    setLang(docLang === 'en' ? 'en' : 'id');
     const onLang = (e: Event) => {
       const next = (e as CustomEvent<{ lang?: string }>).detail?.lang;
       if (next === 'en' || next === 'id') setLang(next);

@@ -1,0 +1,7 @@
+---
+import Page, { getStaticPaths as baseGetStaticPaths } from '../../blog/[slug].astro';
+
+export const getStaticPaths = baseGetStaticPaths;
+---
+
+<Page {...Astro.props} />

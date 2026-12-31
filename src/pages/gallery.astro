@@ -7,7 +7,9 @@ import { galleryImages } from '@/data/site-content';
 
 <BaseLayout
   title={pagesSeo.gallery.title}
+  titleEn={pagesSeo.gallery.titleEn}
   description={pagesSeo.gallery.description}
+  descriptionEn={pagesSeo.gallery.descriptionEn}
   path={pagesSeo.gallery.path}
   image={pagesSeo.gallery.image}
   schemaType="webPage"
@@ -15,10 +17,17 @@ import { galleryImages } from '@/data/site-content';
   <section class="flex flex-col gap-10">
     <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
       <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-        Visuals
+        <span data-lang="id">Visual</span>
+        <span data-lang="en">Visuals</span>
       </span>
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{pagesSeo.gallery.title}</h1>
-      <p class="text-sm text-muted-foreground sm:text-base">{pagesSeo.gallery.description}</p>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <span data-lang="id">{pagesSeo.gallery.title}</span>
+        <span data-lang="en">{pagesSeo.gallery.titleEn}</span>
+      </h1>
+      <p class="text-sm text-muted-foreground sm:text-base">
+        <span data-lang="id">{pagesSeo.gallery.description}</span>
+        <span data-lang="en">{pagesSeo.gallery.descriptionEn}</span>
+      </p>
     </div>
 
     <div class="grid grid-cols-2 gap-3 sm:gap-4">
@@ -37,7 +46,10 @@ import { galleryImages } from '@/data/site-content';
               />
             </div>
             {img.caption && (
-              <div class="px-3 py-2 text-[11px] text-muted-foreground sm:px-4 sm:py-3 sm:text-xs">{img.caption}</div>
+              <div class="px-3 py-2 text-[11px] text-muted-foreground sm:px-4 sm:py-3 sm:text-xs">
+                <span data-lang="id">{img.caption}</span>
+                <span data-lang="en">{img.captionEn || img.caption}</span>
+              </div>
             )}
           </Card>
         ))

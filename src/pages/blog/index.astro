@@ -10,7 +10,9 @@ import { ArrowRight } from 'lucide-react';
 
 <BaseLayout
   title={pagesSeo.blog.title}
+  titleEn={pagesSeo.blog.titleEn}
   description={pagesSeo.blog.description}
+  descriptionEn={pagesSeo.blog.descriptionEn}
   path={pagesSeo.blog.path}
   image={pagesSeo.blog.image}
   schemaType="blogPosting"
@@ -18,10 +20,17 @@ import { ArrowRight } from 'lucide-react';
   <section class="flex flex-col gap-10">
     <div class="mx-auto flex max-w-xl flex-col items-center gap-2 text-center">
       <span class="font-mono text-xs tracking-[0.2em] text-muted-foreground uppercase">
-        Journal
+        <span data-lang="id">Jurnal</span>
+        <span data-lang="en">Journal</span>
       </span>
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{pagesSeo.blog.title}</h1>
-      <p class="text-sm text-muted-foreground sm:text-base">{pagesSeo.blog.description}</p>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        <span data-lang="id">{pagesSeo.blog.title}</span>
+        <span data-lang="en">{pagesSeo.blog.titleEn}</span>
+      </h1>
+      <p class="text-sm text-muted-foreground sm:text-base">
+        <span data-lang="id">{pagesSeo.blog.description}</span>
+        <span data-lang="en">{pagesSeo.blog.descriptionEn}</span>
+      </p>
     </div>
 
     <div class="grid gap-6">
@@ -32,7 +41,8 @@ import { ArrowRight } from 'lucide-react';
               <div class="grid md:grid-cols-2">
                 {post.image && (
                   <div class="aspect-video overflow-hidden border-b bg-muted md:border-r md:border-b-0">
-                    <img decoding="async"
+                    <img
+                      decoding="async"
                       src={post.image}
                       alt={post.title}
                       class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -46,13 +56,18 @@ import { ArrowRight } from 'lucide-react';
                       {formatPublishedDateTime(post.publishedAt)}
                     </time>
                   </div>
-                  <CardTitle className="text-2xl">{post.title}</CardTitle>
+                  <CardTitle className="text-2xl">
+                    <span data-lang="id">{post.title}</span>
+                    <span data-lang="en">{post.titleEn || post.title}</span>
+                  </CardTitle>
                   <CardDescription className="text-sm leading-relaxed">
-                    {post.summary}
+                    <span data-lang="id">{post.summary}</span>
+                    <span data-lang="en">{post.summaryEn || post.summary}</span>
                   </CardDescription>
                   <CardFooter className="p-0 pt-2">
                     <span class="inline-flex items-center gap-1 text-sm font-medium">
-                      Baca artikel
+                      <span data-lang="id">Baca artikel</span>
+                      <span data-lang="en">Read article</span>
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                     </span>
                   </CardFooter>
